@@ -78,8 +78,10 @@ def send_pending(db, api, chat_id, thread):
             next_status = "sent"
         reply(api, chat_id, thread, task_id, text)
         with db:
-            db.execute("UPDATE jobs SET status=?, text=CASE WHEN ?='sent' THEN '' ELSE text END WHERE id=?",
-                       (next_status, next_status, task_id))
+            if next_status == "sent":
+                db.execute("UPDATE jobs SET status='sent', text='', result=NULL WHERE id=?", (task_id,))
+            else:
+                db.execute("UPDATE jobs SET status='queued' WHERE id=?", (task_id,))
 
 
 def serve(db, api, api_error, chat_id, thread):

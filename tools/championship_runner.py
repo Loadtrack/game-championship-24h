@@ -7,6 +7,8 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
 
+from championship_transport import relay
+
 
 PROJECT = Path(__file__).resolve().parents[1]
 RUNTIME = Path("/var/lib/game-championship-agent")
@@ -89,15 +91,19 @@ def prepare(work):
 
 
 def invoke(work, prompt, report, log):
-    args = [
-        CODEX, "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral",
-        "--disable", "hooks", "--disable", "plugins", "--disable", "shell_snapshot",
-        "-C", str(work), "-c", 'default_permissions="championship"',
-        "-c", SANDBOX, "-c", "permissions.championship.network.enabled=false",
-        "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
-        "-c", "apps._default.enabled=false", "-o", str(report), "-",
-    ]
-    with log.open("w", encoding="utf-8") as output:
+    with relay() as url, log.open("w", encoding="utf-8") as output:
+        args = [
+            CODEX, "exec", "--ignore-user-config", "--ignore-rules", "--ephemeral",
+            "--disable", "hooks", "--disable", "plugins", "--disable", "shell_snapshot",
+            "--disable", "apps", "--model", "gpt-6.1-sol",
+            "-c", 'model_provider="championship_https"',
+            "-c", 'model_providers.championship_https={name="OpenAI HTTPS",wire_api="responses",'
+                  f'base_url="{url}",requires_openai_auth=true,supports_websockets=false}}',
+            "-C", str(work), "-c", 'default_permissions="championship"',
+            "-c", SANDBOX, "-c", "permissions.championship.network.enabled=false",
+            "-c", 'approval_policy="never"', "-c", 'web_search="disabled"',
+            "-c", "apps._default.enabled=false", "-o", str(report), "-",
+        ]
         with subprocess.Popen(args, stdin=subprocess.PIPE, stdout=output, stderr=output,
                               text=True, start_new_session=True) as process:
             try:
@@ -142,7 +148,7 @@ def apply(work, task_id):
             raise TaskError("Файлы изменились параллельно. Правки бота не перезаписали работу команды.")
         for _, name in artifact_sets:
             target = PROJECT / name
-            if target.exists() or target.is_symlink() or not target.parent.resolve().is_relative_to(PROJECT):
+            if target.exists() or target.is_symlink() or target.parent.resolve() != target.parent:
                 raise TaskError("Папка для сборки уже занята. Изменения не перенесены.")
         if patch:
             git(PROJECT, "apply", "--binary", data=patch)
@@ -158,9 +164,11 @@ def run_task(task_id, text):
         work.mkdir()
         prepare(work)
         report = scratch / "final.txt"
-        invoke(work, text, report, RUNTIME / f"codex-{task_id}.log")
+        log = RUNTIME / f"codex-{task_id}.log"
+        invoke(work, text, report, log)
         files, builds = apply(work, task_id)
         summary = report.read_text(encoding="utf-8").strip()
+        log.unlink(missing_ok=True)
     if files:
         try:
             subprocess.run(["systemctl", "--no-block", "start", "game-championship-sync.service"],
