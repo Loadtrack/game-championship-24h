@@ -1,14 +1,34 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import os
+import re
 import runpy
 import sqlite3
 import sys
+import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
-from championship_runner import PROJECT, RUNTIME, TaskError, run_task
+
+PROJECT = Path(__file__).resolve().parents[1]
+RUNTIME = Path("/var/lib/game-championship-agent")
+OMSK = ZoneInfo("Asia/Omsk")
+PRIVATE_KEY = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----")
+TOKEN = re.compile(r"(?<![\w-])(?:\d{6,12}:|gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]{20,}")
+SECRET_VALUE = re.compile(
+    r"(?im)(\b(?:[a-z][a-z0-9_]*_)?(?:token|secret|api[_-]?key|password|passwd)"
+    r"\s*[:=]\s*['\"]?)[A-Za-z0-9+_/=.:@-]{8,}"
+)
+
+
+def redact(text):
+    text = PRIVATE_KEY.sub("[секрет скрыт]", text)
+    text = TOKEN.sub("[секрет скрыт]", text)
+    return SECRET_VALUE.sub(r"\1[секрет скрыт]", text)
 
 
 def register_updates(db, updates, chat_id, thread):
@@ -27,8 +47,8 @@ def register_updates(db, updates, chat_id, thread):
                 and not message.get("sender_chat")
                 and text
             ):
-                db.execute("INSERT OR IGNORE INTO jobs (id, text) VALUES (?, ?)",
-                           (message["message_id"], text))
+                db.execute("INSERT OR IGNORE INTO jobs (id, text, created_at) VALUES (?, ?, ?)",
+                           (message["message_id"], redact(text), message["date"]))
             db.execute("INSERT OR REPLACE INTO settings VALUES ('offset', ?)",
                        (update["update_id"] + 1,))
 
@@ -40,83 +60,82 @@ def init_db(db):
             id INTEGER PRIMARY KEY,
             text TEXT NOT NULL,
             status TEXT NOT NULL DEFAULT 'new',
-            result TEXT
+            result TEXT,
+            created_at INTEGER NOT NULL DEFAULT 0
         );
     """)
     with db:
+        if "created_at" not in {row[1] for row in db.execute("PRAGMA table_info(jobs)")}:
+            db.execute("ALTER TABLE jobs ADD COLUMN created_at INTEGER NOT NULL DEFAULT 0")
         db.execute("INSERT OR IGNORE INTO settings VALUES ('since', ?)", (int(time.time()),))
         db.execute(
-            "UPDATE jobs SET status='result', result=? WHERE status='running'",
-            ("Исполнитель перезапустился во время задачи. Проверь историю проекта перед повтором.",),
+            "UPDATE jobs SET status='new', result=NULL WHERE status IN ('queued', 'running') AND text<>''"
         )
 
 
-def reply(api, chat_id, thread, task_id, text):
-    budget = 3900
-    encoded = text.encode("utf-16-le")
-    if len(encoded) > budget * 2:
-        text = encoded[:budget * 2 - 2].decode("utf-16-le", errors="ignore") + "…"
-    api("sendMessage", {
-        "chat_id": chat_id,
-        "message_thread_id": thread,
-        "reply_parameters": {"message_id": task_id, "allow_sending_without_reply": True},
-        "link_preview_options": {"is_disabled": True},
-        "text": text,
-    })
+def save_request(task_id, text, created_at, thread):
+    relative = Path("docs/tasks") / f"telegram-{task_id}.md"
+    path = PROJECT / relative
+    if path.resolve() != path:
+        raise OSError("Путь к заявкам должен находиться в рабочем проекте.")
+    if path.exists():
+        if not path.is_file():
+            raise OSError("Путь заявки занят.")
+        return relative.as_posix()
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    date = datetime.fromtimestamp(created_at or time.time(), OMSK).strftime("%Y-%m-%d %H:%M")
+    note = (
+        f"# Заявка №{task_id}\n\n"
+        f"- Статус — новая\n"
+        f"- Создана — {date} (Омск)\n"
+        f"- Источник — Telegram, тема №{thread}\n\n"
+        f"## Задание\n\n{redact(text).strip()}\n"
+    )
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=PROJECT / ".git",
+                                     prefix="telegram-request-", delete=False) as handle:
+        staged = Path(handle.name)
+        try:
+            handle.write(note)
+            handle.flush()
+            os.fsync(handle.fileno())
+            try:
+                os.link(staged, path)
+            except FileExistsError:
+                if path.is_symlink() or not path.is_file():
+                    raise
+        finally:
+            staged.unlink(missing_ok=True)
+    return relative.as_posix()
 
 
-def send_pending(db, api, chat_id, thread):
+def save_pending(db, api, chat_id, thread):
     pending = db.execute(
-        "SELECT id, status, result FROM jobs WHERE status IN ('new', 'result') ORDER BY id LIMIT 8"
+        "SELECT id, text, created_at FROM jobs WHERE status='new' ORDER BY id LIMIT 8"
     ).fetchall()
-    for task_id, status, result in pending:
-        if status == "new":
-            text = f"Принято, задача №{task_id} добавлена в очередь."
-            next_status = "queued"
-        else:
-            text = result
-            next_status = "sent"
-        reply(api, chat_id, thread, task_id, text)
+    for task_id, text, created_at in pending:
+        path = save_request(task_id, text, created_at, thread)
+        api("sendMessage", {
+            "chat_id": chat_id,
+            "message_thread_id": thread,
+            "reply_parameters": {"message_id": task_id, "allow_sending_without_reply": True},
+            "text": f"Принято, заявка №{task_id} создана.\n{path}",
+        })
         with db:
-            if next_status == "sent":
-                db.execute("UPDATE jobs SET status='sent', text='', result=NULL WHERE id=?", (task_id,))
-            else:
-                db.execute("UPDATE jobs SET status='queued' WHERE id=?", (task_id,))
+            db.execute("UPDATE jobs SET status='sent', text='', result=NULL WHERE id=?", (task_id,))
 
 
 def serve(db, api, api_error, chat_id, thread):
-    future = None
-    current = None
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        while True:
-            if future is not None and future.done():
-                try:
-                    summary = future.result()
-                    result = f"Задача №{current} завершена.\n\n{summary}"
-                except TaskError as error:
-                    result = f"Задача №{current} остановилась. {error}"
-                except Exception as error:
-                    print(f"Задача №{current}: {type(error).__name__}", file=sys.stderr, flush=True)
-                    result = f"Задача №{current} остановилась из-за ошибки исполнителя."
-                with db:
-                    db.execute("UPDATE jobs SET status='result', result=? WHERE id=?", (result, current))
-                future = None
-            try:
-                send_pending(db, api, chat_id, thread)
-                if future is None:
-                    job = db.execute("SELECT id, text FROM jobs WHERE status='queued' ORDER BY id LIMIT 1").fetchone()
-                    if job:
-                        current, text = job
-                        with db:
-                            db.execute("UPDATE jobs SET status='running' WHERE id=?", (current,))
-                        future = pool.submit(run_task, current, text)
-                offset = db.execute("SELECT value FROM settings WHERE key='offset'").fetchone()
-                updates = api("getUpdates", {"offset": offset[0] if offset else 0,
-                                             "timeout": 3, "allowed_updates": ["message"]})
-                register_updates(db, updates, chat_id, thread)
-            except api_error as error:
-                print(error, file=sys.stderr, flush=True)
-                time.sleep(5)
+    while True:
+        try:
+            save_pending(db, api, chat_id, thread)
+            offset = db.execute("SELECT value FROM settings WHERE key='offset'").fetchone()
+            updates = api("getUpdates", {"offset": offset[0] if offset else 0,
+                                         "timeout": 3, "allowed_updates": ["message"]})
+            register_updates(db, updates, chat_id, thread)
+        except (api_error, OSError) as error:
+            print(error, file=sys.stderr, flush=True)
+            time.sleep(5)
 
 
 def main():
@@ -137,7 +156,7 @@ def main():
         raise SystemExit("Для очереди нужна частная группа с темами и бот-администратор.")
     if api("getWebhookInfo", {})["url"]:
         raise SystemExit("У бота уже настроен webhook. Второй получатель не запущен.")
-    print(f"Очередь Telegram активна в теме {thread}.", flush=True)
+    print(f"Приём заявок Telegram активен в теме {thread}.", flush=True)
     with closing(sqlite3.connect(RUNTIME / "tasks.sqlite3")) as db:
         init_db(db)
         serve(db, api, methods["TelegramError"], chat_id, thread)

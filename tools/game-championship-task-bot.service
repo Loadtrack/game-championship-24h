@@ -1,5 +1,5 @@
 [Unit]
-Description=Receive championship project tasks in the configured Telegram topic
+Description=Save championship requests from the configured Telegram topic
 After=network-online.target
 Wants=network-online.target
 ConditionPathExists=/root/.config/game-championship-24h/telegram.token
