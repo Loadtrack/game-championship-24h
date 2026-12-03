@@ -1,0 +1,23 @@
+[Unit]
+Description=Receive championship project tasks in the configured Telegram topic
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/root/.config/game-championship-24h/telegram.token
+ConditionPathExists=/root/.config/game-championship-24h/telegram.json
+
+[Service]
+Type=simple
+User=root
+StateDirectory=game-championship-agent
+StateDirectoryMode=0700
+WorkingDirectory=/root/game-championship-24h
+ExecStart=/usr/bin/python3 /root/game-championship-24h/tools/telegram_tasks.py --topic 11
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=15s
+TasksMax=256
+MemoryMax=3G
+
+[Install]
+WantedBy=multi-user.target
