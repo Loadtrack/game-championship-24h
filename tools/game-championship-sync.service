@@ -1,5 +1,7 @@
 [Unit]
 Description=Save and push the private championship project
+Wants=game-championship-telegram.service
+Before=game-championship-telegram.service
 
 [Service]
 Type=oneshot

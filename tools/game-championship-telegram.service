@@ -1,0 +1,11 @@
+[Unit]
+Description=Sync championship notes to Telegram topics
+ConditionPathExists=/root/.config/game-championship-24h/telegram.json
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/game-championship-24h
+ExecStart=/usr/bin/python3 /root/game-championship-24h/tools/sync-telegram.py
+TimeoutStartSec=90s
+UMask=0077
