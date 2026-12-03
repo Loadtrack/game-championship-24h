@@ -1,6 +1,7 @@
 [Unit]
 Description=Sync championship notes to Telegram topics
 ConditionPathExists=/root/.config/game-championship-24h/telegram.json
+ConditionPathExists=/root/.config/game-championship-24h/telegram.token
 
 [Service]
 Type=oneshot

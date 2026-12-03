@@ -13,6 +13,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = Path("/root/.config/game-championship-24h/telegram.json")
+TOKEN_FILE = CONFIG.with_name("telegram.token")
 STATE = ROOT / ".git/telegram-sync.json"
 REPOSITORY = "https://github.com/Loadtrack/game-championship-24h"
 MESSAGE_LIMIT = 4000
@@ -101,7 +102,7 @@ def publish(token: str, chat_id: int, thread: int | None, text: str, previous: d
 
 def sync() -> int:
     settings = json.loads(CONFIG.read_text(encoding="utf-8"))
-    token = settings["bot_token"]
+    token = TOKEN_FILE.read_text(encoding="utf-8").strip()
     if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
         raise ValueError("Укажи действующий токен бота в локальной конфигурации.")
     chat_id = settings["chat_id"]
