@@ -5,7 +5,8 @@ const Parking := preload("res://dispatch/parking.gd")
 const TERMINAL := preload("res://art/terminal.webp")
 const PASSENGERS := [
 	preload("res://art/passenger_1.svg"), preload("res://art/passenger_2.svg"),
-	preload("res://art/passenger_3.svg"), preload("res://art/passenger_4.svg")
+	preload("res://art/passenger_3.svg"), preload("res://art/passenger_4.svg"),
+	preload("res://art/passenger_green.svg"), preload("res://art/passenger_plum.svg")
 ]
 const INK := Color("#172e32")
 const CREAM := Color("#fff4d9")
@@ -20,6 +21,7 @@ enum Motion { IDLE, ARRIVE, BOARD, DEPART }
 @onready var parking: Parking = $Parking
 @onready var result: Panel = $Result
 @onready var replay: Button = $Result/Replay
+var level := 0
 var route := Route.new()
 var bold := FontVariation.new()
 var motion := Motion.IDLE
@@ -36,6 +38,8 @@ func _ready() -> void:
 	get_parent_control().resized.connect(_fit_page)
 	resized.connect(_layout)
 	replay.pressed.connect(_restart)
+	$Undo.pressed.connect(_undo)
+	$Result/Action.pressed.connect(_result_action)
 	_fit_page()
 	_restart()
 	_request_portrait()
@@ -64,7 +68,7 @@ func _layout() -> void:
 	var side := minf(size.x - 84, size.y - 655)
 	parking.size = Vector2.ONE * side
 	parking.position = Vector2((size.x - side) * 0.5, 620 + (size.y - 645 - side) * 0.5)
-	result.size = Vector2(minf(size.x - 120, 570), 264)
+	result.size = Vector2(minf(size.x - 120, 570), 349)
 	result.position = parking.position + (parking.size - result.size) * 0.5
 	queue_redraw()
 
@@ -83,34 +87,62 @@ func _style_result() -> void:
 		var style := StyleBoxFlat.new()
 		style.bg_color = FOREST if state == "hover" else INK
 		style.set_corner_radius_all(10)
-		replay.add_theme_stylebox_override(state, style)
+		for button: Button in [replay, $Undo, $Result/Action]:
+			button.add_theme_stylebox_override(state, style)
+	$Undo.add_theme_font_size_override("font_size", 23)
+	$Result/Action.add_theme_font_size_override("font_size", 28)
 	replay.add_theme_font_size_override("font_size", 28)
 	replay.add_theme_color_override("font_color", CREAM)
 
 
 func _restart() -> void:
-	route = Route.new()
+	route = Route.new(level)
 	parking.route = route
 	parking.locked = false
 	parking.cancel_press()
 	motion = Motion.IDLE
 	animated_bus = Route.EMPTY
 	result.hide()
+	$Undo.hide()
 	status = "В автобусе 2 кресла"
 	parking.queue_redraw()
 	queue_redraw()
+
+
+func _undo() -> void:
+	if route.history.is_empty() or (parking.locked and not result.visible):
+		return
+	route.undo()
+	result.hide()
+	parking.locked = false
+	parking.cancel_press()
+	$Undo.visible = not route.history.is_empty()
+	$Undo.disabled = false
+	status = "Ход отменён"
+	parking.queue_redraw()
+	queue_redraw()
+
+
+func _result_action() -> void:
+	if route.stranded():
+		_undo()
+	else:
+		level = 1 - level
+		_restart()
 
 
 func _dispatch(bus: int) -> void:
 	if parking.locked or not route.parking.has(bus):
 		return
 	parking.locked = true
+	$Undo.disabled = true
 	var gap := route.clearance(bus)
 	status = "Выезд перекрыт" if gap != Route.EMPTY else "Автобус выезжает"
 	queue_redraw()
 	await parking.slide(bus, gap)
 	if gap != Route.EMPTY:
 		parking.locked = false
+		$Undo.disabled = false
 		return
 	route.dock(bus)
 	await _animate(Motion.ARRIVE, bus, 0.25)
@@ -124,13 +156,25 @@ func _dispatch(bus: int) -> void:
 			await _animate(Motion.DEPART, boarding_bus, 0.42)
 			route.depart(boarding_bus)
 		boarding_bus = route.next_boarding_bus()
-	if route.complete():
-		status = "Парковка свободна"
-		$Result/Report.text = "4 пассажира · %d хода" % route.moves
+	$Undo.visible = true
+	$Undo.disabled = false
+	if route.complete() or route.stranded():
+		if route.complete():
+			status = "Парковка свободна"
+			$Result/Title.text = "Рейс завершён"
+			$Result/Report.text = "Пассажиров: %d · Ходов: %d" % [route.tickets.size(), route.moves]
+			$Result/Action.text = "Следующий рейс" if level == 0 else "К первому рейсу"
+		else:
+			status = "Перрон заполнен"
+			$Result/Title.text = "Мест больше нет"
+			var colors := ["красный", "синий", "зелёный", "сиреневый"]
+			$Result/Report.text = "Очередь ждёт %s автобус." % colors[route.tickets[route.queue.front()]]
+			$Result/Action.text = "Отменить ход"
+			$Undo.hide()
 		result.show()
-		replay.grab_focus()
+		$Result/Action.grab_focus()
 	else:
-		status = "Очередь ждёт красный"
+		status = "Пассажиры ждут"
 		parking.locked = false
 	queue_redraw()
 
@@ -168,13 +212,13 @@ func _draw() -> void:
 	var banner := Rect2(0, 52, w, 175)
 	var crop_height := TERMINAL.get_width() * banner.size.y / w
 	draw_texture_rect_region(TERMINAL, banner, Rect2(0, (TERMINAL.get_height() - crop_height) * 0.39, TERMINAL.get_width(), crop_height))
-	_text(Vector2(30, 124), "Первый", 65, INK, true)
-	_text(Vector2(30, 191), "рейс", 74, INK, true)
+	_text(Vector2(30, 124), "Первый" if level == 0 else "Час", 65, INK, true)
+	_text(Vector2(30, 191), "рейс" if level == 0 else "пик", 74, INK, true)
 	draw_rect(Rect2(0, 227, w, 5), GOLD)
 	draw_rect(Rect2(0, 232, w, 191), PAPER)
 	_text(Vector2(34, 274), "Очередь", 34, INK, true)
 	var n := route.queue.size()
-	var totals := ["Пусто", "1 пассажир", "2 пассажира", "3 пассажира", "4 пассажира"]
+	var totals := ["Пусто", "1 пассажир", "2 пассажира", "3 пассажира", "4 пассажира", "5 пассажиров", "6 пассажиров", "7 пассажиров", "8 пассажиров"]
 	_text(Vector2(w - 202, 272), totals[n], 22, FOREST, false, 167, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_line(Vector2(35, 285), Vector2(w - 35, 285), Color("#c9c7b5"), 2)
 	_draw_queue()
@@ -191,11 +235,18 @@ func _draw() -> void:
 		var current := _queue_center(0).lerp(target, phase)
 		current.y -= 35.0 * sin(phase * PI)
 		var dimensions := Vector2(88, 98) * lerpf(1.0, 0.34, phase)
-		draw_texture_rect(PASSENGERS[route.queue.front()], Rect2(current - dimensions * 0.5, dimensions), false)
+		draw_texture_rect(_passenger(route.queue.front()), Rect2(current - dimensions * 0.5, dimensions), false)
 
 
 func _queue_center(index: float) -> Vector2:
-	return Vector2(34 + (index + 0.5) * (size.x - 68) / 4.0, 341)
+	return Vector2(34 + (index + 0.5) * (size.x - 68) / route.tickets.size(), 341)
+
+
+func _passenger(ticket: int) -> Texture2D:
+	var bus := route.tickets[ticket]
+	if bus < 2:
+		return PASSENGERS[bus * 2 + ticket % 2]
+	return PASSENGERS[bus + 2]
 
 
 func _draw_queue() -> void:
@@ -204,7 +255,8 @@ func _draw_queue() -> void:
 			continue
 		var offset := phase if motion == Motion.BOARD else 0.0
 		var center := _queue_center(i - offset)
-		draw_texture_rect(PASSENGERS[route.queue[i]], Rect2(center - Vector2(44, 49), Vector2(88, 98)), false)
+		var dimensions := Vector2(88, 98) * minf(1.0, (size.x - 68) / route.tickets.size() / 90.0)
+		draw_texture_rect(_passenger(route.queue[i]), Rect2(center - dimensions * 0.5, dimensions), false)
 	if not route.queue.is_empty():
 		_text(Vector2(_queue_center(0).x - 55, 413), "Первый", 20, INK, true, 110, HORIZONTAL_ALIGNMENT_CENTER)
 

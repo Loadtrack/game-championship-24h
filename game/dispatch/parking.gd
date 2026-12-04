@@ -4,7 +4,8 @@ signal bus_tapped(bus: int)
 
 const Route := preload("res://dispatch/first_route.gd")
 const GRID := preload("res://art/parking.svg")
-const VEHICLES := [preload("res://art/bus_red.svg"), preload("res://art/bus_blue.svg")]
+const VEHICLES := [preload("res://art/bus_red.svg"), preload("res://art/bus_blue.svg"),
+	preload("res://art/bus_green.svg"), preload("res://art/bus_plum.svg")]
 
 var route: Route
 var locked := false
@@ -20,8 +21,8 @@ func _draw() -> void:
 		return
 	var cell := size.x / Route.GRID_SIZE
 	for bus in route.parking:
-		var direction := Vector2(Route.DIRECTION[bus])
-		var center := (Vector2(Route.REAR[bus]) + Vector2(0.5, 0.5) + direction * 0.5) * cell
+		var direction := Vector2(route.direction[bus])
+		var center := (Vector2(route.rear[bus]) + Vector2(0.5, 0.5) + direction * 0.5) * cell
 		if bus == moving_bus:
 			center += direction * displacement * cell
 		var dimensions := Vector2(240, 104) * (cell / 124.0)
@@ -63,8 +64,12 @@ func slide(bus: int, gap: int) -> void:
 	var motion := create_tween().set_trans(Tween.TRANS_QUAD)
 	if gap == Route.EMPTY:
 		# Distance from the rear of the bus to the exit, in cells.
-		var tail: Vector2i = Route.REAR[bus]
-		var distance := Route.GRID_SIZE - tail.x if Route.DIRECTION[bus] == Vector2i.RIGHT else tail.y + 1
+		var tail: Vector2i = route.rear[bus]
+		var dir := route.direction[bus]
+		var distance := 0
+		while Rect2i(0, 0, Route.GRID_SIZE, Route.GRID_SIZE).has_point(tail):
+			distance += 1
+			tail += dir
 		motion.tween_method(_place_bus, 0.0, float(distance), 0.38).set_ease(Tween.EASE_IN)
 	else:
 		var contact := gap + 0.17

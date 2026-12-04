@@ -55,7 +55,25 @@ func _run() -> void:
 		await process_frame
 	_check(history == ["0,0;2", "0,0;1", "1,0;1", "2,0;1", "2,0;2", "2,1;2", "2,2;2"], "Неверная последовательность посадки и отправлений: %s" % [history])
 	_check(state.moves == 2 and state.complete() and screen.get_node("Result").visible, "Победа ожидается после двух ходов")
-	var replay: Button = screen.get_node("Result/Replay")
+	_click_button("Result/Action")
+	await process_frame
+	await _check_rush_hour()
+	_click_button("Result/Action")
+	await process_frame
+	_tap(Vector2i(3, 2))
+	await _settle()
+	_tap(Vector2i(0, 2))
+	await _settle()
+	_click_button("Result/Replay")
+	state = screen.get("route")
+	_check(state.moves == 0 and state.queue.size() == 4 and state.parking == [0, 1] and not screen.get_node("Result").visible, "Кнопка повтора должна восстановить исходный рейс")
+	if failures == 0:
+		print("Первый рейс пройден и начат заново. Касания, очередь, перрон и число ходов проверены.")
+	quit(1 if failures else 0)
+
+
+func _click_button(path: String) -> void:
+	var replay: Button = screen.get_node(path)
 	var point := replay.get_global_transform_with_canvas() * (replay.size * 0.5)
 	for down in [true, false]:
 		var click := InputEventMouseButton.new()
@@ -63,8 +81,33 @@ func _run() -> void:
 		click.button_index = MOUSE_BUTTON_LEFT
 		click.pressed = down
 		root.push_input(click, true)
-	state = screen.get("route")
-	_check(state.moves == 0 and state.queue.size() == 4 and state.parking == [0, 1] and not screen.get_node("Result").visible, "Кнопка повтора должна восстановить исходный рейс")
-	if failures == 0:
-		print("Первый рейс пройден и начат заново. Касания, очередь, перрон и число ходов проверены.")
-	quit(1 if failures else 0)
+
+
+func _settle() -> void:
+	await process_frame
+	var board = screen.get_node("Parking")
+	var deadline := Time.get_ticks_msec() + 8500
+	while board.locked and not screen.get_node("Result").visible and Time.get_ticks_msec() < deadline:
+		await process_frame
+
+
+func _check_rush_hour() -> void:
+	var state = screen.get("route")
+	_check(state.tickets.size() == 8 and state.moves == 0, "Второй рейс должен открыться с пустым перроном")
+	for cell in [Vector2i(3, 2), Vector2i(1, 0), Vector2i(4, 3)]:
+		_tap(cell)
+		await _settle()
+	_check(state.stranded() and state.bays == [1, 2, 3] and screen.get_node("Result").visible, "Три автобуса заполнили перрон перед красным билетом")
+	_click_button("Result/Action")
+	_check(not state.stranded() and state.moves == 2 and state.bays == [1, 2, -1], "Отмена поражения должна освободить последнее место")
+	_tap(Vector2i(0, 2))
+	await _settle()
+	_check(not state.stranded() and state.seats == [2, 2, 1, 0] and state.queue == [5, 6, 7], "После заполнения перрона нужно завершить возможную посадку")
+	_click_button("Undo")
+	_check(state.queue.size() == 8 and state.seats == [0, 0, 0, 0] and state.parking == [0, 3] and state.bays == [1, 2, -1], "Отмена должна вернуть всю цепочку посадок")
+	_click_button("Undo")
+	_check(state.parking == [0, 2, 3] and state.moves == 1, "Повторная отмена должна вернуть предыдущую позицию")
+	for cell in [Vector2i(1, 0), Vector2i(0, 2), Vector2i(4, 3)]:
+		_tap(cell)
+		await _settle()
+	_check(state.complete() and state.moves == 4 and screen.get_node("Result").visible, "Исправленный второй рейс должен завершиться победой")
