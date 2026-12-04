@@ -1,0 +1,21 @@
+config_version=5
+
+[application]
+config/name="Два течения"
+config/description="Речной почтовый рейс по Омску"
+run/main_scene="res://River.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://art/mark.svg"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1088
+window/size/window_height_override=612
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.94, 0.9, 0.8, 1)
