@@ -28,8 +28,27 @@ cat >> "$stage/rpm/ru.prirechny.avtovokzal.desktop" <<'DESKTOP'
 Orientation=Portrait
 DESKTOP
 cp -R "$root/assets/aurora-icons" "$stage/icons"
+cp -R "$root/assets/licenses" "$stage/licenses"
+cp "$stage/LICENSE.md" "$stage/licenses/Contest-template-BSD.txt"
+spec="$stage/rpm/ru.prirechny.avtovokzal.spec"
+# The template's BSD license covers its packaging files. Ship the notices
+# alongside the engine and the libraries actually taken from the target SDK.
+sed -i 's/^License:.*/License: Other (see included notices)/' "$spec"
+cat > "$work/package-notices" <<'SPEC'
+notices="%{buildroot}%{_datadir}/%{name}/licenses"
+mkdir -p "${notices}"
+install -m 0644 "${PROJECT_DIR}"/licenses/*.txt "${notices}/"
+install -m 0644 "${SYSROOT}"/usr/share/licenses/freetype-*/FTL.TXT "${notices}/FreeType.txt"
+install -m 0644 "${SYSROOT}"/usr/share/licenses/libxkbcommon-*/LICENSE "${notices}/libxkbcommon.txt"
+
+SPEC
+awk -v notices="$work/package-notices" '
+    /^%files$/ { while ((getline line < notices) > 0) print line }
+    { print }
+' "$spec" > "$work/final.spec"
+mv "$work/final.spec" "$spec"
 tar -C "$root/game" --exclude=.godot --exclude=.gitkeep --exclude=export_credentials.cfg -cf - . | tar -C "$stage" -xf -
-for dir in ci certs icons rpm scripts; do
+for dir in ci certs icons licenses rpm scripts; do
     touch "$stage/$dir/.gdignore"
 done
 cat > "$stage/README.md" <<'README'
