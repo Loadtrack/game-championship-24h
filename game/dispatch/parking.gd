@@ -1,0 +1,81 @@
+extends Control
+
+signal bus_tapped(bus: int)
+
+const Route := preload("res://dispatch/first_route.gd")
+const GRID := preload("res://art/parking.svg")
+const VEHICLES := [preload("res://art/bus_red.svg"), preload("res://art/bus_blue.svg")]
+
+var route: Route
+var locked := false
+var pressed_bus := Route.EMPTY
+var pointer := -2
+var moving_bus := Route.EMPTY
+var displacement := 0.0
+
+
+func _draw() -> void:
+	draw_texture_rect(GRID, Rect2(Vector2.ZERO, size), false)
+	if route == null:
+		return
+	var cell := size.x / Route.GRID_SIZE
+	for bus in route.parking:
+		var direction := Vector2(Route.DIRECTION[bus])
+		var center := (Vector2(Route.REAR[bus]) + Vector2(0.5, 0.5) + direction * 0.5) * cell
+		if bus == moving_bus:
+			center += direction * displacement * cell
+		var dimensions := Vector2(240, 104) * (cell / 124.0)
+		draw_set_transform(center, direction.angle())
+		draw_texture_rect(VEHICLES[bus], Rect2(-dimensions * 0.5, dimensions), false)
+		draw_set_transform(Vector2.ZERO)
+
+
+func _gui_input(event: InputEvent) -> void:
+	if locked or route == null or event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventScreenTouch:
+		_handle_pointer(event.index, event.position, event.pressed, event.canceled)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_handle_pointer(-1, event.position, event.pressed, event.canceled)
+
+
+func _handle_pointer(id: int, point: Vector2, pressed: bool, canceled: bool) -> void:
+	var cell := Vector2i((point / (size.x / Route.GRID_SIZE)).floor())
+	var bus := route.bus_at(cell)
+	if pressed and (pointer == -2 or pointer == id):
+		pointer = id
+		pressed_bus = bus
+	elif not pressed and pointer == id:
+		var trigger := not canceled and bus != Route.EMPTY and pressed_bus == bus
+		cancel_press()
+		if trigger:
+			bus_tapped.emit(bus)
+	accept_event()
+
+
+func cancel_press() -> void:
+	pressed_bus = Route.EMPTY
+	pointer = -2
+
+
+func slide(bus: int, gap: int) -> void:
+	moving_bus = bus
+	var motion := create_tween().set_trans(Tween.TRANS_QUAD)
+	if gap == Route.EMPTY:
+		# Distance from the rear of the bus to the exit, in cells.
+		var tail: Vector2i = Route.REAR[bus]
+		var distance := Route.GRID_SIZE - tail.x if Route.DIRECTION[bus] == Vector2i.RIGHT else tail.y + 1
+		motion.tween_method(_place_bus, 0.0, float(distance), 0.38).set_ease(Tween.EASE_IN)
+	else:
+		var contact := gap + 0.17
+		motion.tween_method(_place_bus, 0.0, contact, 0.17).set_ease(Tween.EASE_IN)
+		motion.tween_method(_place_bus, contact, 0.0, 0.23).set_ease(Tween.EASE_OUT)
+	await motion.finished
+	moving_bus = Route.EMPTY
+	displacement = 0.0
+	queue_redraw()
+
+
+func _place_bus(value: float) -> void:
+	displacement = value
+	queue_redraw()
