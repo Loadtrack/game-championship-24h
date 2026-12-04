@@ -32,14 +32,19 @@ func bus_at(cell: Vector2i) -> int:
 
 # Returns the number of unobstructed cells, or EMPTY for a clear exit.
 func clearance(bus: int) -> int:
-	var cell: Vector2i = layout.rear[bus] + 2 * layout.direction[bus]
-	var gap := 0
-	while Rect2i(Vector2i.ZERO, layout.grid).has_point(cell):
-		if bus_at(cell) != EMPTY:
-			return gap
-		cell += layout.direction[bus]
-		gap += 1
-	return EMPTY
+	var step := layout.direction[bus]
+	var nose := layout.rear[bus] + step
+	var nearest := EMPTY
+	for other in parking:
+		if other == bus:
+			continue
+		for cell: Vector2i in [layout.rear[other], layout.rear[other] + layout.direction[other]]:
+			var offset := cell - nose
+			var distance := offset.x * step.x + offset.y * step.y
+			if distance > 0 and offset == step * distance:
+				if nearest == EMPTY or distance - 1 < nearest:
+					nearest = distance - 1
+	return nearest
 
 
 func dock(bus: int) -> void:

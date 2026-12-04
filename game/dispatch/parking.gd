@@ -68,10 +68,11 @@ func slide(bus: int, gap: int) -> void:
 		# Distance from the rear of the bus to the exit, in cells.
 		var tail: Vector2i = route.layout.rear[bus]
 		var dir := route.layout.direction[bus]
-		var distance := 0
-		while Rect2i(Vector2i.ZERO, route.layout.grid).has_point(tail):
-			distance += 1
-			tail += dir
+		var distance: int
+		if dir.x != 0:
+			distance = route.layout.grid.x - tail.x if dir.x > 0 else tail.x + 1
+		else:
+			distance = route.layout.grid.y - tail.y if dir.y > 0 else tail.y + 1
 		motion.tween_method(_place_bus, 0.0, float(distance), 0.38).set_ease(Tween.EASE_IN)
 	else:
 		var contact := gap + 0.17

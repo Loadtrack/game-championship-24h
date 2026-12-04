@@ -22,7 +22,7 @@ enum Motion { IDLE, ARRIVE, BOARD, DEPART }
 @onready var result: Panel = $Result
 @onready var replay: Button = $Result/Replay
 var level := 0
-var route := Route.new()
+var route: Route
 var bold := FontVariation.new()
 var motion := Motion.IDLE
 var animated_bus := Route.EMPTY
@@ -66,10 +66,12 @@ func _fit_page() -> void:
 
 func _layout() -> void:
 	var side := minf(size.x - 84, size.y - 655)
-	parking.size = Vector2.ONE * side
-	parking.position = Vector2((size.x - side) * 0.5, 620 + (size.y - 645 - side) * 0.5)
+	var board_center := Vector2(size.x * 0.5, 620 + (size.y - 645) * 0.5)
+	var grid := Vector2(route.layout.grid) if route else Vector2.ONE
+	parking.size = grid * (side / maxf(grid.x, grid.y))
+	parking.position = board_center - parking.size * 0.5
 	result.size = Vector2(minf(size.x - 120, 570), 349)
-	result.position = parking.position + (parking.size - result.size) * 0.5
+	result.position = board_center - result.size * 0.5
 	queue_redraw()
 
 
@@ -96,15 +98,25 @@ func _style_result() -> void:
 
 
 func _restart() -> void:
-	route = Route.new(level)
+	var definition := DispatchLevel.read_file(DispatchLevel.CAMPAIGN[level])
+	route = Route.new(definition) if definition.error.is_empty() else null
 	parking.route = route
-	parking.locked = false
+	parking.locked = route == null
 	parking.cancel_press()
 	motion = Motion.IDLE
 	animated_bus = Route.EMPTY
-	result.hide()
 	$Undo.hide()
-	status = "В автобусе 2 кресла"
+	$Result/Action.visible = route != null or level != 0
+	if not route:
+		push_error(definition.error)
+		$Result/Title.text = "Ошибка уровня"
+		$Result/Report.text = definition.error
+		$Result/Action.text = "К первому рейсу"
+		result.show()
+	else:
+		result.hide()
+		status = "В автобусе 2 кресла" if definition.capacities.count(2) == definition.capacities.size() else "Выберите автобус"
+	_layout()
 	parking.queue_redraw()
 	queue_redraw()
 
@@ -124,10 +136,13 @@ func _undo() -> void:
 
 
 func _result_action() -> void:
-	if route.stranded():
+	if not route:
+		level = 0
+		_restart()
+	elif route.stranded():
 		_undo()
 	else:
-		level = 1 - level
+		level = (level + 1) % DispatchLevel.CAMPAIGN.size()
 		_restart()
 
 
@@ -151,7 +166,7 @@ func _dispatch(bus: int) -> void:
 		status = "Идёт посадка"
 		await _animate(Motion.BOARD, boarding_bus, 0.34)
 		route.board(boarding_bus)
-		if route.seats[boarding_bus] == Route.CAPACITY:
+		if route.seats[boarding_bus] == route.layout.capacities[boarding_bus]:
 			status = "Автобус отправляется"
 			await _animate(Motion.DEPART, boarding_bus, 0.42)
 			route.depart(boarding_bus)
@@ -162,13 +177,13 @@ func _dispatch(bus: int) -> void:
 		if route.complete():
 			status = "Парковка свободна"
 			$Result/Title.text = "Рейс завершён"
-			$Result/Report.text = "Пассажиров: %d · Ходов: %d" % [route.tickets.size(), route.moves]
-			$Result/Action.text = "Следующий рейс" if level == 0 else "К первому рейсу"
+			$Result/Report.text = "Пассажиров: %d · Ходов: %d" % [route.layout.tickets.size(), route.moves]
+			$Result/Action.text = "Следующий рейс" if level + 1 < DispatchLevel.CAMPAIGN.size() else "К первому рейсу"
 		else:
 			status = "Перрон заполнен"
 			$Result/Title.text = "Мест больше нет"
 			var colors := ["красный", "синий", "зелёный", "сиреневый"]
-			$Result/Report.text = "Очередь ждёт %s автобус." % colors[route.tickets[route.queue.front()]]
+			$Result/Report.text = "Очередь ждёт %s автобус." % colors[route.layout.tickets[route.queue.front()]]
 			$Result/Action.text = "Отменить ход"
 			$Undo.hide()
 		result.show()
@@ -202,7 +217,7 @@ func _text(at: Vector2, words: String, height: int, color: Color, heavy := false
 
 
 func _draw() -> void:
-	if not is_node_ready():
+	if not is_node_ready() or not route:
 		return
 	var w := size.x
 	draw_rect(Rect2(Vector2.ZERO, size), ASPHALT)
@@ -212,19 +227,28 @@ func _draw() -> void:
 	var banner := Rect2(0, 52, w, 175)
 	var crop_height := TERMINAL.get_width() * banner.size.y / w
 	draw_texture_rect_region(TERMINAL, banner, Rect2(0, (TERMINAL.get_height() - crop_height) * 0.39, TERMINAL.get_width(), crop_height))
-	_text(Vector2(30, 124), "Первый" if level == 0 else "Час", 65, INK, true)
-	_text(Vector2(30, 191), "рейс" if level == 0 else "пик", 74, INK, true)
+	var lines := route.layout.title.split(" ", false, 1)
+	_text(Vector2(30, 124), lines[0], 65, INK, true)
+	if lines.size() > 1:
+		_text(Vector2(30, 191), lines[1], 74, INK, true)
 	draw_rect(Rect2(0, 227, w, 5), GOLD)
 	draw_rect(Rect2(0, 232, w, 191), PAPER)
 	_text(Vector2(34, 274), "Очередь", 34, INK, true)
 	var n := route.queue.size()
-	var totals := ["Пусто", "1 пассажир", "2 пассажира", "3 пассажира", "4 пассажира", "5 пассажиров", "6 пассажиров", "7 пассажиров", "8 пассажиров"]
-	_text(Vector2(w - 202, 272), totals[n], 22, FOREST, false, 167, HORIZONTAL_ALIGNMENT_RIGHT)
+	var total := "%d пассажиров" % n
+	if n == 0:
+		total = "Пусто"
+	elif n % 100 < 11 or n % 100 > 14:
+		if n % 10 == 1:
+			total = "%d пассажир" % n
+		elif n % 10 in [2, 3, 4]:
+			total = "%d пассажира" % n
+	_text(Vector2(w - 202, 272), total, 22, FOREST, false, 167, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_line(Vector2(35, 285), Vector2(w - 35, 285), Color("#c9c7b5"), 2)
 	_draw_queue()
 	draw_rect(Rect2(0, 423, w, 141), SAGE)
 	_text(Vector2(34, 465), "Перрон", 34, INK, true)
-	_text(Vector2(w - 227, 462), "Свободно %d / 3" % route.bays.count(Route.EMPTY), 22, FOREST, false, 192, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(w - 227, 462), "Свободно %d / %d" % [route.bays.count(Route.EMPTY), route.bays.size()], 22, FOREST, false, 192, HORIZONTAL_ALIGNMENT_RIGHT)
 	for i in range(route.bays.size()):
 		_draw_bay(i)
 	draw_rect(Rect2(0, 562, w, 5), GOLD.darkened(0.15))
@@ -239,30 +263,30 @@ func _draw() -> void:
 
 
 func _queue_center(index: float) -> Vector2:
-	return Vector2(34 + (index + 0.5) * (size.x - 68) / route.tickets.size(), 341)
+	return Vector2(34 + (index + 0.5) * (size.x - 68) / mini(8, route.layout.tickets.size()), 341)
 
 
 func _passenger(ticket: int) -> Texture2D:
-	var bus := route.tickets[ticket]
-	if bus < 2:
-		return PASSENGERS[bus * 2 + ticket % 2]
-	return PASSENGERS[bus + 2]
+	var color := route.layout.tickets[ticket]
+	if color < 2:
+		return PASSENGERS[color * 2 + ticket % 2]
+	return PASSENGERS[color + 2]
 
 
 func _draw_queue() -> void:
-	for i in range(route.queue.size()):
+	for i in range(mini(8, route.queue.size())):
 		if motion == Motion.BOARD and i == 0:
 			continue
 		var offset := phase if motion == Motion.BOARD else 0.0
 		var center := _queue_center(i - offset)
-		var dimensions := Vector2(88, 98) * minf(1.0, (size.x - 68) / route.tickets.size() / 90.0)
+		var dimensions := Vector2(88, 98) * minf(1.0, (size.x - 68) / mini(8, route.layout.tickets.size()) / 90.0)
 		draw_texture_rect(_passenger(route.queue[i]), Rect2(center - dimensions * 0.5, dimensions), false)
 	if not route.queue.is_empty():
 		_text(Vector2(_queue_center(0).x - 55, 413), "Первый", 20, INK, true, 110, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 func _bay_rect(index: int) -> Rect2:
-	var span := (size.x - 92) / 3.0
+	var span := (size.x - 68 - 12 * (route.bays.size() - 1)) / route.bays.size()
 	return Rect2(34 + index * (span + 12), 477, span, 70)
 
 
@@ -275,8 +299,9 @@ func _draw_bay(index: int) -> void:
 	if bus == Route.EMPTY:
 		_text(Vector2(slot.position.x, 522), number, 28, FOREST, true, slot.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 		return
-	var texture_size := Vector2(110, 48)
-	var center := slot.get_center() - Vector2(24, 0)
+	var compact := slot.size.x < 154
+	var texture_size := Vector2(110, 48) * minf(1.0, (slot.size.x - 12) / 184.0) if compact else Vector2(110, 48)
+	var center := slot.get_center() - (Vector2(0, 10) if compact else Vector2(24, 0))
 	var tint := Color.WHITE
 	if bus == animated_bus and motion == Motion.ARRIVE:
 		center.y += 14 * (1.0 - phase)
@@ -284,5 +309,9 @@ func _draw_bay(index: int) -> void:
 	elif bus == animated_bus and motion == Motion.DEPART:
 		center.x += 40 * phase
 		tint.a = 1.0 - phase
-	draw_texture_rect(Parking.VEHICLES[bus], Rect2(center - texture_size * 0.5, texture_size), false, tint)
-	_text(Vector2(slot.end.x - 52, 518), "%d/2" % route.seats[bus], 20, INK, true)
+	draw_texture_rect(Parking.VEHICLES[route.layout.colors[bus]], Rect2(center - texture_size * 0.5, texture_size), false, tint)
+	var load_text := "%d/%d" % [route.seats[bus], route.layout.capacities[bus]]
+	if compact:
+		_text(Vector2(slot.position.x, 539), load_text, 18, INK, true, slot.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	else:
+		_text(Vector2(slot.end.x - 54, 518), load_text, 20, INK, true)

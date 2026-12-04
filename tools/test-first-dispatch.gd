@@ -93,7 +93,7 @@ func _settle() -> void:
 
 func _check_rush_hour() -> void:
 	var state = screen.get("route")
-	_check(state.tickets.size() == 8 and state.moves == 0, "Второй рейс должен открыться с пустым перроном")
+	_check(state.layout.tickets.size() == 8 and state.moves == 0, "Второй рейс должен открыться с пустым перроном")
 	for cell in [Vector2i(3, 2), Vector2i(1, 0), Vector2i(4, 3)]:
 		_tap(cell)
 		await _settle()

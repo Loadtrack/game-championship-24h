@@ -51,12 +51,13 @@ tar -C "$root/game" --exclude=.godot --exclude=.gitkeep --exclude=export_credent
 for dir in ci certs icons licenses rpm scripts; do
     touch "$stage/$dir/.gdignore"
 done
+cp "$root/docs/LEVELS.md" "$stage/LEVELS.md"
 cat > "$stage/README.md" <<'README'
 # Автовокзал · Приречный
 
 Два уровня головоломки для ОС Аврора. Коснитесь автобуса, чтобы он выехал по стрелке. Если путь перекрыт, автобус возвращается. Пассажиры садятся по очереди, цвет и знак билета совпадают с маршрутом. Полный автобус уезжает. После первого рейса доступен «Час пик». Отмена возвращает состояние перед последним выездом, в том числе после поражения.
 
-Откройте `project.godot` в Godot `4.4.1-auroraos-4` и нажмите F6 в сцене `dispatch/first_dispatch.tscn` или F5 для запуска проекта. Оба рейса заданы в `dispatch/first_route.gd`. Формат кампании JSON запланирован для следующих уровней.
+Откройте `project.godot` в Godot `4.4.1-auroraos-4` и нажмите F6 в сцене `dispatch/first_dispatch.tscn` или F5 для запуска проекта. Оба рейса загружаются из папки `levels`. Структура JSON описана в [формате уровня](LEVELS.md).
 
 Для сборки включите CI/CD в командном репозитории GitVerse из шаблона ПМиФИ. Workflow собирает подписанные RPM для aarch64 и armv7hl и сохраняет их в артефакте `aurora-rpm`. Для локальной проверки в контейнере `hub.omp.ru/public/sdk-build-tools:5.1.3` выполните `sh ci/build_rpm.sh`. Пакеты появятся в `out/`.
 
