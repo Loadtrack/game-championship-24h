@@ -1,0 +1,153 @@
+{
+  "id": "level_07",
+  "title": "Перрон на пределе",
+  "city": "Omsk",
+  "city_label": "Городской маршрут",
+  "board": {
+    "width": 8,
+    "height": 7
+  },
+  "platform_slots": 4,
+  "difficulty": 3,
+  "description": "Освободи коридор и отправь рейсы в правильной последовательности.",
+  "theme": "autumn",
+  "buses": [
+    {
+      "id": "bus_violet",
+      "color": "violet",
+      "x": 0,
+      "y": 0,
+      "length": 2,
+      "orientation": "horizontal",
+      "direction": "right",
+      "capacity": 2
+    },
+    {
+      "id": "bus_yellow",
+      "color": "yellow",
+      "x": 6,
+      "y": 1,
+      "length": 2,
+      "orientation": "vertical",
+      "direction": "up",
+      "capacity": 2
+    },
+    {
+      "id": "bus_blue",
+      "color": "blue",
+      "x": 4,
+      "y": 1,
+      "length": 2,
+      "orientation": "vertical",
+      "direction": "down",
+      "capacity": 2
+    },
+    {
+      "id": "bus_red",
+      "color": "red",
+      "x": 0,
+      "y": 2,
+      "length": 3,
+      "orientation": "horizontal",
+      "direction": "right",
+      "capacity": 3
+    },
+    {
+      "id": "bus_green",
+      "color": "green",
+      "x": 0,
+      "y": 4,
+      "length": 3,
+      "orientation": "horizontal",
+      "direction": "right",
+      "capacity": 3
+    },
+    {
+      "id": "bus_orange",
+      "color": "orange",
+      "x": 0,
+      "y": 6,
+      "length": 3,
+      "orientation": "horizontal",
+      "direction": "right",
+      "capacity": 3
+    }
+  ],
+  "passengers": [
+    {
+      "id": "p_violet_1",
+      "color": "violet",
+      "symbol": "star"
+    },
+    {
+      "id": "p_violet_2",
+      "color": "violet",
+      "symbol": "star"
+    },
+    {
+      "id": "p_yellow_1",
+      "color": "yellow",
+      "symbol": "diamond"
+    },
+    {
+      "id": "p_yellow_2",
+      "color": "yellow",
+      "symbol": "diamond"
+    },
+    {
+      "id": "p_blue_1",
+      "color": "blue",
+      "symbol": "circle"
+    },
+    {
+      "id": "p_blue_2",
+      "color": "blue",
+      "symbol": "circle"
+    },
+    {
+      "id": "p_red_1",
+      "color": "red",
+      "symbol": "triangle"
+    },
+    {
+      "id": "p_red_2",
+      "color": "red",
+      "symbol": "triangle"
+    },
+    {
+      "id": "p_red_3",
+      "color": "red",
+      "symbol": "triangle"
+    },
+    {
+      "id": "p_green_1",
+      "color": "green",
+      "symbol": "square"
+    },
+    {
+      "id": "p_green_2",
+      "color": "green",
+      "symbol": "square"
+    },
+    {
+      "id": "p_green_3",
+      "color": "green",
+      "symbol": "square"
+    },
+    {
+      "id": "p_orange_1",
+      "color": "orange",
+      "symbol": "hexagon"
+    },
+    {
+      "id": "p_orange_2",
+      "color": "orange",
+      "symbol": "hexagon"
+    },
+    {
+      "id": "p_orange_3",
+      "color": "orange",
+      "symbol": "hexagon"
+    }
+  ]
+}

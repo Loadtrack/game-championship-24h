@@ -18,3 +18,16 @@ node_modules/
 *.keystore
 
 /game/.godot/
+
+# Godot / Aurora
+.game/
+.godot/
+.import/
+*.translation
+build/
+export/
+RPMS/
+*.rpm
+*.crt
+*.pfx
+*.pyc

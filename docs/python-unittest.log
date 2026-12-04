@@ -1,0 +1,18 @@
+test_all_ten_levels_validate_and_solve (test_model.GameRulesTests.test_all_ten_levels_validate_and_solve) ... ok
+test_blocked_move_does_not_change_state (test_model.GameRulesTests.test_blocked_move_does_not_change_state) ... ok
+test_correct_color_boards_and_fills (test_model.GameRulesTests.test_correct_color_boards_and_fills) ... ok
+test_departure_frees_platform_slot (test_model.GameRulesTests.test_departure_frees_platform_slot) ... ok
+test_horizontal_bus_is_blocked_by_vertical_bus (test_model.GameRulesTests.test_horizontal_bus_is_blocked_by_vertical_bus) ... ok
+test_invalid_overlap_is_rejected (test_model.GameRulesTests.test_invalid_overlap_is_rejected) ... ok
+test_level_has_bfs_solution (test_model.GameRulesTests.test_level_has_bfs_solution) ... ok
+test_out_of_bounds_is_rejected (test_model.GameRulesTests.test_out_of_bounds_is_rejected) ... ok
+test_platform_full_with_wrong_front_color_is_deadlock (test_model.GameRulesTests.test_platform_full_with_wrong_front_color_is_deadlock) ... ok
+test_undo_snapshot_restores_previous_state (test_model.GameRulesTests.test_undo_snapshot_restores_previous_state) ... ok
+test_vertical_bus_can_exit (test_model.GameRulesTests.test_vertical_bus_can_exit) ... ok
+test_win_condition_after_all_buses_and_passengers (test_model.GameRulesTests.test_win_condition_after_all_buses_and_passengers) ... ok
+test_wrong_color_does_not_skip_queue (test_model.GameRulesTests.test_wrong_color_does_not_skip_queue) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.023s
+
+OK

@@ -1,0 +1,83 @@
+{
+  "id": "level_03",
+  "title": "Длинный автобус",
+  "city": "Omsk",
+  "city_label": "Иртышский маршрут",
+  "board": {
+    "width": 7,
+    "height": 7
+  },
+  "platform_slots": 3,
+  "difficulty": 1,
+  "description": "Освободи коридор и отправь рейсы в правильной последовательности.",
+  "theme": "summer",
+  "buses": [
+    {
+      "id": "bus_blue",
+      "color": "blue",
+      "x": 3,
+      "y": 1,
+      "length": 2,
+      "orientation": "vertical",
+      "direction": "down",
+      "capacity": 2
+    },
+    {
+      "id": "bus_red",
+      "color": "red",
+      "x": 0,
+      "y": 2,
+      "length": 3,
+      "orientation": "horizontal",
+      "direction": "right",
+      "capacity": 3
+    },
+    {
+      "id": "bus_green",
+      "color": "green",
+      "x": 0,
+      "y": 5,
+      "length": 2,
+      "orientation": "horizontal",
+      "direction": "right",
+      "capacity": 2
+    }
+  ],
+  "passengers": [
+    {
+      "id": "p_blue_1",
+      "color": "blue",
+      "symbol": "circle"
+    },
+    {
+      "id": "p_blue_2",
+      "color": "blue",
+      "symbol": "circle"
+    },
+    {
+      "id": "p_red_1",
+      "color": "red",
+      "symbol": "triangle"
+    },
+    {
+      "id": "p_red_2",
+      "color": "red",
+      "symbol": "triangle"
+    },
+    {
+      "id": "p_red_3",
+      "color": "red",
+      "symbol": "triangle"
+    },
+    {
+      "id": "p_green_1",
+      "color": "green",
+      "symbol": "square"
+    },
+    {
+      "id": "p_green_2",
+      "color": "green",
+      "symbol": "square"
+    }
+  ]
+}
