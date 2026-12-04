@@ -1,0 +1,10 @@
+{
+  "title": "Первый рейс",
+  "grid": [5, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "red", "rear": [0, 2], "direction": "right", "capacity": 2},
+    {"color": "blue", "rear": [3, 2], "direction": "up", "capacity": 2}
+  ],
+  "queue": ["red", "red", "blue", "blue"]
+}

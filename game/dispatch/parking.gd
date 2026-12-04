@@ -16,18 +16,20 @@ var displacement := 0.0
 
 
 func _draw() -> void:
-	draw_texture_rect(GRID, Rect2(Vector2.ZERO, size), false)
 	if route == null:
 		return
-	var cell := size.x / Route.GRID_SIZE
+	# The texture spans five cells on each axis.
+	var source_size := GRID.get_size() * Vector2(route.layout.grid) / 5.0
+	draw_texture_rect_region(GRID, Rect2(Vector2.ZERO, size), Rect2(Vector2.ZERO, source_size), Color.WHITE, false, false)
+	var cell := size.x / route.layout.grid.x
 	for bus in route.parking:
-		var direction := Vector2(route.direction[bus])
-		var center := (Vector2(route.rear[bus]) + Vector2(0.5, 0.5) + direction * 0.5) * cell
+		var direction := Vector2(route.layout.direction[bus])
+		var center := (Vector2(route.layout.rear[bus]) + Vector2(0.5, 0.5) + direction * 0.5) * cell
 		if bus == moving_bus:
 			center += direction * displacement * cell
 		var dimensions := Vector2(240, 104) * (cell / 124.0)
 		draw_set_transform(center, direction.angle())
-		draw_texture_rect(VEHICLES[bus], Rect2(-dimensions * 0.5, dimensions), false)
+		draw_texture_rect(VEHICLES[route.layout.colors[bus]], Rect2(-dimensions * 0.5, dimensions), false)
 		draw_set_transform(Vector2.ZERO)
 
 
@@ -41,7 +43,7 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _handle_pointer(id: int, point: Vector2, pressed: bool, canceled: bool) -> void:
-	var cell := Vector2i((point / (size.x / Route.GRID_SIZE)).floor())
+	var cell := Vector2i((point / (size.x / route.layout.grid.x)).floor())
 	var bus := route.bus_at(cell)
 	if pressed and (pointer == -2 or pointer == id):
 		pointer = id
@@ -64,10 +66,10 @@ func slide(bus: int, gap: int) -> void:
 	var motion := create_tween().set_trans(Tween.TRANS_QUAD)
 	if gap == Route.EMPTY:
 		# Distance from the rear of the bus to the exit, in cells.
-		var tail: Vector2i = route.rear[bus]
-		var dir := route.direction[bus]
+		var tail: Vector2i = route.layout.rear[bus]
+		var dir := route.layout.direction[bus]
 		var distance := 0
-		while Rect2i(0, 0, Route.GRID_SIZE, Route.GRID_SIZE).has_point(tail):
+		while Rect2i(Vector2i.ZERO, route.layout.grid).has_point(tail):
 			distance += 1
 			tail += dir
 		motion.tween_method(_place_bus, 0.0, float(distance), 0.38).set_ease(Tween.EASE_IN)

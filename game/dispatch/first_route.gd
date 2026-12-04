@@ -2,47 +2,42 @@ extends RefCounted
 
 # Cells run from the rear towards the nose. Passenger numbers preserve their
 # identity in the queue, even when two consecutive tickets have the same route.
-const GRID_SIZE := 5
-const CAPACITY := 2
 const EMPTY := -1
 
-var rear: Array[Vector2i] = [Vector2i(0, 2), Vector2i(3, 2)]
-var direction: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.UP]
-var tickets: Array[int] = [0, 0, 1, 1]
+var layout: DispatchLevel
 var parking: Array[int] = []
-var bays: Array[int] = [EMPTY, EMPTY, EMPTY]
+var bays: Array[int] = []
 var queue: Array[int] = []
 var seats: Array[int] = []
 var moves := 0
 var history: Array[Dictionary] = []
 
 
-func _init(level := 0) -> void:
-	if level == 1:
-		rear.append_array([Vector2i(1, 0), Vector2i(4, 3)])
-		direction.append_array([Vector2i.LEFT, Vector2i.DOWN])
-		tickets.assign([0, 1, 0, 2, 1, 3, 2, 3])
-	parking.assign(range(rear.size()))
-	seats.resize(rear.size())
+func _init(definition: DispatchLevel) -> void:
+	layout = definition
+	parking.assign(range(layout.rear.size()))
+	bays.resize(layout.bay_count)
+	bays.fill(EMPTY)
+	seats.resize(layout.rear.size())
 	seats.fill(0)
-	queue.assign(range(tickets.size()))
+	queue.assign(range(layout.tickets.size()))
 
 
 func bus_at(cell: Vector2i) -> int:
 	for bus in parking:
-		if cell == rear[bus] or cell == rear[bus] + direction[bus]:
+		if cell == layout.rear[bus] or cell == layout.rear[bus] + layout.direction[bus]:
 			return bus
 	return EMPTY
 
 
 # Returns the number of unobstructed cells, or EMPTY for a clear exit.
 func clearance(bus: int) -> int:
-	var cell: Vector2i = rear[bus] + 2 * direction[bus]
+	var cell: Vector2i = layout.rear[bus] + 2 * layout.direction[bus]
 	var gap := 0
-	while Rect2i(0, 0, GRID_SIZE, GRID_SIZE).has_point(cell):
+	while Rect2i(Vector2i.ZERO, layout.grid).has_point(cell):
 		if bus_at(cell) != EMPTY:
 			return gap
-		cell += direction[bus]
+		cell += layout.direction[bus]
 		gap += 1
 	return EMPTY
 
@@ -62,18 +57,21 @@ func dock(bus: int) -> void:
 func next_boarding_bus() -> int:
 	if queue.is_empty():
 		return EMPTY
-	var bus: int = tickets[queue.front()]
-	return bus if bays.has(bus) else EMPTY
+	var ticket_color := layout.tickets[queue.front()]
+	for bus in bays:
+		if bus != EMPTY and layout.colors[bus] == ticket_color and seats[bus] < layout.capacities[bus]:
+			return bus
+	return EMPTY
 
 
 func board(bus: int) -> void:
-	assert(next_boarding_bus() == bus and seats[bus] < CAPACITY)
+	assert(next_boarding_bus() == bus and seats[bus] < layout.capacities[bus])
 	queue.pop_front()
 	seats[bus] += 1
 
 
 func depart(bus: int) -> void:
-	assert(seats[bus] == CAPACITY and bays.has(bus))
+	assert(seats[bus] == layout.capacities[bus] and bays.has(bus))
 	bays[bays.find(bus)] = EMPTY
 
 
