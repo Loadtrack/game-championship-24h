@@ -22,7 +22,16 @@ var save_data: Dictionary = {}
 var solver_busy := false
 var font: Font
 
+func _apply_portrait() -> void:
+	if DisplayServer.has_feature(DisplayServer.FEATURE_ORIENTATION):
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_PORTRAIT)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_RESUMED and is_node_ready():
+		_apply_portrait()
+
 func _ready() -> void:
+	_apply_portrait()
 	font = ThemeDB.fallback_font
 	_load_levels()
 	var loaded := SaveManager.load_progress()
@@ -30,12 +39,14 @@ func _ready() -> void:
 	sound_enabled = bool(save_data.get("settings", {}).get("sound", true))
 	AudioManager.set_enabled(sound_enabled)
 	if not loaded.get("ok", true): status_text = str(loaded.get("error", "Сохранение сброшено"))
-	if not levels.is_empty():
-		var saved_index := int(save_data.get("current_level", 0))
-		_start_level(clampi(saved_index, 0, levels.size()-1))
-		var saved_state = save_data.get("current_state", null)
-		if saved_state is Dictionary and saved_state.get("buses", []).size() == state.buses.size():
-			state = saved_state; screen = "game"; status_text = "Продолжаем последний рейс"
+	var saved_state: Variant = save_data.get("current_state")
+	if saved_state is Dictionary and not levels.is_empty():
+		var saved_index := clampi(int(save_data.get("current_level", 0)), 0, levels.size() - 1)
+		var saved_level := levels[saved_index]
+		if saved_state.get("buses", []).size() == saved_level.buses.size() and not GameModel.is_won(saved_state, saved_level):
+			_start_level(saved_index)
+			state = saved_state
+			status_text = "Продолжаем последний рейс"
 	queue_redraw()
 
 func _load_levels() -> void:
@@ -46,7 +57,7 @@ func _load_levels() -> void:
 	var file := dir.get_next()
 	while file != "":
 		if file.ends_with(".json"):
-			var parsed := JSON.parse_string(FileAccess.get_file_as_string(LEVEL_DIR + file))
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(LEVEL_DIR + file))
 			if parsed is Dictionary and GameModel.validate_level(parsed).is_empty():
 				var proof := LevelSolver.solve(parsed, {}, 30000)
 				if proof.status == "solved": levels.append(parsed)
@@ -146,7 +157,7 @@ func _draw_game() -> void:
 		var color: Color = COLORS.get(str(bus.color), Color.WHITE)
 		draw_rect(rect, color, true)
 		draw_rect(rect, Color("#f7e7c7") if i == hint_bus else Color("#ffffff"), false, 4 if i == hint_bus else 2)
-		var arrow := {"right":"→", "left":"←", "up":"↑", "down":"↓"}.get(str(bus.direction), "→")
+		var arrow: String = {"right":"→", "left":"←", "up":"↑", "down":"↓"}.get(str(bus.direction), "→")
 		_text(rect.position+Vector2(10,rect.size.y/2+9), "%s  %s" % [SYMBOLS.get(str(bus.color),"●"),arrow], 26, Color("#10283a"), rect.size.x-8)
 	_text(Vector2(40,900), "МЕСТА У ПЕРРОНА  %d / %d" % [GameModel.platform_count(state), int(level.platform_slots)], 20, Color("#9bc7d7"))
 	var platform_buses: Array = []
@@ -181,7 +192,7 @@ func _draw_result(won: bool) -> void:
 		_text(Vector2(100,610), "Ходы: %d    Оптимум: %d" % [state.moves,int(solution.get("moves", state.moves))], 22)
 		_text(Vector2(100,660), "Ошибки: %d    Подсказки: %d    Отмены: %d" % [state.blocked,state.hints,state.undos], 20)
 	if won:
-		_button(Rect2(90,800,540,80), "СЛЕДУЮЩИЙ УРОВЕНЬ", true)
+		_button(Rect2(90,800,540,80), "СЛЕДУЮЩИЙ УРОВЕНЬ" if level_index + 1 < levels.size() else "К ВЫБОРУ МАРШРУТА", true)
 	else:
 		_button(Rect2(90,800,540,80), "ОТМЕНИТЬ ПОСЛЕДНИЙ ХОД", true)
 	_button(Rect2(90,905,540,80), "К СПИСКУ УРОВНЕЙ")
@@ -251,8 +262,9 @@ func _handle_tap(p: Vector2) -> void:
 		elif Rect2(90,680,540,80).has_point(p): screen = "levels"
 	elif screen in ["victory", "defeat"]:
 		if Rect2(90,800,540,80).has_point(p):
-			if screen == "victory" and level_index+1 < levels.size(): _start_level(level_index+1)
-			elif screen == "defeat": _undo()
+			if screen == "defeat": _undo()
+			elif level_index + 1 < levels.size(): _start_level(level_index + 1)
+			else: screen = "levels"
 		elif Rect2(90,905,540,80).has_point(p): screen = "levels"
 	elif screen == "game":
 		if Rect2(570,55,112,62).has_point(p): screen = "pause"
@@ -285,7 +297,6 @@ func _try_move(index: int) -> void:
 		completed[str(level.id)] = maxi(int(completed.get(str(level.id), 0)), _stars())
 		save_data["completed"] = completed
 		save_data["unlocked"] = maxi(int(save_data.get("unlocked", 1)), mini(level_index+2, levels.size()))
-		save_data["current_state"] = null
 		_persist_progress()
 	elif GameModel.is_lost(state, level):
 		screen = "defeat"; status_text = "Перрон заполнен, а пассажиру первого цвета некуда сесть. Отмените ход."
@@ -306,7 +317,7 @@ func _try_move(index: int) -> void:
 
 func _persist_progress() -> void:
 	save_data["current_level"] = level_index
-	save_data["current_state"] = state
+	save_data["current_state"] = null if state.is_empty() or GameModel.is_won(state, level) else state
 	save_data["settings"] = {"sound": sound_enabled}
 	SaveManager.save_progress(save_data)
 
