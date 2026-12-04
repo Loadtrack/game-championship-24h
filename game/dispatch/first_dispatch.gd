@@ -42,14 +42,14 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_APPLICATION_RESUMED:
 		_request_portrait()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready():
 		parking.cancel_press()
 
 
 func _request_portrait() -> void:
-	if DisplayServer.get_name() == "Wayland" or OS.get_name() in ["AuroraOS", "Android", "iOS"]:
+	if DisplayServer.has_feature(DisplayServer.FEATURE_ORIENTATION):
 		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_PORTRAIT)
 
 
