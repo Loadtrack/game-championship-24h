@@ -3,6 +3,7 @@ config_version=5
 [application]
 config/name="Два течения"
 config/description="Речной почтовый рейс по Омску"
+run/max_fps=60
 run/main_scene="res://River.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://art/mark.svg"
