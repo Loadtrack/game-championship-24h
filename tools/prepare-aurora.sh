@@ -31,6 +31,10 @@ cp -R "$root/assets/aurora-icons" "$stage/icons"
 cp -R "$root/assets/licenses" "$stage/licenses"
 cp "$stage/LICENSE.md" "$stage/licenses/Contest-template-BSD.txt"
 spec="$stage/rpm/ru.prirechny.avtovokzal.spec"
+# The contest release also ships a native x86_64 player for the Aurora emulator.
+sed -i '/armv7hl) template_file=/a\        x86_64) template_file="godot.auroraos.template_release.x86_64" ;;' "$stage/ci/build_rpm.sh"
+# For native builds the SDK libraries and license notices live under /usr.
+sed -i '/^echo "Target sysroot:/i %ifarch x86_64\nSYSROOT=/\n%endif' "$spec"
 # The template's BSD license covers its packaging files. Ship the notices
 # alongside the engine and the libraries actually taken from the target SDK.
 sed -i 's/^License:.*/License: Other (see included notices)/' "$spec"
