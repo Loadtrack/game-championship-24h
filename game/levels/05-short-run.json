@@ -1,0 +1,13 @@
+{
+  "title": "Малый рейс",
+  "grid": [6, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "blue", "rear": [0, 4], "direction": "right", "capacity": 3},
+    {"color": "blue", "rear": [1, 2], "direction": "up", "capacity": 1},
+    {"color": "red", "rear": [0, 0], "direction": "right", "capacity": 2},
+    {"color": "green", "rear": [3, 4], "direction": "up", "capacity": 2},
+    {"color": "plum", "rear": [5, 1], "direction": "down", "capacity": 2}
+  ],
+  "queue": ["blue", "red", "green", "plum", "red", "green", "plum", "blue", "blue", "blue"]
+}

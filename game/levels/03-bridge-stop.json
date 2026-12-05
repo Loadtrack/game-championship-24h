@@ -1,0 +1,11 @@
+{
+  "title": "До моста",
+  "grid": [5, 4],
+  "bays": 3,
+  "buses": [
+    {"color": "red", "rear": [3, 2], "direction": "right", "capacity": 3},
+    {"color": "blue", "rear": [1, 1], "direction": "up", "capacity": 1},
+    {"color": "green", "rear": [0, 2], "direction": "right", "capacity": 2}
+  ],
+  "queue": ["red", "blue", "red", "red", "green", "green"]
+}

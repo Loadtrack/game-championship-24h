@@ -123,7 +123,7 @@ func _restart() -> void:
 		result.show()
 	else:
 		result.hide()
-		status = "В автобусе 2 кресла" if definition.capacities.count(2) == definition.capacities.size() else "Выберите автобус"
+		status = "В автобусе 2 кресла" if definition.capacities.count(2) == definition.capacities.size() else "Число на крыше — места"
 	_layout()
 	parking.queue_redraw()
 	queue_redraw()
@@ -229,7 +229,7 @@ func _dispatch(bus: int) -> void:
 		$Hint.hide()
 		if route.complete():
 			status = "Парковка свободна"
-			$Result/Title.text = "Рейс завершён"
+			$Result/Title.text = "Приречный пройден" if level == DispatchLevel.CAMPAIGN.size() - 1 else "Рейс завершён"
 			$Result/Report.text = "Пассажиров: %d · Ходов: %d" % [route.layout.tickets.size(), route.moves]
 			$Result/Action.text = "Следующий рейс" if level + 1 < DispatchLevel.CAMPAIGN.size() else "К первому рейсу"
 		else:
@@ -274,7 +274,7 @@ func _draw() -> void:
 	var w := size.x
 	draw_rect(Rect2(Vector2.ZERO, size), ASPHALT)
 	draw_rect(Rect2(0, 0, w, 52), INK)
-	_text(Vector2(33, 35), "АВТОВОКЗАЛ   /   ПРИРЕЧНЫЙ", 23, CREAM, true)
+	_text(Vector2(33, 35), "ПРИРЕЧНЫЙ   /   РЕЙС %02d ИЗ %02d" % [level + 1, DispatchLevel.CAMPAIGN.size()], 23, CREAM, true)
 	_text(Vector2(w - 181, 35), "Ходы   %02d" % route.moves, 23, GOLD, true, 146, HORIZONTAL_ALIGNMENT_RIGHT)
 	var banner := Rect2(0, 52, w, 175)
 	var crop_height := TERMINAL.get_width() * banner.size.y / w
@@ -335,6 +335,23 @@ func _draw_queue() -> void:
 		draw_texture_rect(_passenger(route.queue[i]), Rect2(center - dimensions * 0.5, dimensions), false)
 	if not route.queue.is_empty():
 		_text(Vector2(_queue_center(0).x - 55, 413), "Первый", 20, INK, true, 110, HORIZONTAL_ALIGNMENT_CENTER)
+	if route.queue.size() > 8:
+		_draw_later_tickets()
+
+
+func _draw_later_tickets() -> void:
+	var remaining := route.queue.size() - 8
+	var available := floori((size.x - 238) / 35.0)
+	var shown := mini(remaining, available)
+	var x := size.x - 34.0 - 35.0 * shown
+	if remaining > shown:
+		x -= 30
+		_text(Vector2(size.x - 60, 412), "…", 20, FOREST)
+	_text(Vector2(x - 73, 412), "Далее", 20, FOREST)
+	for index in range(shown):
+		var ticket := _passenger(route.queue[index + 8])
+		var target := Rect2(x + 35 * index, 390, 32, 26)
+		draw_texture_rect_region(ticket, target, Rect2(2, 47, 41, 33))
 
 
 func _bay_rect(index: int) -> Rect2:

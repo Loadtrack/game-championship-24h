@@ -24,7 +24,7 @@ func _touch(point: Vector2, down: bool) -> void:
 
 func _tap(cell: Vector2i) -> void:
 	var board: Control = screen.get_node("Parking")
-	var local := (Vector2(cell) + Vector2(0.5, 0.5)) * (board.size.x / 5.0)
+	var local: Vector2 = (Vector2(cell) + Vector2(0.5, 0.5)) * (board.size.x / screen.route.layout.grid.x)
 	var point := board.get_global_transform_with_canvas() * local
 	_touch(point, true)
 	_touch(point, false)
@@ -70,6 +70,15 @@ func _run() -> void:
 	_click_button("Result/Action")
 	await process_frame
 	await _check_rush_hour()
+	for level in range(2, DispatchLevel.CAMPAIGN.size()):
+		_click_button("Result/Action")
+		await process_frame
+		_check(screen.level == level and screen.route.moves == 0, "Переход к рейсу %d" % (level + 1))
+		await _play_by_hints()
+		if failures:
+			quit(1)
+			return
+	_check(screen.get_node("Result/Title").text == "Приречный пройден", "Итог десятого рейса")
 	_click_button("Result/Action")
 	await process_frame
 	_tap(Vector2i(3, 2))
@@ -80,7 +89,7 @@ func _run() -> void:
 	state = screen.get("route")
 	_check(state.moves == 0 and state.queue.size() == 4 and state.parking == [0, 1] and not screen.get_node("Result").visible, "Кнопка повтора должна восстановить исходный рейс")
 	if failures == 0:
-		print("Оба рейса пройдены. Проверены подсказки, отмена, тупик, посадка и повтор.")
+		print("Кампания пройдена до финала. Проверены подсказки, отмена, тупик, посадка и повтор.")
 	quit(1 if failures else 0)
 
 
@@ -157,3 +166,16 @@ func _hint() -> void:
 	var deadline := Time.get_ticks_msec() + 3000
 	while screen.search != null and Time.get_ticks_msec() < deadline:
 		await process_frame
+
+func _play_by_hints() -> void:
+	var state: DispatchRoute = screen.route
+	for turn in range(state.parking.size()):
+		await _hint()
+		var bus: int = screen.parking.hinted_bus
+		if not state.parking.has(bus):
+			_check(false, "Подсказка для рейса %s, ход %d" % [state.layout.title, turn + 1])
+			return
+		_tap(state.layout.rear[bus])
+		await _settle()
+		_check(state.moves == turn + 1, "Касание автобуса должно выпустить его к перрону")
+	_check(state.complete() and screen.get_node("Result").visible, "Завершение рейса %s" % state.layout.title)

@@ -23,6 +23,7 @@ func _draw() -> void:
 	var source_size := GRID.get_size() * Vector2(route.layout.grid) / 5.0
 	draw_texture_rect_region(GRID, Rect2(Vector2.ZERO, size), Rect2(Vector2.ZERO, source_size), Color.WHITE, false, false)
 	var cell := size.x / route.layout.grid.x
+	var show_capacity := route.layout.capacities.count(2) != route.layout.capacities.size()
 	for bus in route.parking:
 		var direction := Vector2(route.layout.direction[bus])
 		var center := (Vector2(route.layout.rear[bus]) + Vector2(0.5, 0.5) + direction * 0.5) * cell
@@ -35,6 +36,20 @@ func _draw() -> void:
 			draw_rect(outline, Color("#ffe196"), false, maxf(2.0, cell * 0.05), true)
 		draw_texture_rect(VEHICLES[route.layout.colors[bus]], Rect2(-dimensions * 0.5, dimensions), false)
 		draw_set_transform(Vector2.ZERO)
+		if show_capacity:
+			_draw_capacity(center, direction, cell, route.layout.capacities[bus])
+
+
+func _draw_capacity(center: Vector2, direction: Vector2, cell: float, capacity: int) -> void:
+	var font_size := maxi(12, roundi(cell * 0.24))
+	var font := ThemeDB.fallback_font
+	var label := str(capacity)
+	var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + cell * 0.12
+	var badge_size := Vector2(width, font.get_height(font_size))
+	var anchor := center - direction * cell * 0.34 + direction.orthogonal() * cell * 0.32
+	var badge := Rect2(anchor - badge_size * 0.5, badge_size)
+	draw_rect(badge, Color("#172e32"))
+	draw_string(font, badge.position + Vector2(0, font.get_ascent(font_size)), label, HORIZONTAL_ALIGNMENT_CENTER, width, font_size, Color("#fff4d9"))
 
 
 func _gui_input(event: InputEvent) -> void:

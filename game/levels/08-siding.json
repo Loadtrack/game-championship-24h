@@ -1,0 +1,14 @@
+{
+  "title": "Разъезд",
+  "grid": [6, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "green", "rear": [0, 2], "direction": "right", "capacity": 2},
+    {"color": "blue", "rear": [2, 1], "direction": "down", "capacity": 2},
+    {"color": "blue", "rear": [5, 0], "direction": "down", "capacity": 2},
+    {"color": "plum", "rear": [3, 4], "direction": "left", "capacity": 2},
+    {"color": "red", "rear": [1, 4], "direction": "left", "capacity": 2},
+    {"color": "red", "rear": [4, 0], "direction": "left", "capacity": 2}
+  ],
+  "queue": ["red", "red", "green", "blue", "plum", "blue", "red", "green", "blue", "red", "plum", "blue"]
+}

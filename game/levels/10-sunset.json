@@ -1,0 +1,16 @@
+{
+  "title": "Закат",
+  "grid": [7, 6],
+  "bays": 3,
+  "buses": [
+    {"color": "red", "rear": [0, 2], "direction": "right", "capacity": 3},
+    {"color": "blue", "rear": [3, 1], "direction": "down", "capacity": 2},
+    {"color": "green", "rear": [1, 3], "direction": "right", "capacity": 1},
+    {"color": "plum", "rear": [5, 5], "direction": "up", "capacity": 2},
+    {"color": "blue", "rear": [0, 5], "direction": "right", "capacity": 1},
+    {"color": "red", "rear": [6, 0], "direction": "left", "capacity": 1},
+    {"color": "green", "rear": [6, 2], "direction": "down", "capacity": 3},
+    {"color": "plum", "rear": [1, 0], "direction": "left", "capacity": 2}
+  ],
+  "queue": ["green", "plum", "red", "blue", "blue", "green", "plum", "red", "plum", "green", "blue", "red", "plum", "red", "green"]
+}

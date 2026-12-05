@@ -1,7 +1,18 @@
 class_name DispatchLevel
 extends RefCounted
 
-const CAMPAIGN := ["res://levels/01-first-dispatch.json", "res://levels/02-rush-hour.json"]
+const CAMPAIGN := [
+	"res://levels/01-first-dispatch.json",
+	"res://levels/02-rush-hour.json",
+	"res://levels/03-bridge-stop.json",
+	"res://levels/04-market.json",
+	"res://levels/05-short-run.json",
+	"res://levels/06-two-banks.json",
+	"res://levels/07-bridge-exit.json",
+	"res://levels/08-siding.json",
+	"res://levels/09-junction.json",
+	"res://levels/10-sunset.json",
+]
 const COLORS := ["red", "blue", "green", "plum"]
 const DIRECTIONS := {
 	"up": Vector2i.UP, "right": Vector2i.RIGHT, "down": Vector2i.DOWN, "left": Vector2i.LEFT

@@ -1,0 +1,14 @@
+{
+  "title": "Два берега",
+  "grid": [6, 5],
+  "bays": 4,
+  "buses": [
+    {"color": "red", "rear": [1, 0], "direction": "left", "capacity": 2},
+    {"color": "blue", "rear": [0, 3], "direction": "right", "capacity": 2},
+    {"color": "plum", "rear": [5, 1], "direction": "down", "capacity": 2},
+    {"color": "green", "rear": [2, 4], "direction": "up", "capacity": 2},
+    {"color": "red", "rear": [4, 0], "direction": "left", "capacity": 2},
+    {"color": "blue", "rear": [3, 4], "direction": "right", "capacity": 2}
+  ],
+  "queue": ["green", "blue", "plum", "red", "green", "plum", "red", "blue", "red", "blue", "red", "blue"]
+}

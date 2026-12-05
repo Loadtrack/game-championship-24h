@@ -1,0 +1,14 @@
+{
+  "title": "Два затора",
+  "grid": [6, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "red", "rear": [0, 1], "direction": "right", "capacity": 2},
+    {"color": "green", "rear": [3, 3], "direction": "right", "capacity": 2},
+    {"color": "blue", "rear": [3, 2], "direction": "up", "capacity": 2},
+    {"color": "plum", "rear": [4, 1], "direction": "down", "capacity": 2},
+    {"color": "green", "rear": [5, 4], "direction": "left", "capacity": 2},
+    {"color": "blue", "rear": [0, 3], "direction": "right", "capacity": 2}
+  ],
+  "queue": ["green", "blue", "green", "green", "plum", "blue", "red", "plum", "red", "green", "blue", "blue"]
+}
