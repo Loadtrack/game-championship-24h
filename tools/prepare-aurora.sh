@@ -52,6 +52,12 @@ awk -v notices="$work/package-notices" '
 ' "$spec" > "$work/final.spec"
 mv "$work/final.spec" "$spec"
 tar -C "$root/game" --exclude=.godot --exclude=.gitkeep --exclude=export_credentials.cfg -cf - . | tar -C "$stage" -xf -
+# Use the ES renderer on Aurora. The desktop GL path of the supplied player
+# rotates the final texture on x86_64. The sandbox grants this app its own
+# organization/application data directory for saves and logs.
+sed -i '/^\[rendering\]$/a gl_compatibility/driver="opengl3_es"\ngl_compatibility/driver.linuxbsd="opengl3_es"' "$stage/project.godot"
+sed -i '/^\[application\]$/a config/use_custom_user_dir=true\nconfig/custom_user_dir_name="ru.prirechny/avtovokzal"' "$stage/project.godot"
+sed -i 's/^X-Nemo-Application-Type=.*/X-Nemo-Application-Type=generic/' "$stage/rpm/ru.prirechny.avtovokzal.desktop"
 for dir in ci certs icons licenses rpm scripts; do
     touch "$stage/$dir/.gdignore"
 done
