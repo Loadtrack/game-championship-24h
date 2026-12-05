@@ -92,6 +92,30 @@ func depart(bus: int) -> void:
 	bays[bays.find(bus)] = EMPTY
 
 
+func settle_boarding() -> void:
+	var bus := next_boarding_bus()
+	while bus != EMPTY:
+		board(bus)
+		if seats[bus] == layout.capacities[bus]:
+			depart(bus)
+		bus = next_boarding_bus()
+
+
+# Apply a save log to a freshly created route using the same rules as play.
+func replay(log: Array) -> bool:
+	if log.size() > parking.size():
+		return false
+	for entry in log:
+		if not (entry is int or entry is float) or entry != floor(entry) or entry < 0 or entry >= layout.rear.size():
+			return false
+		var bus := int(entry)
+		if not parking.has(bus) or not bays.has(EMPTY) or clearance(bus) != EMPTY:
+			return false
+		dock(bus)
+		settle_boarding()
+	return true
+
+
 func complete() -> bool:
 	return queue.is_empty() and parking.is_empty() and bays.count(EMPTY) == bays.size()
 

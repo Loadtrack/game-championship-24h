@@ -51,10 +51,5 @@ func step() -> void:
 		return
 	var next := route.copy_position()
 	next.dock(bus, false)
-	var waiting := next.next_boarding_bus()
-	while waiting != DispatchRoute.EMPTY:
-		next.board(waiting)
-		if next.seats[waiting] == next.layout.capacities[waiting]:
-			next.depart(waiting)
-		waiting = next.next_boarding_bus()
+	next.settle_boarding()
 	_push(next, bus)

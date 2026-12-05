@@ -23,6 +23,7 @@ enum Motion { IDLE, ARRIVE, BOARD, DEPART }
 @onready var parking: Parking = $Parking
 @onready var result: Panel = $Result
 @onready var replay: Button = $Result/Replay
+var progress := CampaignProgress.new()
 var level := 0
 var search: Search
 var route: Route
@@ -44,16 +45,29 @@ func _ready() -> void:
 	$Undo.pressed.connect(_undo)
 	$Hint.pressed.connect(_request_hint)
 	$Result/Action.pressed.connect(_result_action)
+	$Routes.get_popup().id_pressed.connect(_select_level)
+	$Routes.add_theme_font_override("font", bold)
+	$Routes.add_theme_color_override("font_color", CREAM)
+	var menu: PopupMenu = $Routes.get_popup()
+	menu.add_theme_font_size_override("font_size", 25)
+	menu.add_theme_constant_override("v_separation", 13)
+	for path: String in DispatchLevel.CAMPAIGN:
+		var definition := DispatchLevel.read_file(path)
+		menu.add_item("%02d   %s" % [menu.item_count + 1, definition.title])
+	progress.load_saved()
+	level = DispatchLevel.CAMPAIGN.find("res://levels/" + progress.active)
 	_fit_page()
-	_restart()
+	_open_level()
 	_request_portrait()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_APPLICATION_RESUMED:
 		_request_portrait()
-	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready():
+	elif what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST] and is_node_ready():
 		parking.cancel_press()
+		progress.flush()
+		queue_redraw()
 
 
 func _request_portrait() -> void:
@@ -102,12 +116,42 @@ func _style_result() -> void:
 	replay.add_theme_color_override("font_color", CREAM)
 
 
+func _select_level(index: int) -> void:
+	if index == level or $Routes.disabled or index < 0 or index >= DispatchLevel.CAMPAIGN.size():
+		return
+	var id: String = DispatchLevel.CAMPAIGN[index].get_file()
+	if not progress.runs.has(id):
+		return
+	level = index
+	progress.active = id
+	progress.changed()
+	_open_level()
+
+
+func _update_menu() -> void:
+	$Routes.text = "ПРИРЕЧНЫЙ   /   РЕЙС %02d ИЗ %02d  ▾" % [level + 1, DispatchLevel.CAMPAIGN.size()]
+	var menu: PopupMenu = $Routes.get_popup()
+	for i in range(menu.item_count):
+		menu.set_item_disabled(i, not progress.runs.has(DispatchLevel.CAMPAIGN[i].get_file()))
+
+
 func _restart() -> void:
+	progress.runs[progress.active] = []
+	progress.changed()
+	_open_level()
+
+
+func _open_level() -> void:
 	_clear_hint()
 	var definition := DispatchLevel.read_file(DispatchLevel.CAMPAIGN[level])
 	route = Route.new(definition) if definition.error.is_empty() else null
 	$Hint.visible = route != null
 	$Hint.disabled = false
+	if route and not route.replay(progress.runs[progress.active]):
+		route = null
+		definition.error = "Не удалось восстановить рейс."
+	_update_menu()
+	$Routes.disabled = false
 	parking.route = route
 	parking.locked = route == null
 	parking.cancel_press()
@@ -123,7 +167,9 @@ func _restart() -> void:
 		result.show()
 	else:
 		result.hide()
-		status = "В автобусе 2 кресла" if definition.capacities.count(2) == definition.capacities.size() else "Число на крыше — места"
+		_show_settled()
+		if route.moves == 0:
+			status = "В автобусе 2 кресла" if definition.capacities.count(2) == definition.capacities.size() else "Число на крыше — места"
 	_layout()
 	parking.queue_redraw()
 	queue_redraw()
@@ -136,6 +182,8 @@ func _undo() -> void:
 	$Hint.show()
 	$Hint.disabled = false
 	route.undo()
+	progress.runs[progress.active].pop_back()
+	progress.changed()
 	result.hide()
 	parking.locked = false
 	parking.cancel_press()
@@ -185,13 +233,16 @@ func _process(_delta: float) -> void:
 
 func _result_action() -> void:
 	if not route:
-		level = 0
-		_restart()
+		_select_level(0)
 	elif route.stranded():
 		_undo()
 	else:
-		level = (level + 1) % DispatchLevel.CAMPAIGN.size()
-		_restart()
+		var next := (level + 1) % DispatchLevel.CAMPAIGN.size()
+		if next == 0:
+			# Completing the city starts a new first run, retaining all unlocks.
+			progress.runs[DispatchLevel.CAMPAIGN[0].get_file()] = []
+		_select_level(next)
+
 
 
 func _dispatch(bus: int) -> void:
@@ -201,11 +252,17 @@ func _dispatch(bus: int) -> void:
 	$Hint.disabled = true
 	parking.locked = true
 	$Undo.disabled = true
+	$Routes.disabled = true
 	var gap := route.clearance(bus)
+	if gap == Route.EMPTY:
+		# Commit at acceptance, before yielding to the exit or boarding animation.
+		progress.runs[progress.active].append(bus)
+		progress.changed()
 	status = "Выезд перекрыт" if gap != Route.EMPTY else "Автобус выезжает"
 	queue_redraw()
 	await parking.slide(bus, gap)
 	if gap != Route.EMPTY:
+		$Routes.disabled = false
 		parking.locked = false
 		$Undo.disabled = false
 		$Hint.disabled = false
@@ -222,12 +279,24 @@ func _dispatch(bus: int) -> void:
 			await _animate(Motion.DEPART, boarding_bus, 0.42)
 			route.depart(boarding_bus)
 		boarding_bus = route.next_boarding_bus()
-	$Undo.visible = true
+	_show_settled()
+
+
+func _show_settled() -> void:
+	$Routes.disabled = false
+	$Undo.visible = not route.history.is_empty()
 	$Undo.disabled = false
 	$Hint.disabled = false
-	if route.complete() or route.stranded():
+	parking.locked = route.complete() or route.stranded()
+	if parking.locked:
 		$Hint.hide()
 		if route.complete():
+			if level + 1 < DispatchLevel.CAMPAIGN.size():
+				var next_id: String = DispatchLevel.CAMPAIGN[level + 1].get_file()
+				if not progress.runs.has(next_id):
+					progress.runs[next_id] = []
+					progress.changed()
+					_update_menu()
 			status = "Парковка свободна"
 			$Result/Title.text = "Приречный пройден" if level == DispatchLevel.CAMPAIGN.size() - 1 else "Рейс завершён"
 			$Result/Report.text = "Пассажиров: %d · Ходов: %d" % [route.layout.tickets.size(), route.moves]
@@ -274,8 +343,7 @@ func _draw() -> void:
 	var w := size.x
 	draw_rect(Rect2(Vector2.ZERO, size), ASPHALT)
 	draw_rect(Rect2(0, 0, w, 52), INK)
-	_text(Vector2(33, 35), "ПРИРЕЧНЫЙ   /   РЕЙС %02d ИЗ %02d" % [level + 1, DispatchLevel.CAMPAIGN.size()], 23, CREAM, true)
-	_text(Vector2(w - 181, 35), "Ходы   %02d" % route.moves, 23, GOLD, true, 146, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(w - 181, 35), "Сбой записи" if progress.dirty else "Ходы   %02d" % route.moves, 23, GOLD, true, 146, HORIZONTAL_ALIGNMENT_RIGHT)
 	var banner := Rect2(0, 52, w, 175)
 	var crop_height := TERMINAL.get_width() * banner.size.y / w
 	draw_texture_rect_region(TERMINAL, banner, Rect2(0, (TERMINAL.get_height() - crop_height) * 0.39, TERMINAL.get_width(), crop_height))

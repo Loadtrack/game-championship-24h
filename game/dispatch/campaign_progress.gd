@@ -1,0 +1,85 @@
+class_name CampaignProgress
+extends RefCounted
+
+const VERSION := 1
+var prefix: String
+var active: String
+# Each accepted departure determines the following boarding sequence. Replaying
+# this short log reconstructs both the settled position and every undo point.
+var runs: Dictionary = {}
+var revision := 0
+var dirty := false
+
+
+func _init(path := "user://campaign") -> void:
+	prefix = path
+	active = DispatchLevel.CAMPAIGN[0].get_file()
+	runs[active] = []
+
+
+func load_saved() -> void:
+	var latest: Dictionary = {}
+	for slot in range(2):
+		var path := "%s-%d.json" % [prefix, slot]
+		if not FileAccess.file_exists(path):
+			continue
+		var parser := JSON.new()
+		if parser.parse(FileAccess.get_file_as_string(path)) != OK or not _valid(parser.data):
+			push_warning("Пропущена повреждённая копия прогресса: %s" % path)
+			continue
+		if latest.is_empty() or parser.data.revision > latest.revision:
+			latest = parser.data
+	if not latest.is_empty():
+		revision = int(latest.revision)
+		active = latest.active
+		runs = latest.runs
+
+
+func _valid(value: Variant) -> bool:
+	if not value is Dictionary or value.get("version") != VERSION:
+		return false
+	var seq: Variant = value.get("revision")
+	if not (seq is float or seq is int) or seq < 1 or seq != floor(seq) or seq > 9007199254740991:
+		return false
+	var logs: Variant = value.get("runs")
+	if not logs is Dictionary or not value.get("active") is String or not logs.has(value.active):
+		return false
+	if logs.is_empty() or logs.size() > DispatchLevel.CAMPAIGN.size():
+		return false
+	for i in range(logs.size()):
+		var path: String = DispatchLevel.CAMPAIGN[i]
+		var log: Variant = logs.get(path.get_file())
+		if not log is Array:
+			return false
+		var definition := DispatchLevel.read_file(path)
+		if not definition.error.is_empty() or not DispatchRoute.new(definition).replay(log):
+			return false
+	return true
+
+
+func changed() -> void:
+	dirty = true
+	flush()
+
+
+func flush() -> void:
+	if not dirty:
+		return
+	var next := revision + 1
+	var target := "%s-%d.json" % [prefix, next % 2]
+	var temp := "%s.%d.tmp" % [target, OS.get_process_id()]
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if not file:
+		push_warning("Не удалось записать прогресс: %s" % error_string(FileAccess.get_open_error()))
+		return
+	var bytes := JSON.stringify({"version": VERSION, "revision": next, "active": active, "runs": runs}).to_utf8_buffer()
+	file.store_buffer(bytes)
+	file.flush()
+	var ok := file.get_error() == OK and file.get_position() == bytes.size()
+	file.close()
+	if not ok or DirAccess.rename_absolute(temp, target) != OK:
+		DirAccess.remove_absolute(temp)
+		push_warning("Не удалось заменить копию прогресса: %s" % target)
+		return
+	revision = next
+	dirty = false

@@ -32,8 +32,10 @@ func _tap(cell: Vector2i) -> void:
 
 func _run() -> void:
 	var station: Node = load("res://dispatch/first_dispatch.tscn").instantiate()
-	root.add_child(station)
 	screen = station.get_node("Dispatch")
+	var test_prefix := "user://test-campaign-%d-%d" % [OS.get_process_id(), Time.get_ticks_usec()]
+	screen.progress = CampaignProgress.new(test_prefix)
+	root.add_child(station)
 	await process_frame
 	var state = screen.get("route")
 	await _hint()
@@ -90,6 +92,8 @@ func _run() -> void:
 	_check(state.moves == 0 and state.queue.size() == 4 and state.parking == [0, 1] and not screen.get_node("Result").visible, "Кнопка повтора должна восстановить исходный рейс")
 	if failures == 0:
 		print("Кампания пройдена до финала. Проверены подсказки, отмена, тупик, посадка и повтор.")
+	for slot in range(2):
+		DirAccess.remove_absolute("%s-%d.json" % [test_prefix, slot])
 	quit(1 if failures else 0)
 
 
