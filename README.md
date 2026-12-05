@@ -26,6 +26,8 @@ GODOT=/path/to/Godot.linuxbsd.editor.x86_64
 
 **Аврора 0.7.1.** В релизе лежат два пакета для устройств (aarch64 и armv7hl), пакет для официального эмулятора (x86_64) и видео первого рейса. Все три RPM взяты из одной сборки GitHub Actions. Подписи проверены в Aurora Build Tools. [Скачать RPM и видео](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.7.1) · [Протокол CI](https://github.com/Loadtrack/game-championship-24h/actions/runs/47538511983)
 
+На телефоне-эмуляторе пройдены все десять рейсов. На «Закате» игровой прогон с семью выездами дал 31–40 FPS за 30 секунд. В профиле планшета проверены подсказка и отмена касанием. [Скриншот планшета](docs/screenshots/aurora-tablet.png) · [Условия и результаты замеров](docs/BRIEF.md#проверка-на-ос-аврора--071)
+
 Для локальной сборки выполните команды ниже из корня репозитория. Первая создаёт новый каталог проекта из закреплённой версии конкурсного шаблона, вторая помещает RPM в его подкаталог `out/`. [Шаблон ПМиФИ](https://gitverse.ru/pmifi/godot-aurora-build-ci-cd) · [Инструкция ПМиФИ](https://wiki.pmifi.ru/guides/godot-aurora)
 
 ```bash
