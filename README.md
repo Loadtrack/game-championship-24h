@@ -24,14 +24,16 @@ GODOT=/path/to/Godot.linuxbsd.editor.x86_64
 
 **Windows x64.** Скачайте автономный `Avtovokzal.exe` или компактный ZIP из [релиза 0.7.0 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.7.0). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
 
-**Аврора.** Скрипт ниже собирает в новом каталоге исходники игры, ярлык с портретной ориентацией, иконки и закреплённую версию [шаблона ПМиФИ](https://gitverse.ru/pmifi/godot-aurora-build-ci-cd). Второй командой можно повторить локальную сборку в SDK. Для конкурсной сдачи нужен командный репозиторий из шаблона и артефакт `aurora-rpm` его последней успешной сборки. [Инструкция ПМиФИ](https://wiki.pmifi.ru/guides/godot-aurora)
+**Аврора 0.7.1.** В релизе лежат два пакета для устройств (aarch64 и armv7hl), пакет для официального эмулятора (x86_64) и видео первого рейса. Все три RPM взяты из одной сборки GitHub Actions. Подписи проверены в Aurora Build Tools. [Скачать RPM и видео](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.7.1) · [Протокол CI](https://github.com/Loadtrack/game-championship-24h/actions/runs/47538511983)
+
+Для локальной сборки выполните команды ниже из корня репозитория. Первая создаёт новый каталог проекта из закреплённой версии конкурсного шаблона, вторая помещает RPM в его подкаталог `out/`. [Шаблон ПМиФИ](https://gitverse.ru/pmifi/godot-aurora-build-ci-cd) · [Инструкция ПМиФИ](https://wiki.pmifi.ru/guides/godot-aurora)
 
 ```bash
 tools/prepare-aurora.sh builds/mobile/aurora-project
-docker run --rm -v "$PWD/builds/mobile/aurora-project:/project" -w /project hub.omp.ru/public/sdk-build-tools:5.1.3 sh ci/build_rpm.sh 0.7.0
+docker run --rm -v "$PWD/builds/mobile/aurora-project:/project" -w /project hub.omp.ru/public/sdk-build-tools:5.1.3 sh ci/build_rpm.sh 0.7.1 aarch64 armv7hl x86_64
 ```
 
-Для версии 0.7.0 локальные подписанные пакеты лежат в `builds/mobile/aurora-v0.7.0/out/`. При сборке командами выше пакеты появятся в `builds/mobile/aurora-project/out/`. На подходящей цели ОС Аврора в режиме разработчика устанавливают RPM своей архитектуры. Подписи проверены в Aurora Build Tools командой `rpmsign-external verify out/*.rpm`. Прогоны на эмуляторе и физическом сенсорном устройстве ещё предстоят.
+В каталоге установленного автономного эмулятора запустите `./bin/adt emulator start`, затем `./bin/adt device deploy --keep-user-data /путь/к/ru.prirechny.avtovokzal-0.7.1-1.x86_64.rpm`. Откройте «Автовокзал» в меню приложений. Для конкурсной сдачи остаётся перенести подготовленный проект в командный репозиторий GitVerse и получить его артефакт `aurora-rpm`. [Официальный эмулятор](https://developer.auroraos.ru/downloads/standalone_emulator/5.2.1.200/linux)
 
 ## Уровень и материалы
 
