@@ -14,18 +14,22 @@ func _check(condition: bool, message: String) -> void:
 		printerr(message)
 
 
-func _touch(point: Vector2, down: bool) -> void:
+func _touch(point: Vector2, down: bool, finger := 0) -> void:
 	var event := InputEventScreenTouch.new()
 	event.position = point
-	event.index = 0
+	event.index = finger
 	event.pressed = down
 	root.push_input(event, true)
 
 
-func _tap(cell: Vector2i, within_cell := Vector2(0.5, 0.5)) -> void:
+func _cell_point(cell: Vector2i, within_cell: Vector2) -> Vector2:
 	var board: Control = screen.get_node("Parking")
 	var local: Vector2 = (Vector2(cell) + within_cell) * (board.size.x / screen.route.layout.grid.x)
-	var point := board.get_global_transform_with_canvas() * local
+	return board.get_global_transform_with_canvas() * local
+
+
+func _tap(cell: Vector2i, within_cell := Vector2(0.5, 0.5)) -> void:
+	var point := _cell_point(cell, within_cell)
 	_touch(point, true)
 	_touch(point, false)
 
@@ -41,14 +45,20 @@ func _run() -> void:
 	await _hint()
 	_check(screen.parking.hinted_bus == 1 and state.moves == 0, "Подсказка на старте должна выделить синий без изменения игры")
 	_click_button("Hint")
+	_click_button("Sound")
+	_check(not screen.progress.sound_enabled, "Переключение в тихий режим")
 	_tap(Vector2i(1, 2))
 	_tap(Vector2i(3, 1))
 	await create_timer(0.7).timeout
 	_check(state.moves == 0 and state.parking == [0, 1] and state.bays == [-1, -1, -1], "Отскок изменил парковку или число ходов")
 	_check(screen.parking.hinted_bus == -1, "Просроченная подсказка после отскока")
 	_check(screen.get("status") == "Выезд перекрыт", "Касание красного не запустило отскок")
+	var barrier: PackedVector2Array = screen.parking.blocked_edge
+	_check(barrier.size() == 2 and ((barrier[0] + barrier[1]) * 0.5).is_equal_approx(Vector2(3, 2.5)), "На границе с синим автобусом должна остаться стоп-линия")
+	_click_button("Sound")
 	_tap(Vector2i(3, 2))
 	await create_timer(0.95).timeout
+	_check(screen.parking.blocked_edge.is_empty(), "Стоп-линия должна исчезнуть после следующего выезда")
 	_check(state.bays == [1, -1, -1] and state.queue == [0, 1, 2, 3] and state.moves == 1, "Синий должен ждать всю очередь")
 	await _hint()
 	_check(screen.parking.hinted_bus == 0, "После первого хода нужен красный")
@@ -160,8 +170,11 @@ func _check_rush_hour() -> void:
 	_check(state.stranded() and state.bays == [1, 2, 3] and screen.get_node("Result").visible, "Три автобуса заполнили перрон перед красным билетом")
 	_click_button("Result/Action")
 	_check(not state.stranded() and state.moves == 2 and state.bays == [1, 2, -1], "Отмена поражения должна освободить последнее место")
-	_tap(Vector2i(0, 2))
-	await _settle()
+	await _dispatch_under_taps()
+	_click_button("Undo")
+	_click_button("Sound")
+	await _dispatch_under_taps()
+	_click_button("Sound")
 	_check(not state.stranded() and state.seats == [2, 2, 1, 0] and state.queue == [5, 6, 7], "После заполнения перрона нужно завершить возможную посадку")
 	_click_button("Undo")
 	_check(state.queue.size() == 8 and state.seats == [0, 0, 0, 0] and state.parking == [0, 3] and state.bays == [1, 2, -1], "Отмена должна вернуть всю цепочку посадок")
@@ -171,6 +184,36 @@ func _check_rush_hour() -> void:
 		_tap(cell)
 		await _settle()
 	_check(state.complete() and state.moves == 4 and screen.get_node("Result").visible, "Исправленный второй рейс должен завершиться победой")
+
+func _dispatch_under_taps() -> void:
+	# The plum bus can exit. Tapping it during the red bus's turn must
+	# neither queue a departure nor leave an armed finger after unlock.
+	var state: DispatchRoute = screen.route
+	var nose := _cell_point(Vector2i(4, 4), Vector2(0.5, 0.8))
+	var tail := _cell_point(Vector2i(4, 3), Vector2(0.5, 0.5))
+	var phases: Dictionary = {}
+	var queue_sizes: Array[int] = []
+	_tap(Vector2i(0, 2))
+	_touch(nose, true, 3)
+	var deadline := Time.get_ticks_msec() + 8500
+	while screen.parking.locked and Time.get_ticks_msec() < deadline:
+		var action: int = screen.motion
+		if not phases.has(action):
+			phases[action] = true
+			for i in range(4):
+				_touch(nose, true, 1)
+				_touch(tail, true, 2)
+				_touch(nose, false, 1)
+				_touch(tail, false, 2)
+		if queue_sizes.is_empty() or queue_sizes.back() != state.queue.size():
+			queue_sizes.append(state.queue.size())
+			_check(state.queue == range(8 - state.queue.size(), 8), "Нарушена очередь при быстрых касаниях")
+		await process_frame
+	_touch(nose, false, 3)
+	_check(phases.size() == 4 and queue_sizes.slice(0, 5) == [8, 7, 6, 5, 4], "Не проверены все этапы выезда и посадки")
+	_check(state.queue == [5, 6, 7] and state.parking == [3] and state.history.size() == 3, "Лишний ход при быстрых касаниях")
+	_check(screen.progress.runs[screen.progress.active] == [1, 2, 0], "Лишний выезд попал в сохранение")
+
 
 func _hint() -> void:
 	_click_button("Hint")

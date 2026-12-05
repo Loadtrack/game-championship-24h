@@ -67,6 +67,9 @@ func _ready() -> void:
 		var definition := DispatchLevel.read_file(path)
 		menu.add_radio_check_item("%02d   %s" % [menu.item_count + 1, definition.title])
 	progress.load_saved()
+	$Sound.set_pressed_no_signal(progress.sound_enabled)
+	_update_sound_button()
+	$Sound.toggled.connect(_toggle_sound)
 	level = DispatchLevel.CAMPAIGN.find("res://levels/" + progress.active)
 	_fit_page()
 	_open_level()
@@ -80,6 +83,20 @@ func _notification(what: int) -> void:
 		parking.cancel_press()
 		progress.flush()
 		queue_redraw()
+
+
+func _toggle_sound(enabled: bool) -> void:
+	progress.sound_enabled = enabled
+	if not enabled:
+		$Departure.stop()
+	_update_sound_button()
+	progress.changed()
+	queue_redraw()
+
+
+func _update_sound_button() -> void:
+	$Sound.text = "Со звуком" if progress.sound_enabled else "Без звука"
+	$Sound.tooltip_text = "Выключить звук" if progress.sound_enabled else "Включить звук"
 
 
 func _request_portrait() -> void:
@@ -119,7 +136,7 @@ func _style_result() -> void:
 		var style := StyleBoxFlat.new()
 		style.bg_color = FOREST if state == "hover" else INK
 		style.set_corner_radius_all(10)
-		for button: Button in [replay, $Undo, $Hint, $Result/Action]:
+		for button: Button in [replay, $Undo, $Hint, $Sound, $Result/Action]:
 			button.add_theme_stylebox_override(state, style)
 	var hint_style := StyleBoxFlat.new()
 	hint_style.bg_color = FOREST
@@ -145,7 +162,7 @@ func _select_level(index: int) -> void:
 
 
 func _update_menu() -> void:
-	$Routes.text = "ПРИРЕЧНЫЙ   /   РЕЙС %02d ИЗ %02d" % [level + 1, DispatchLevel.CAMPAIGN.size()]
+	$Routes.text = "ПРИРЕЧНЫЙ   /   %02d ИЗ %02d" % [level + 1, DispatchLevel.CAMPAIGN.size()]
 	var menu: PopupMenu = $Routes.get_popup()
 	for i in range(menu.item_count):
 		menu.set_item_checked(i, i == level)
@@ -215,6 +232,7 @@ func _clear_hint() -> void:
 	search = null
 	set_process(false)
 	parking.hinted_bus = Route.EMPTY
+	parking.blocked_edge.clear()
 	parking.queue_redraw()
 
 
@@ -292,6 +310,8 @@ func _dispatch(bus: int) -> void:
 		route.board(boarding_bus)
 		if route.seats[boarding_bus] == route.layout.capacities[boarding_bus]:
 			status = "Автобус отправляется"
+			if progress.sound_enabled:
+				$Departure.play()
 			await _animate(Motion.DEPART, boarding_bus, 0.42)
 			route.depart(boarding_bus)
 		boarding_bus = route.next_boarding_bus()

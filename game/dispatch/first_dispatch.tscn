@@ -1,8 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://dispatch/first_dispatch.gd" id="1_game"]
 
 [ext_resource type="Script" path="res://dispatch/parking.gd" id="2_parking"]
+
+[ext_resource type="AudioStream" path="res://audio/departure.wav" id="3_bell"]
 
 [node name="Station" type="ColorRect"]
 anchor_right = 1.0
@@ -22,13 +24,28 @@ grow_vertical = 2
 script = ExtResource("1_game")
 
 [node name="Routes" type="MenuButton" parent="Dispatch"]
+anchor_right = 1.0
 offset_left = 18.0
-offset_right = 487.0
+offset_right = -395.0
 offset_bottom = 100.0
 theme_override_font_sizes/font_size = 23
 alignment = 0
 flat = true
 text = "Рейсы Приречного"
+
+[node name="Sound" type="Button" parent="Dispatch"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -379.0
+offset_right = -231.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+text = "Со звуком"
+
+[node name="Departure" type="AudioStreamPlayer" parent="Dispatch"]
+stream = ExtResource("3_bell")
+volume_db = -3.0
 
 [node name="Parking" type="Control" parent="Dispatch"]
 clip_contents = true

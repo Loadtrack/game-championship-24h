@@ -46,7 +46,17 @@ func _run() -> void:
 	await _send(0)
 	_check(screen.progress.revision == 0, "Перекрытый выезд не меняет сохранение")
 	await _send(1)
+	var legacy_path := "%s-%d.json" % [prefix, screen.progress.revision % 2]
+	var legacy: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(legacy_path))
+	legacy.erase("sound_enabled")
+	var file := FileAccess.open(legacy_path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(legacy))
+	file.close()
 	await _reopen()
+	_check(screen.get_node("Sound").button_pressed, "При обновлении с 0.6.0 звук включён")
+	screen.get_node("Sound").button_pressed = false
+	await _reopen()
+	_check(not screen.progress.sound_enabled and screen.get_node("Sound").text == "Без звука", "Настройка звука потерялась при перезапуске")
 	_check(screen.route.moves == 1 and screen.route.bays == [1, -1, -1] and screen.route.queue == [0, 1, 2, 3], "Потеря позиции после первого выезда")
 
 	screen._dispatch(0)
@@ -96,9 +106,9 @@ func _run() -> void:
 	snapshot.runs[snapshot.active] = [1, 1]
 	# Both syntactically valid impossible moves and truncated JSON must fall back.
 	for invalid: String in [JSON.stringify(snapshot), "{"]:
-		var file := FileAccess.open(latest, FileAccess.WRITE)
-		file.store_string(invalid)
-		file.close()
+		var damaged := FileAccess.open(latest, FileAccess.WRITE)
+		damaged.store_string(invalid)
+		damaged.close()
 		await _reopen()
 		_check(screen.level == 1 and screen.route.moves == 2 and screen.route.bays == [1, 2, -1], "Не восстановилась предыдущая исправная копия")
 	screen.get_node("Undo").pressed.emit()

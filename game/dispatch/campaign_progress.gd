@@ -7,6 +7,7 @@ var active: String
 # Each accepted departure determines the following boarding sequence. Replaying
 # this short log reconstructs both the settled position and every undo point.
 var runs: Dictionary = {}
+var sound_enabled := true
 var revision := 0
 var dirty := false
 
@@ -33,6 +34,8 @@ func load_saved() -> void:
 		revision = int(latest.revision)
 		active = latest.active
 		runs = latest.runs
+		var setting: Variant = latest.get("sound_enabled", true)
+		sound_enabled = setting if setting is bool else true
 
 
 func _valid(value: Variant) -> bool:
@@ -72,7 +75,7 @@ func flush() -> void:
 	if not file:
 		push_warning("Не удалось записать прогресс: %s" % error_string(FileAccess.get_open_error()))
 		return
-	var bytes := JSON.stringify({"version": VERSION, "revision": next, "active": active, "runs": runs}).to_utf8_buffer()
+	var bytes := JSON.stringify({"version": VERSION, "revision": next, "active": active, "runs": runs, "sound_enabled": sound_enabled}).to_utf8_buffer()
 	file.store_buffer(bytes)
 	file.flush()
 	var ok := file.get_error() == OK and file.get_position() == bytes.size()

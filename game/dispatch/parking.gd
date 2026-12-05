@@ -15,6 +15,7 @@ var pointer := -2
 var hinted_bus := Route.EMPTY
 var moving_bus := Route.EMPTY
 var displacement := 0.0
+var blocked_edge := PackedVector2Array()
 
 
 func _draw() -> void:
@@ -43,6 +44,11 @@ func _draw() -> void:
 		Sign.paint(self, route.layout.colors[bus], center - direction * cell * 0.54, cell * 0.55)
 		if show_capacity:
 			_draw_capacity(center, direction, cell, route.layout.capacities[bus])
+	if not blocked_edge.is_empty():
+		var start := blocked_edge[0] * cell
+		var end := blocked_edge[1] * cell
+		draw_line(start, end, Color("#172e32"), cell * 0.15, true)
+		draw_line(start, end, Color("#ffd299"), cell * 0.075, true)
 
 
 func _draw_capacity(center: Vector2, direction: Vector2, cell: float, capacity: int) -> void:
@@ -99,6 +105,10 @@ func slide(bus: int, gap: int) -> void:
 			distance = route.layout.grid.y - tail.y if dir.y > 0 else tail.y + 1
 		motion.tween_method(_place_bus, 0.0, float(distance), 0.38).set_ease(Tween.EASE_IN)
 	else:
+		var direction := Vector2(route.layout.direction[bus])
+		var edge := Vector2(route.layout.rear[bus]) + Vector2(0.5, 0.5) + direction * (gap + 1.5)
+		var half_width := direction.orthogonal() * 0.35
+		blocked_edge = PackedVector2Array([edge - half_width, edge + half_width])
 		var contact := gap + 0.17
 		motion.tween_method(_place_bus, 0.0, contact, 0.17).set_ease(Tween.EASE_IN)
 		motion.tween_method(_place_bus, contact, 0.0, 0.23).set_ease(Tween.EASE_OUT)
