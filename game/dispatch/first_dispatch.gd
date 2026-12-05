@@ -1,6 +1,8 @@
 extends Control
 
 const Search := preload("res://dispatch/route_search.gd")
+const Sign := preload("res://dispatch/route_sign.gd")
+const EXIT_NAMES := {Vector2i.LEFT: "влево", Vector2i.RIGHT: "вправо", Vector2i.UP: "вверх", Vector2i.DOWN: "вниз"}
 const COLOR_NAMES := ["красный", "синий", "зелёный", "сиреневый"]
 const Route := preload("res://dispatch/first_route.gd")
 const Parking := preload("res://dispatch/parking.gd")
@@ -60,7 +62,7 @@ func _ready() -> void:
 	menu.add_theme_color_override("font_color", CREAM)
 	menu.add_theme_color_override("font_disabled_color", Color("#a5b4af"))
 	menu.add_theme_font_size_override("font_size", 25)
-	menu.add_theme_constant_override("v_separation", 35)
+	menu.add_theme_constant_override("v_separation", 64)
 	for path: String in DispatchLevel.CAMPAIGN:
 		var definition := DispatchLevel.read_file(path)
 		menu.add_radio_check_item("%02d   %s" % [menu.item_count + 1, definition.title])
@@ -119,8 +121,12 @@ func _style_result() -> void:
 		style.set_corner_radius_all(10)
 		for button: Button in [replay, $Undo, $Hint, $Result/Action]:
 			button.add_theme_stylebox_override(state, style)
-	$Hint.add_theme_font_size_override("font_size", 23)
-	$Undo.add_theme_font_size_override("font_size", 23)
+	var hint_style := StyleBoxFlat.new()
+	hint_style.bg_color = FOREST
+	hint_style.set_corner_radius_all(10)
+	$Hint.add_theme_stylebox_override("normal", hint_style)
+	$Hint.add_theme_font_size_override("font_size", 26)
+	$Undo.add_theme_font_size_override("font_size", 25)
 	$Result/Action.add_theme_font_size_override("font_size", 28)
 	replay.add_theme_font_size_override("font_size", 28)
 	replay.add_theme_color_override("font_color", CREAM)
@@ -235,7 +241,7 @@ func _process(_delta: float) -> void:
 	else:
 		var bus := search.solution[0]
 		parking.hinted_bus = bus
-		status = "Выпустите %s" % COLOR_NAMES[route.layout.colors[bus]]
+		status = "%s · %s" % [Sign.NAMES[route.layout.colors[bus]], EXIT_NAMES[route.layout.direction[bus]]]
 	search = null
 	set_process(false)
 	parking.queue_redraw()
@@ -314,7 +320,8 @@ func _show_settled() -> void:
 		else:
 			status = "Перрон заполнен"
 			$Result/Title.text = "Мест больше нет"
-			$Result/Report.text = "Очередь ждёт %s автобус." % COLOR_NAMES[route.layout.tickets[route.queue.front()]]
+			var color := route.layout.tickets[route.queue.front()]
+			$Result/Report.text = "%s на билете. Нужен %s автобус." % [Sign.NAMES[color], COLOR_NAMES[color]]
 			$Result/Action.text = "Отменить ход"
 			$Undo.hide()
 		result.show()
@@ -342,6 +349,15 @@ func _update_phase(value: float) -> void:
 	queue_redraw()
 
 
+func _count_form(count: int, one: String, few: String, many: String) -> String:
+	if count % 100 in [11, 12, 13, 14]:
+		return many
+	match count % 10:
+		1: return one
+		2, 3, 4: return few
+		_: return many
+
+
 func _text(at: Vector2, words: String, height: int, color: Color, heavy := false, width := -1.0, align := HORIZONTAL_ALIGNMENT_LEFT) -> void:
 	var font: Font = bold if heavy else ThemeDB.fallback_font
 	draw_string(font, at, words, align, width, height, color)
@@ -352,55 +368,47 @@ func _draw() -> void:
 		return
 	var w := size.x
 	draw_rect(Rect2(Vector2.ZERO, size), ASPHALT)
-	draw_rect(Rect2(0, 0, w, 52), INK)
-	_text(Vector2(w - 181, 35), "Сбой записи" if progress.dirty else "Ходы   %02d" % route.moves, 23, GOLD, true, 146, HORIZONTAL_ALIGNMENT_RIGHT)
-	var banner := Rect2(0, 52, w, 175)
+	draw_rect(Rect2(0, 0, w, 100), INK)
+	var banner := Rect2(0, 100, w, 127)
 	var crop_height := TERMINAL.get_width() * banner.size.y / w
 	draw_texture_rect_region(TERMINAL, banner, Rect2(0, (TERMINAL.get_height() - crop_height) * 0.39, TERMINAL.get_width(), crop_height))
-	var lines := route.layout.title.split(" ", false, 1)
-	_text(Vector2(30, 124), lines[0], 65, INK, true)
-	if lines.size() > 1:
-		_text(Vector2(30, 191), lines[1], 74, INK, true)
+	var title_width := w - 280
+	var title_size := clampi(floori(63 * title_width / maxf(1, bold.get_string_size(route.layout.title, HORIZONTAL_ALIGNMENT_LEFT, -1, 63).x)), 32, 63)
+	_text(Vector2(28, banner.get_center().y + (bold.get_ascent(title_size) - bold.get_descent(title_size)) * 0.5), route.layout.title, title_size, INK, true, title_width)
 	draw_rect(Rect2(0, 227, w, 5), GOLD)
 	draw_rect(Rect2(0, 232, w, 191), PAPER)
 	_text(Vector2(34, 274), "Очередь", 34, INK, true)
 	var n := route.queue.size()
-	var total := "%d пассажиров" % n
-	if n == 0:
-		total = "Пусто"
-	elif n % 100 < 11 or n % 100 > 14:
-		if n % 10 == 1:
-			total = "%d пассажир" % n
-		elif n % 10 in [2, 3, 4]:
-			total = "%d пассажира" % n
-	_text(Vector2(w - 202, 272), total, 22, FOREST, false, 167, HORIZONTAL_ALIGNMENT_RIGHT)
+	var total := "Пусто" if n == 0 else "%d %s" % [n, _count_form(n, "пассажир", "пассажира", "пассажиров")]
+	_text(Vector2(w - 265, 272), total, 24, FOREST, false, 230, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_line(Vector2(35, 285), Vector2(w - 35, 285), Color("#c9c7b5"), 2)
 	_draw_queue()
 	draw_rect(Rect2(0, 423, w, 141), SAGE)
 	_text(Vector2(34, 465), "Перрон", 34, INK, true)
-	_text(Vector2(w - 227, 462), "Свободно %d / %d" % [route.bays.count(Route.EMPTY), route.bays.size()], 22, FOREST, false, 192, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(w - 335, 462), "Стоянок свободно %d/%d" % [route.bays.count(Route.EMPTY), route.bays.size()], 23, FOREST, false, 300, HORIZONTAL_ALIGNMENT_RIGHT)
 	for i in range(route.bays.size()):
 		_draw_bay(i)
 	draw_rect(Rect2(0, 562, w, 5), GOLD.darkened(0.15))
 	_text(Vector2(34, 608), "Парковка", 34, CREAM, true)
-	_text(Vector2(w - 338, 606), status, 21, GOLD if status == "Выезд перекрыт" else SAGE, false, 303, HORIZONTAL_ALIGNMENT_RIGHT)
+	_text(Vector2(218, 605), "Сбой записи" if progress.dirty else "Ходы %02d" % route.moves, 23, GOLD, true)
+	_text(Vector2(w - 338, 606), status, 24, GOLD if status == "Выезд перекрыт" else SAGE, false, 303, HORIZONTAL_ALIGNMENT_RIGHT)
 	if motion == Motion.BOARD:
 		var target := _bay_rect(route.bays.find(animated_bus)).get_center()
 		var current := _queue_center(0).lerp(target, phase)
 		current.y -= 35.0 * sin(phase * PI)
 		var dimensions := Vector2(88, 98) * lerpf(1.0, 0.34, phase)
-		draw_texture_rect(_passenger(route.queue.front()), Rect2(current - dimensions * 0.5, dimensions), false)
+		_draw_passenger(route.queue.front(), current, dimensions)
 
 
 func _queue_center(index: float) -> Vector2:
 	return Vector2(34 + (index + 0.5) * (size.x - 68) / mini(8, route.layout.tickets.size()), 341)
 
 
-func _passenger(ticket: int) -> Texture2D:
+func _draw_passenger(ticket: int, center: Vector2, dimensions: Vector2) -> void:
 	var color := route.layout.tickets[ticket]
-	if color < 2:
-		return PASSENGERS[color * 2 + ticket % 2]
-	return PASSENGERS[color + 2]
+	var sprite := color * 2 + ticket % 2 if color < 2 else color + 2
+	draw_texture_rect(PASSENGERS[sprite], Rect2(center - dimensions * 0.5, dimensions), false)
+	Sign.paint(self, color, center + dimensions * Vector2(-0.25, 0.13), dimensions.x * 0.52)
 
 
 func _draw_queue() -> void:
@@ -410,9 +418,9 @@ func _draw_queue() -> void:
 		var offset := phase if motion == Motion.BOARD else 0.0
 		var center := _queue_center(i - offset)
 		var dimensions := Vector2(88, 98) * minf(1.0, (size.x - 68) / mini(8, route.layout.tickets.size()) / 90.0)
-		draw_texture_rect(_passenger(route.queue[i]), Rect2(center - dimensions * 0.5, dimensions), false)
+		_draw_passenger(route.queue[i], center, dimensions)
 	if not route.queue.is_empty():
-		_text(Vector2(_queue_center(0).x - 55, 413), "Первый", 20, INK, true, 110, HORIZONTAL_ALIGNMENT_CENTER)
+		_text(Vector2(_queue_center(0).x - 55, 413), "Первый", 22, INK, true, 110, HORIZONTAL_ALIGNMENT_CENTER)
 	if route.queue.size() > 8:
 		_draw_later_tickets()
 
@@ -427,9 +435,8 @@ func _draw_later_tickets() -> void:
 		_text(Vector2(size.x - 60, 412), "…", 20, FOREST)
 	_text(Vector2(x - 73, 412), "Далее", 20, FOREST)
 	for index in range(shown):
-		var ticket := _passenger(route.queue[index + 8])
-		var target := Rect2(x + 35 * index, 390, 32, 26)
-		draw_texture_rect_region(ticket, target, Rect2(2, 47, 41, 33))
+		var color := route.layout.tickets[route.queue[index + 8]]
+		Sign.paint(self, color, Vector2(x + 35 * index + 16, 402), 34)
 
 
 func _bay_rect(index: int) -> Rect2:
@@ -446,9 +453,8 @@ func _draw_bay(index: int) -> void:
 	if bus == Route.EMPTY:
 		_text(Vector2(slot.position.x, 522), number, 28, FOREST, true, slot.size.x, HORIZONTAL_ALIGNMENT_CENTER)
 		return
-	var compact := slot.size.x < 154
-	var texture_size := Vector2(110, 48) * minf(1.0, (slot.size.x - 12) / 184.0) if compact else Vector2(110, 48)
-	var center := slot.get_center() - (Vector2(0, 10) if compact else Vector2(24, 0))
+	var compact := slot.size.x < 185
+	var center := slot.get_center() - (Vector2(0, 14) if compact else Vector2(42, 0))
 	var tint := Color.WHITE
 	if bus == animated_bus and motion == Motion.ARRIVE:
 		center.y += 14 * (1.0 - phase)
@@ -456,9 +462,20 @@ func _draw_bay(index: int) -> void:
 	elif bus == animated_bus and motion == Motion.DEPART:
 		center.x += 40 * phase
 		tint.a = 1.0 - phase
-	draw_texture_rect(Parking.VEHICLES[route.layout.colors[bus]], Rect2(center - texture_size * 0.5, texture_size), false, tint)
-	var load_text := "%d/%d" % [route.seats[bus], route.layout.capacities[bus]]
+	var color := route.layout.colors[bus]
 	if compact:
-		_text(Vector2(slot.position.x, 539), load_text, 18, INK, true, slot.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+		Sign.paint(self, color, center, 39, tint)
 	else:
-		_text(Vector2(slot.end.x - 54, 518), load_text, 20, INK, true)
+		var texture_size := Vector2(96, 42)
+		draw_texture_rect(Parking.VEHICLES[color], Rect2(center - texture_size * 0.5, texture_size), false, tint)
+		Sign.paint(self, color, center - Vector2(23, 0), 30, tint)
+	var free := route.layout.capacities[bus] - route.seats[bus]
+	var label := "Ещё %d" % free
+	if compact:
+		_text(Vector2(slot.position.x, 542), label, 22, INK, true, slot.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	else:
+		var left := slot.get_center().x + 6
+		var width := slot.end.x - left - 3
+		_text(Vector2(left, 510), label, 27, INK, true, width, HORIZONTAL_ALIGNMENT_CENTER)
+		var unit := _count_form(free, "место", "места", "мест")
+		_text(Vector2(left, 536), unit, 23, FOREST, false, width, HORIZONTAL_ALIGNMENT_CENTER)

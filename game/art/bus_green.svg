@@ -25,9 +25,7 @@
 <path d="M77 -30 Q94 -29 101 -20 Q106 0 101 20 Q95 29 77 30 Q82 0 77 -30Z" fill="#203b47" />
 <path d="M82 -25 Q93 -24 97 -17 L99 -7 L81 13q3-23 1-38z" fill="#86aeb6" />
 <line x1="89" y1="-18" x2="98" y2="-10" stroke="#c8d6bf" stroke-width="2" />
-<rect x="-87" y="-22" width="46" height="44" rx="8" fill="#275f4f" />
-<path d="M-64 -16l15 28h-30z" fill="#fff4d9" />
-<path d="M-23 -7H18V-21L47 0 18 21V7h-41z" fill="#fff4d9" />
+<path d="M-32 -9H15V-24L51 0 15 24V9h-47z" fill="#fff4d9" stroke="#24383b" stroke-width="4" stroke-linejoin="round" />
 <rect x="105" y="-24" width="5" height="8" rx="2" fill="#ffe0a2" />
 <rect x="105" y="21" width="5" height="8" rx="2" fill="#ffe0a2" />
 </g>

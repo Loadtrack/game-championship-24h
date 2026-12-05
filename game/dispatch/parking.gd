@@ -3,6 +3,7 @@ extends Control
 signal bus_tapped(bus: int)
 
 const Route := preload("res://dispatch/first_route.gd")
+const Sign := preload("res://dispatch/route_sign.gd")
 const GRID := preload("res://art/parking.svg")
 const VEHICLES := [preload("res://art/bus_red.svg"), preload("res://art/bus_blue.svg"),
 	preload("res://art/bus_green.svg"), preload("res://art/bus_plum.svg")]
@@ -31,22 +32,26 @@ func _draw() -> void:
 			center += direction * displacement * cell
 		var dimensions := Vector2(240, 104) * (cell / 124.0)
 		draw_set_transform(center, direction.angle())
+		var body := Rect2(-dimensions * 0.5, dimensions)
+		draw_texture_rect(VEHICLES[route.layout.colors[bus]], body, false)
 		if bus == hinted_bus:
-			var outline := Rect2(-dimensions * 0.5, dimensions).grow(cell * 0.015)
-			draw_rect(outline, Color("#ffe196"), false, maxf(2.0, cell * 0.05), true)
-		draw_texture_rect(VEHICLES[route.layout.colors[bus]], Rect2(-dimensions * 0.5, dimensions), false)
+			var outline := body.grow(-cell * 0.025)
+			draw_rect(outline, Color("#172e32"), false, cell * 0.10, true)
+			draw_rect(outline, Color("#ffe196"), false, cell * 0.055, true)
 		draw_set_transform(Vector2.ZERO)
+		# The exit arrow rotates with the chassis. The ticket stays upright.
+		Sign.paint(self, route.layout.colors[bus], center - direction * cell * 0.54, cell * 0.55)
 		if show_capacity:
 			_draw_capacity(center, direction, cell, route.layout.capacities[bus])
 
 
 func _draw_capacity(center: Vector2, direction: Vector2, cell: float, capacity: int) -> void:
-	var font_size := maxi(12, roundi(cell * 0.24))
+	var font_size := maxi(12, roundi(cell * 0.32))
 	var font := ThemeDB.fallback_font
 	var label := str(capacity)
 	var width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x + cell * 0.12
 	var badge_size := Vector2(width, font.get_height(font_size))
-	var anchor := center - direction * cell * 0.34 + direction.orthogonal() * cell * 0.32
+	var anchor := center + direction * cell * 0.72
 	var badge := Rect2(anchor - badge_size * 0.5, badge_size)
 	draw_rect(badge, Color("#172e32"))
 	draw_string(font, badge.position + Vector2(0, font.get_ascent(font_size)), label, HORIZONTAL_ALIGNMENT_CENTER, width, font_size, Color("#fff4d9"))

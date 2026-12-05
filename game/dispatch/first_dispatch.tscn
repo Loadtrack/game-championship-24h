@@ -24,7 +24,7 @@ script = ExtResource("1_game")
 [node name="Routes" type="MenuButton" parent="Dispatch"]
 offset_left = 18.0
 offset_right = 487.0
-offset_bottom = 52.0
+offset_bottom = 100.0
 theme_override_font_sizes/font_size = 23
 alignment = 0
 flat = true
@@ -40,8 +40,8 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -219.0
 offset_right = -24.0
-offset_top = 54.0
-offset_bottom = 130.0
+offset_top = 0.0
+offset_bottom = 100.0
 text = "Подсказка"
 
 [node name="Undo" type="Button" parent="Dispatch"]
@@ -50,8 +50,8 @@ anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -219.0
 offset_right = -24.0
-offset_top = 133.0
-offset_bottom = 215.0
+offset_top = 116.0
+offset_bottom = 216.0
 text = "Отменить ход"
 
 [node name="Result" type="Panel" parent="Dispatch"]

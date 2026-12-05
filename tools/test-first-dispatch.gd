@@ -22,9 +22,9 @@ func _touch(point: Vector2, down: bool) -> void:
 	root.push_input(event, true)
 
 
-func _tap(cell: Vector2i) -> void:
+func _tap(cell: Vector2i, within_cell := Vector2(0.5, 0.5)) -> void:
 	var board: Control = screen.get_node("Parking")
-	var local: Vector2 = (Vector2(cell) + Vector2(0.5, 0.5)) * (board.size.x / screen.route.layout.grid.x)
+	var local: Vector2 = (Vector2(cell) + within_cell) * (board.size.x / screen.route.layout.grid.x)
 	var point := board.get_global_transform_with_canvas() * local
 	_touch(point, true)
 	_touch(point, false)
@@ -97,9 +97,9 @@ func _run() -> void:
 	quit(1 if failures else 0)
 
 
-func _click_button(path: String) -> void:
+func _click_button(path: String, within_button := Vector2(0.5, 0.5)) -> void:
 	var replay: Button = screen.get_node(path)
-	var point := replay.get_global_transform_with_canvas() * (replay.size * 0.5)
+	var point := replay.get_global_transform_with_canvas() * (replay.size * within_button)
 	for down in [true, false]:
 		var click := InputEventMouseButton.new()
 		click.position = point
@@ -119,6 +119,13 @@ func _settle() -> void:
 func _check_rush_hour() -> void:
 	var state = screen.get("route")
 	_check(state.layout.tickets.size() == 8 and state.moves == 0, "Второй рейс должен открыться с пустым перроном")
+	# The plum bus touches the lower-right corner. Tap the tip rather than the
+	# middle of its sprite, then undo near the right border of the button.
+	_tap(Vector2i(4, 4), Vector2(0.5, 0.92))
+	await _settle()
+	_check(state.moves == 1 and state.bays == [3, -1, -1], "Касание носа крайнего автобуса")
+	_click_button("Undo", Vector2(0.985, 0.03))
+	_check(state.moves == 0 and state.bays == [-1, -1, -1], "Правая граница кнопки отмены")
 	# Explore the losing green/plum branch first, then verify every move
 	# of the winning branch against the live dispatch/boarding rules.
 	var original: DispatchRoute = state.copy_position()
