@@ -48,12 +48,22 @@ func _ready() -> void:
 	$Routes.get_popup().id_pressed.connect(_select_level)
 	$Routes.add_theme_font_override("font", bold)
 	$Routes.add_theme_color_override("font_color", CREAM)
+	$Routes.icon = $Routes.get_theme_icon("arrow", "OptionButton")
+	$Routes.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var menu: PopupMenu = $Routes.get_popup()
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = INK
+	panel.set_corner_radius_all(8)
+	panel.content_margin_left = 12
+	panel.content_margin_right = 12
+	menu.add_theme_stylebox_override("panel", panel)
+	menu.add_theme_color_override("font_color", CREAM)
+	menu.add_theme_color_override("font_disabled_color", Color("#a5b4af"))
 	menu.add_theme_font_size_override("font_size", 25)
-	menu.add_theme_constant_override("v_separation", 13)
+	menu.add_theme_constant_override("v_separation", 35)
 	for path: String in DispatchLevel.CAMPAIGN:
 		var definition := DispatchLevel.read_file(path)
-		menu.add_item("%02d   %s" % [menu.item_count + 1, definition.title])
+		menu.add_radio_check_item("%02d   %s" % [menu.item_count + 1, definition.title])
 	progress.load_saved()
 	level = DispatchLevel.CAMPAIGN.find("res://levels/" + progress.active)
 	_fit_page()
@@ -129,9 +139,10 @@ func _select_level(index: int) -> void:
 
 
 func _update_menu() -> void:
-	$Routes.text = "ПРИРЕЧНЫЙ   /   РЕЙС %02d ИЗ %02d  ▾" % [level + 1, DispatchLevel.CAMPAIGN.size()]
+	$Routes.text = "ПРИРЕЧНЫЙ   /   РЕЙС %02d ИЗ %02d" % [level + 1, DispatchLevel.CAMPAIGN.size()]
 	var menu: PopupMenu = $Routes.get_popup()
 	for i in range(menu.item_count):
+		menu.set_item_checked(i, i == level)
 		menu.set_item_disabled(i, not progress.runs.has(DispatchLevel.CAMPAIGN[i].get_file()))
 
 
@@ -242,7 +253,6 @@ func _result_action() -> void:
 			# Completing the city starts a new first run, retaining all unlocks.
 			progress.runs[DispatchLevel.CAMPAIGN[0].get_file()] = []
 		_select_level(next)
-
 
 
 func _dispatch(bus: int) -> void:
