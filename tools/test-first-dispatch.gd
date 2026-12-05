@@ -100,6 +100,14 @@ func _run() -> void:
 	_click_button("Result/Replay")
 	state = screen.get("route")
 	_check(state.moves == 0 and state.queue.size() == 4 and state.parking == [0, 1] and not screen.get_node("Result").visible, "Кнопка повтора должна восстановить исходный рейс")
+	# With --fixed-fps the campaign can finish before the audio thread has
+	# mixed the final bell. Leave the player alive until it has drained.
+	var audio: AudioStreamPlayer = screen.get_node("Departure")
+	var audio_deadline := Time.get_ticks_msec() + 2000
+	while audio.playing and Time.get_ticks_msec() < audio_deadline:
+		await process_frame
+	station.free()
+	await process_frame
 	if failures == 0:
 		print("Кампания пройдена до финала. Проверены подсказки, отмена, тупик, посадка и повтор.")
 	for slot in range(2):
