@@ -11,6 +11,7 @@ var route: Route
 var locked := false
 var pressed_bus := Route.EMPTY
 var pointer := -2
+var hinted_bus := Route.EMPTY
 var moving_bus := Route.EMPTY
 var displacement := 0.0
 
@@ -29,6 +30,9 @@ func _draw() -> void:
 			center += direction * displacement * cell
 		var dimensions := Vector2(240, 104) * (cell / 124.0)
 		draw_set_transform(center, direction.angle())
+		if bus == hinted_bus:
+			var outline := Rect2(-dimensions * 0.5, dimensions).grow(cell * 0.015)
+			draw_rect(outline, Color("#ffe196"), false, maxf(2.0, cell * 0.05), true)
 		draw_texture_rect(VEHICLES[route.layout.colors[bus]], Rect2(-dimensions * 0.5, dimensions), false)
 		draw_set_transform(Vector2.ZERO)
 

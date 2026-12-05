@@ -1,5 +1,7 @@
 extends Control
 
+const Search := preload("res://dispatch/route_search.gd")
+const COLOR_NAMES := ["красный", "синий", "зелёный", "сиреневый"]
 const Route := preload("res://dispatch/first_route.gd")
 const Parking := preload("res://dispatch/parking.gd")
 const TERMINAL := preload("res://art/terminal.webp")
@@ -22,6 +24,7 @@ enum Motion { IDLE, ARRIVE, BOARD, DEPART }
 @onready var result: Panel = $Result
 @onready var replay: Button = $Result/Replay
 var level := 0
+var search: Search
 var route: Route
 var bold := FontVariation.new()
 var motion := Motion.IDLE
@@ -39,6 +42,7 @@ func _ready() -> void:
 	resized.connect(_layout)
 	replay.pressed.connect(_restart)
 	$Undo.pressed.connect(_undo)
+	$Hint.pressed.connect(_request_hint)
 	$Result/Action.pressed.connect(_result_action)
 	_fit_page()
 	_restart()
@@ -89,8 +93,9 @@ func _style_result() -> void:
 		var style := StyleBoxFlat.new()
 		style.bg_color = FOREST if state == "hover" else INK
 		style.set_corner_radius_all(10)
-		for button: Button in [replay, $Undo, $Result/Action]:
+		for button: Button in [replay, $Undo, $Hint, $Result/Action]:
 			button.add_theme_stylebox_override(state, style)
+	$Hint.add_theme_font_size_override("font_size", 23)
 	$Undo.add_theme_font_size_override("font_size", 23)
 	$Result/Action.add_theme_font_size_override("font_size", 28)
 	replay.add_theme_font_size_override("font_size", 28)
@@ -98,8 +103,11 @@ func _style_result() -> void:
 
 
 func _restart() -> void:
+	_clear_hint()
 	var definition := DispatchLevel.read_file(DispatchLevel.CAMPAIGN[level])
 	route = Route.new(definition) if definition.error.is_empty() else null
+	$Hint.visible = route != null
+	$Hint.disabled = false
 	parking.route = route
 	parking.locked = route == null
 	parking.cancel_press()
@@ -124,6 +132,9 @@ func _restart() -> void:
 func _undo() -> void:
 	if route.history.is_empty() or (parking.locked and not result.visible):
 		return
+	_clear_hint()
+	$Hint.show()
+	$Hint.disabled = false
 	route.undo()
 	result.hide()
 	parking.locked = false
@@ -131,6 +142,43 @@ func _undo() -> void:
 	$Undo.visible = not route.history.is_empty()
 	$Undo.disabled = false
 	status = "Ход отменён"
+	parking.queue_redraw()
+	queue_redraw()
+
+
+func _clear_hint() -> void:
+	search = null
+	set_process(false)
+	parking.hinted_bus = Route.EMPTY
+	parking.queue_redraw()
+
+
+func _request_hint() -> void:
+	if not route or parking.locked or result.visible:
+		return
+	_clear_hint()
+	search = Search.new(route)
+	status = "Ищем ход…"
+	set_process(true)
+	queue_redraw()
+
+
+func _process(_delta: float) -> void:
+	if not search:
+		return
+	var deadline := Time.get_ticks_usec() + 1500
+	while not search.finished and Time.get_ticks_usec() < deadline:
+		search.step()
+	if not search.finished:
+		return
+	if search.solution.is_empty():
+		status = "Пути нет · отмените ход" if not route.history.is_empty() else "Нет пути к победе"
+	else:
+		var bus := search.solution[0]
+		parking.hinted_bus = bus
+		status = "Выпустите %s" % COLOR_NAMES[route.layout.colors[bus]]
+	search = null
+	set_process(false)
 	parking.queue_redraw()
 	queue_redraw()
 
@@ -149,6 +197,8 @@ func _result_action() -> void:
 func _dispatch(bus: int) -> void:
 	if parking.locked or not route.parking.has(bus):
 		return
+	_clear_hint()
+	$Hint.disabled = true
 	parking.locked = true
 	$Undo.disabled = true
 	var gap := route.clearance(bus)
@@ -158,6 +208,7 @@ func _dispatch(bus: int) -> void:
 	if gap != Route.EMPTY:
 		parking.locked = false
 		$Undo.disabled = false
+		$Hint.disabled = false
 		return
 	route.dock(bus)
 	await _animate(Motion.ARRIVE, bus, 0.25)
@@ -173,7 +224,9 @@ func _dispatch(bus: int) -> void:
 		boarding_bus = route.next_boarding_bus()
 	$Undo.visible = true
 	$Undo.disabled = false
+	$Hint.disabled = false
 	if route.complete() or route.stranded():
+		$Hint.hide()
 		if route.complete():
 			status = "Парковка свободна"
 			$Result/Title.text = "Рейс завершён"
@@ -182,8 +235,7 @@ func _dispatch(bus: int) -> void:
 		else:
 			status = "Перрон заполнен"
 			$Result/Title.text = "Мест больше нет"
-			var colors := ["красный", "синий", "зелёный", "сиреневый"]
-			$Result/Report.text = "Очередь ждёт %s автобус." % colors[route.layout.tickets[route.queue.front()]]
+			$Result/Report.text = "Очередь ждёт %s автобус." % COLOR_NAMES[route.layout.tickets[route.queue.front()]]
 			$Result/Action.text = "Отменить ход"
 			$Undo.hide()
 		result.show()

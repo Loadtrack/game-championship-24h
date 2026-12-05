@@ -36,14 +36,26 @@ func _run() -> void:
 	screen = station.get_node("Dispatch")
 	await process_frame
 	var state = screen.get("route")
+	await _hint()
+	_check(screen.parking.hinted_bus == 1 and state.moves == 0, "Подсказка на старте должна выделить синий без изменения игры")
+	_click_button("Hint")
 	_tap(Vector2i(1, 2))
 	_tap(Vector2i(3, 1))
 	await create_timer(0.7).timeout
 	_check(state.moves == 0 and state.parking == [0, 1] and state.bays == [-1, -1, -1], "Отскок изменил парковку или число ходов")
+	_check(screen.parking.hinted_bus == -1, "Просроченная подсказка после отскока")
 	_check(screen.get("status") == "Выезд перекрыт", "Касание красного не запустило отскок")
 	_tap(Vector2i(3, 2))
 	await create_timer(0.95).timeout
 	_check(state.bays == [1, -1, -1] and state.queue == [0, 1, 2, 3] and state.moves == 1, "Синий должен ждать всю очередь")
+	await _hint()
+	_check(screen.parking.hinted_bus == 0, "После первого хода нужен красный")
+	_click_button("Hint")
+	_click_button("Undo")
+	await process_frame
+	_check(state.moves == 0 and screen.parking.hinted_bus == -1 and screen.search == null, "Отмена должна остановить поиск и убрать выделение")
+	_tap(Vector2i(3, 2))
+	await _settle()
 	_tap(Vector2i(0, 2))
 	_tap(Vector2i(0, 2))
 	var history: Array[String] = []
@@ -68,7 +80,7 @@ func _run() -> void:
 	state = screen.get("route")
 	_check(state.moves == 0 and state.queue.size() == 4 and state.parking == [0, 1] and not screen.get_node("Result").visible, "Кнопка повтора должна восстановить исходный рейс")
 	if failures == 0:
-		print("Первый рейс пройден и начат заново. Касания, очередь, перрон и число ходов проверены.")
+		print("Оба рейса пройдены. Проверены подсказки, отмена, тупик, посадка и повтор.")
 	quit(1 if failures else 0)
 
 
@@ -94,6 +106,34 @@ func _settle() -> void:
 func _check_rush_hour() -> void:
 	var state = screen.get("route")
 	_check(state.layout.tickets.size() == 8 and state.moves == 0, "Второй рейс должен открыться с пустым перроном")
+	# Explore the losing green/plum branch first, then verify every move
+	# of the winning branch against the live dispatch/boarding rules.
+	var original: DispatchRoute = state.copy_position()
+	original.parking.assign([2, 3, 1, 0])
+	var search := preload("res://dispatch/route_search.gd").new(original)
+	while not search.finished:
+		search.step()
+	_check(original.moves == 0 and original.queue.size() == 8 and original.history.is_empty(), "Поиск изменил исходную позицию")
+	for bus in search.solution:
+		if not original.parking.has(bus) or original.clearance(bus) != -1 or not original.bays.has(-1):
+			_check(false, "Решение содержит недоступный выезд")
+			break
+		original.dock(bus)
+		var rider := original.next_boarding_bus()
+		while rider != -1:
+			original.board(rider)
+			if original.seats[rider] == original.layout.capacities[rider]:
+				original.depart(rider)
+			rider = original.next_boarding_bus()
+	_check(original.complete(), "Решение после возврата из тупиковой ветви не приводит к победе")
+	_tap(Vector2i(1, 0))
+	await _settle()
+	_tap(Vector2i(4, 3))
+	await _settle()
+	await _hint()
+	_check(screen.parking.hinted_bus == -1 and screen.status.contains("отмените") and state.moves == 2, "Поиск должен обнаружить тупик до заполнения последнего места")
+	_click_button("Undo")
+	_click_button("Undo")
 	for cell in [Vector2i(3, 2), Vector2i(1, 0), Vector2i(4, 3)]:
 		_tap(cell)
 		await _settle()
@@ -111,3 +151,9 @@ func _check_rush_hour() -> void:
 		_tap(cell)
 		await _settle()
 	_check(state.complete() and state.moves == 4 and screen.get_node("Result").visible, "Исправленный второй рейс должен завершиться победой")
+
+func _hint() -> void:
+	_click_button("Hint")
+	var deadline := Time.get_ticks_msec() + 3000
+	while screen.search != null and Time.get_ticks_msec() < deadline:
+		await process_frame

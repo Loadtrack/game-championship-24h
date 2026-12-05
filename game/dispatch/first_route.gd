@@ -1,3 +1,4 @@
+class_name DispatchRoute
 extends RefCounted
 
 # Cells run from the rear towards the nose. Passenger numbers preserve their
@@ -47,13 +48,24 @@ func clearance(bus: int) -> int:
 	return nearest
 
 
-func dock(bus: int) -> void:
+func copy_position() -> DispatchRoute:
+	var copy := DispatchRoute.new(layout)
+	copy.parking.assign(parking)
+	copy.bays.assign(bays)
+	copy.queue.assign(queue)
+	copy.seats.assign(seats)
+	copy.moves = moves
+	return copy
+
+
+func dock(bus: int, remember := true) -> void:
 	var bay := bays.find(EMPTY)
 	assert(parking.has(bus) and clearance(bus) == EMPTY and bay >= 0)
-	history.append({
-		"parking": parking.duplicate(), "bays": bays.duplicate(),
-		"queue": queue.duplicate(), "seats": seats.duplicate(),
-	})
+	if remember:
+		history.append({
+			"parking": parking.duplicate(), "bays": bays.duplicate(),
+			"queue": queue.duplicate(), "seats": seats.duplicate(),
+		})
 	parking.erase(bus)
 	bays[bay] = bus
 	moves += 1
