@@ -24,6 +24,8 @@ const CAMPAIGN := [
 	"res://levels/20-last-shift.json",
 	"res://levels/21-circle-in-snow.json",
 	"res://levels/22-deceptive-circle.json",
+	"res://levels/23-crossing-tracks.json",
+	"res://levels/24-one-bay-two-shuttles.json",
 ]
 const CITIES := [
 	{"title": "Приречный", "first": 0, "theme": "river"},
