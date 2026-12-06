@@ -70,6 +70,18 @@ offset_top = 116.0
 offset_bottom = 216.0
 text = "Отменить ход"
 
+[node name="EditorEntry" type="Button" parent="Dispatch"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -227.0
+offset_top = -94.0
+offset_right = -24.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 27
+text = "Редактор"
+
 [node name="HintCard" type="PanelContainer" parent="Dispatch"]
 visible = false
 mouse_filter = 2

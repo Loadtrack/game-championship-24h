@@ -2,6 +2,16 @@ extends Control
 
 const Endless := preload("res://dispatch/generation/endless_factory.gd")
 const ENDLESS_MENU := 10000
+const Editor := preload("res://dispatch/editor/editor.gd")
+
+# Trial counters and journal are ephemeral; no write entry point reaches disk.
+class TrialProgress extends CampaignProgress:
+	func changed() -> void:
+		pass
+
+	func flush() -> void:
+		pass
+
 # Avoid flashing the loading message on very fast devices. Menu remains live.
 const PREPARING_MS := 350
 
@@ -37,6 +47,10 @@ enum Motion { IDLE, ARRIVE, BOARD, DEPART }
 @onready var replay: Button = $Result/Replay
 var progress := CampaignProgress.new()
 var level := 0
+var editor: Editor
+var editor_draft_path := "user://editor-draft.json"
+var trial_layout: DispatchLevel
+var suspended_progress: CampaignProgress
 var generation_rng := RandomNumberGenerator.new()
 var jobs: Array[Dictionary] = []
 var token := 0
@@ -68,6 +82,7 @@ func _ready() -> void:
 	$Hint.pressed.connect(_request_hint)
 	$Result/Action.pressed.connect(_result_action)
 	$Result/Schedule.pressed.connect($Routes.show_popup)
+	$EditorEntry.pressed.connect(_editor_entry)
 	$Result/Analyze.pressed.connect(_start_review)
 	$Result/Review/Back.pressed.connect(_close_review)
 	$Result/Review/Return.pressed.connect(_restore_review)
@@ -227,7 +242,7 @@ func _style_result() -> void:
 		var style := StyleBoxFlat.new()
 		style.bg_color = FOREST if state == "hover" else INK
 		style.set_corner_radius_all(10)
-		for button: Button in [replay, $Undo, $Hint, $Sound, $Result/Action, $Result/Schedule, $Result/Analyze, $Result/Review/Return, $Result/Review/Back]:
+		for button: Button in [replay, $EditorEntry, $Undo, $Hint, $Sound, $Result/Action, $Result/Schedule, $Result/Analyze, $Result/Review/Return, $Result/Review/Back]:
 			button.add_theme_stylebox_override(state, style)
 	var hint_style := StyleBoxFlat.new()
 	hint_style.bg_color = FOREST
@@ -240,8 +255,62 @@ func _style_result() -> void:
 	replay.add_theme_color_override("font_color", CREAM)
 
 
+func _editor_entry() -> void:
+	if $Routes.disabled or preparing:
+		return
+	if trial_layout:
+		_finish_trial()
+		return
+	if not editor:
+		editor = Editor.new()
+		editor.name = &"LevelEditor"
+		editor.draft.path = editor_draft_path
+		editor.closed.connect(_close_editor)
+		editor.trial_requested.connect(_try_draft)
+		get_parent().add_child(editor)
+	hide()
+	editor.show()
+
+
+func _close_editor() -> void:
+	editor.hide()
+	show()
+
+
+func _try_draft(data: Dictionary) -> void:
+	if trial_layout or not editor.visible or editor.draft.trial() != data:
+		return
+	var definition := DispatchLevel.from_data(data)
+	if not definition.error.is_empty():
+		return
+	suspended_progress = progress
+	progress = TrialProgress.new()
+	progress.sound_enabled = suspended_progress.sound_enabled
+	trial_layout = definition
+	$Routes.hide()
+	$Sound.hide()
+	$EditorEntry.text = "В редактор"
+	editor.hide()
+	show()
+	_open_level()
+
+
+func _finish_trial() -> void:
+	progress = suspended_progress
+	suspended_progress = null
+	trial_layout = null
+	$EditorEntry.text = "Редактор"
+	$Result/Title.add_theme_font_size_override("font_size", 43)
+	$Routes.show()
+	$Sound.show()
+	_update_sound_button()
+	_open_level()
+	hide()
+	editor.show()
+
+
 func _select_level(index: int) -> void:
-	if $Routes.disabled:
+	if trial_layout or $Routes.disabled:
 		return
 	if index == ENDLESS_MENU:
 		_enter_endless()
@@ -260,6 +329,8 @@ func _select_level(index: int) -> void:
 
 
 func _update_menu() -> void:
+	if trial_layout:
+		return
 	var city: String = DispatchLevel.CITIES[DispatchLevel.city_index(level)].title
 	$Routes.text = "%s / %02d ИЗ %02d" % [city.to_upper(), level + 1, DispatchLevel.CAMPAIGN.size()]
 	if progress.in_endless:
@@ -296,7 +367,9 @@ func _open_level() -> void:
 	_reset_review()
 	_set_loss_layout(false)
 	_clear_hint()
-	var definition := DispatchLevel.from_data(progress.endless.layout) if progress.in_endless else DispatchLevel.read_file(DispatchLevel.CAMPAIGN[level])
+	var definition := trial_layout
+	if not definition:
+		definition = DispatchLevel.from_data(progress.endless.layout) if progress.in_endless else DispatchLevel.read_file(DispatchLevel.CAMPAIGN[level])
 	route = Route.new(definition) if definition.error.is_empty() else null
 	$Hint.visible = route != null
 	$Hint.disabled = false
@@ -485,6 +558,9 @@ func _process(_delta: float) -> void:
 func _result_action() -> void:
 	if preparing or not result.visible:
 		return
+	if trial_layout:
+		_finish_trial()
+		return
 	if retry_number > 0:
 		_begin_generation(retry_number)
 	elif not route:
@@ -501,6 +577,8 @@ func _result_action() -> void:
 
 
 func _theme() -> String:
+	if trial_layout:
+		return "river"
 	return "factory" if progress.in_endless else DispatchLevel.CITIES[DispatchLevel.city_index(level)].theme
 
 
@@ -612,6 +690,7 @@ func _dispatch(bus: int) -> void:
 	parking.locked = true
 	$Undo.disabled = true
 	$Routes.disabled = true
+	$EditorEntry.disabled = true
 	var gap := route.clearance(bus)
 	if gap == Route.EMPTY:
 		# Commit at acceptance, before yielding to the exit or boarding animation.
@@ -623,6 +702,7 @@ func _dispatch(bus: int) -> void:
 	await parking.slide(bus, gap)
 	if gap != Route.EMPTY:
 		$Routes.disabled = false
+		$EditorEntry.disabled = false
 		parking.locked = false
 		$Undo.disabled = false
 		$Hint.disabled = false
@@ -660,14 +740,29 @@ func _layout_result_summary(finale: bool) -> void:
 
 
 func _show_settled() -> void:
-	var finale := not progress.in_endless and level + 1 == DispatchLevel.CAMPAIGN.size()
+	var finale := not trial_layout and not progress.in_endless and level + 1 == DispatchLevel.CAMPAIGN.size()
 	_layout_result_summary(route.complete() and finale)
-	_set_loss_layout(route.stranded())
+	_set_loss_layout(route.stranded() and not trial_layout)
 	$Routes.disabled = false
+	$EditorEntry.disabled = false
 	$Undo.visible = not route.history.is_empty()
 	$Undo.disabled = false
 	$Hint.disabled = false
 	parking.locked = route.complete() or route.stranded()
+	if parking.locked and trial_layout:
+		$Hint.hide()
+		$Undo.hide()
+		$Result/Award.hide()
+		replay.hide()
+		status = "Парковка свободна" if route.complete() else "Перрон заполнен"
+		$Result/Title.text = "Испытание пройдено" if route.complete() else "Испытание не пройдено"
+		$Result/Title.add_theme_font_size_override("font_size", 36)
+		$Result/Report.text = ("Все пассажиры уехали." if route.complete() else "Первому пассажиру некуда сесть.") + "\nЧерновик не изменён."
+		$Result/Action.text = "В редактор"
+		result.show()
+		$Result/Action.grab_focus()
+		queue_redraw()
+		return
 	if parking.locked:
 		$Hint.hide()
 		if route.complete():
