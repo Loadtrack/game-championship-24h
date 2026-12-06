@@ -42,7 +42,7 @@ func _go(index: int) -> void:
 func _run() -> void:
 	await _reopen()
 	var menu: PopupMenu = screen.get_node("Routes").get_popup()
-	_check(menu.item_count == 14 and menu.is_item_separator(0) and menu.is_item_separator(menu.get_item_index(10) - 1) and menu.is_item_disabled(menu.get_item_index(1)), "В начале открыт только первый рейс")
+	_check(menu.item_count == DispatchLevel.CAMPAIGN.size() + DispatchLevel.CITIES.size() and menu.is_item_separator(0) and menu.is_item_separator(menu.get_item_index(10) - 1) and menu.is_item_disabled(menu.get_item_index(1)), "В начале открыт только первый рейс")
 	await _send(0)
 	_check(screen.progress.attempts[screen.progress.active].bounces == 1 and screen.route.moves == 0, "Отскок учитывается отдельно от выездов")
 	await _send(1)
