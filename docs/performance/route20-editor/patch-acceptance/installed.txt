@@ -1,0 +1,2 @@
+/opt/app/ru.prirechny.avtovokzal/0.22.1-1/bin/ru.prirechny.avtovokzal
+c27e958f9eee0b3a2e3f04a31ca513d12f78dfa885451ba1027f2b438ba1ba9b

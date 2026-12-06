@@ -1,0 +1,2 @@
+SCRIPT ERROR: Parse Error: Cannot infer the type of "part" variable because the value doesn't have a set type.
+OpenGL API 4.3 (Core Profile) Mesa 23.3.6 - Compatibility - Using Device: Mesa - virgl (LLVMPIPE (LLVM 20.1.2, 256 bits))

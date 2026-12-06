@@ -1,0 +1,14 @@
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.22.1-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Traceback (most recent call last):
+  File "/tmp/aurora080.dhvx0v/editor0221.py", line 356, in <module>
+    if mode=='editor':run_editor()
+                      ^^^^^^^^^^^^
+  File "/tmp/aurora080.dhvx0v/editor0221.py", line 318, in run_editor
+    blocked=gui.assemble(saved)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/aurora080.dhvx0v/editor_ui.py", line 59, in assemble
+    assert raw['grid']==[4,4] and raw['bays']==3,raw
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'bays': 3, 'buses': [{'capacity': 1, 'color': 'red', 'direction': 'right', 'rear': [0, 1]}], 'grid': [4, 5], 'queue': [], 'title': 'Мой рейс'}

@@ -1,0 +1,12 @@
+ru.prirechny.avtovokzal 0.22.1-1 aarch64
+Signatures successfully verified for "/editor-perf-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.22.1-1.aarch64.rpm"
+cfaed70020215792ebd54795f56232aac2a00db34cb9f822caa8e2f213aa287c  /editor-perf-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.22.1-1.aarch64.rpm
+c27e958f9eee0b3a2e3f04a31ca513d12f78dfa885451ba1027f2b438ba1ba9b  resources.pck aarch64
+ru.prirechny.avtovokzal 0.22.1-1 armv7hl
+Signatures successfully verified for "/editor-perf-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.22.1-1.armv7hl.rpm"
+c0f04fd4dcc2bb94bc9a790812493ed77567d53ea1414cfba687a7fac090fc5c  /editor-perf-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.22.1-1.armv7hl.rpm
+c27e958f9eee0b3a2e3f04a31ca513d12f78dfa885451ba1027f2b438ba1ba9b  resources.pck armv7hl
+ru.prirechny.avtovokzal 0.22.1-1 x86_64
+Signatures successfully verified for "/editor-perf-rpms/aurora-emulator/ru.prirechny.avtovokzal-0.22.1-1.x86_64.rpm"
+153bc133b7015ee449ef9c16218c858839f1bcc5a7a755a42a0157a6b0144fe5  /editor-perf-rpms/aurora-emulator/ru.prirechny.avtovokzal-0.22.1-1.x86_64.rpm
+c27e958f9eee0b3a2e3f04a31ca513d12f78dfa885451ba1027f2b438ba1ba9b  resources.pck x86_64

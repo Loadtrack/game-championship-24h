@@ -1,0 +1,16 @@
+2026-12-06T08:00:43+00:00
+ 08:00:43 up 34 days, 16:56,  6 users,  load average: 2.31, 2.98, 3.11
+some avg10=1.14 avg60=11.45 avg300=15.33 total=14812226005
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+COMMAND         %CPU
+qemu-system-x86  181
+tailscaled       2.4
+Xvfb             1.5
+MainThread       0.5
+codex            0.2
+MainThread       0.2
+python3          0.1
+fail2ban-server  0.1
+MainThread       0.1
+code-fd90a6deb0  0.0
+Xvfb             0.0

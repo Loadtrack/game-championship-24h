@@ -1,0 +1,53 @@
+Godot Engine v4.4.2.rc.custom_build.6f208cf0a - https://godotengine.org
+WARNING: Can't obtain the XDG decoration manager. Decorations won't show up.
+     at: init (platform/linuxbsd/wayland/wayland_thread.cpp:4299)
+WARNING: Can't obtain the XDG activation global. Attention requesting won't work!
+     at: init (platform/linuxbsd/wayland/wayland_thread.cpp:4304)
+WARNING: Disable set cursor on AuroraOS lower than 5.2
+     at: seat_state_update_cursor (platform/linuxbsd/wayland/wayland_thread.cpp:3511)
+WARNING: Fallback to wl_shell_surface: add listener.
+     at: window_create (platform/linuxbsd/wayland/wayland_thread.cpp:3671)
+Requested V-Sync mode: Enabled - FPS will likely be capped to the monitor refresh rate.
+OpenGL API OpenGL ES 3.2 Mesa 23.3.6 - Compatibility - Using Device: Mesa - virgl (LLVMPIPE (LLVM 20.1.2, 256 bits))
+
+INFO: System FBO is: 0
+INFO: Program linked OK 23
+INFO: Vertex buffer is: 39
+Project FPS: 41 (24.39 mspf)
+Project FPS: 46 (21.73 mspf)
+Project FPS: 44 (22.72 mspf)
+Project FPS: 38 (26.31 mspf)
+Project FPS: 37 (27.02 mspf)
+Project FPS: 41 (24.39 mspf)
+Project FPS: 44 (22.72 mspf)
+Project FPS: 44 (22.72 mspf)
+Project FPS: 43 (23.25 mspf)
+Project FPS: 41 (24.39 mspf)
+Project FPS: 40 (25.00 mspf)
+Project FPS: 38 (26.31 mspf)
+Project FPS: 44 (22.72 mspf)
+Project FPS: 43 (23.25 mspf)
+Project FPS: 41 (24.39 mspf)
+Project FPS: 42 (23.80 mspf)
+Project FPS: 40 (25.00 mspf)
+Project FPS: 42 (23.80 mspf)
+Project FPS: 44 (22.72 mspf)
+Project FPS: 38 (26.31 mspf)
+Project FPS: 43 (23.25 mspf)
+Project FPS: 39 (25.64 mspf)
+Project FPS: 39 (25.64 mspf)
+Project FPS: 40 (25.00 mspf)
+Project FPS: 47 (21.27 mspf)
+Project FPS: 52 (19.23 mspf)
+Project FPS: 51 (19.60 mspf)
+Project FPS: 52 (19.23 mspf)
+Project FPS: 47 (21.27 mspf)
+Project FPS: 43 (23.25 mspf)
+Project FPS: 52 (19.23 mspf)
+Project FPS: 54 (18.51 mspf)
+Project FPS: 43 (23.25 mspf)
+Project FPS: 46 (21.73 mspf)
+Project FPS: 46 (21.73 mspf)
+Project FPS: 41 (24.39 mspf)
+Project FPS: 47 (21.27 mspf)
+Project FPS: 44 (22.72 mspf)

@@ -1,0 +1,1 @@
+{"utc_start": "2026-12-06T07:44:00.379478+00:00", "attempt": "1-0.22.0", "valid": false, "error": "CalledProcessError(255, ['/tmp/aurora080.dhvx0v/guest', 'ps -o pid,args | awk \\'$2==\"/usr/bin/ru.prirechny.avtovokzal\"{print $1;exit}\\''])"}

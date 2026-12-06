@@ -1,0 +1,1 @@
+360×800: changed pixels=226, max RGB differences=(1, 1, 1). No frames captured during any FPS interval.
