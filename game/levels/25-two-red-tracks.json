@@ -1,0 +1,13 @@
+{
+  "title": "Два красных следа",
+  "grid": [6, 6],
+  "bays": 3,
+  "buses": [
+    {"color": "green", "rear": [0, 1], "direction": "up", "capacity": 2},
+    {"color": "red", "rear": [3, 3], "direction": "up", "capacity": 2},
+    {"color": "red", "rear": [5, 5], "direction": "left", "capacity": 2},
+    {"color": "blue", "rear": [0, 3], "direction": "right", "capacity": 1},
+    {"color": "plum", "rear": [5, 2], "direction": "up", "capacity": 1}
+  ],
+  "queue": ["green", "red", "red", "blue", "green", "plum", "red", "red"]
+}

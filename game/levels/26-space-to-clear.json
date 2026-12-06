@@ -1,0 +1,14 @@
+{
+  "title": "Место для расчистки",
+  "grid": [7, 6],
+  "bays": 3,
+  "buses": [
+    {"color": "green", "rear": [0, 1], "direction": "down", "capacity": 2},
+    {"color": "blue", "rear": [6, 5], "direction": "up", "capacity": 2},
+    {"color": "red", "rear": [0, 0], "direction": "right", "capacity": 1},
+    {"color": "plum", "rear": [3, 1], "direction": "right", "capacity": 1},
+    {"color": "green", "rear": [3, 3], "direction": "left", "capacity": 1},
+    {"color": "red", "rear": [3, 5], "direction": "up", "capacity": 2}
+  ],
+  "queue": ["green", "blue", "red", "green", "blue", "red", "red", "plum", "green"]
+}
