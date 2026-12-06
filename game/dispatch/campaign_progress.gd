@@ -108,9 +108,9 @@ func _count_valid(value: Variant) -> bool:
 	return (value is float or value is int) and value >= 0 and value == floor(value) and value <= 9007199254740991
 
 
-func count_event(key: String) -> void:
+func count_event(key: String, amount := 1) -> void:
 	var counters: Dictionary = attempts.get(active, {})
-	counters[key] = int(counters.get(key, 0)) + 1
+	counters[key] = int(counters.get(key, 0)) + amount
 	attempts[active] = counters
 	changed()
 

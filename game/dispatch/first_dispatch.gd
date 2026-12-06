@@ -1,5 +1,6 @@
 extends Control
 
+const LossReview := preload("res://dispatch/loss_review.gd")
 const Search := preload("res://dispatch/route_search.gd")
 const Sign := preload("res://dispatch/route_sign.gd")
 const EXIT_NAMES := {Vector2i.LEFT: "влево", Vector2i.RIGHT: "вправо", Vector2i.UP: "вверх", Vector2i.DOWN: "вниз"}
@@ -30,6 +31,7 @@ enum Motion { IDLE, ARRIVE, BOARD, DEPART }
 var progress := CampaignProgress.new()
 var level := 0
 var search: Search
+var loss_review: LossReview
 var route: Route
 var bold := FontVariation.new()
 var motion := Motion.IDLE
@@ -50,6 +52,9 @@ func _ready() -> void:
 	$Undo.pressed.connect(_undo)
 	$Hint.pressed.connect(_request_hint)
 	$Result/Action.pressed.connect(_result_action)
+	$Result/Analyze.pressed.connect(_start_review)
+	$Result/Review/Back.pressed.connect(_close_review)
+	$Result/Review/Return.pressed.connect(_restore_review)
 	$Routes.get_popup().id_pressed.connect(_select_level)
 	$Routes.add_theme_font_override("font", bold)
 	$Routes.add_theme_color_override("font_color", CREAM)
@@ -138,7 +143,7 @@ func _layout() -> void:
 	var grid := Vector2(route.layout.grid) if route else Vector2.ONE
 	parking.size = grid * (side / maxf(grid.x, grid.y))
 	parking.position = board_center - parking.size * 0.5
-	result.size = Vector2(minf(size.x - 100, 610), 443)
+	result.size = Vector2(minf(size.x - 100, 610), 510 if $Result/Review.visible else 443)
 	result.position = board_center - result.size * 0.5
 	queue_redraw()
 
@@ -154,16 +159,18 @@ func _style_result() -> void:
 	panel.border_width_top = 6
 	panel.border_color = GOLD
 	result.add_theme_stylebox_override("panel", panel)
-	for label: Label in [$Result/Title, $Result/Cities, $Result/Award, $Result/Report]:
+	for label: Label in [$Result/Title, $Result/Cities, $Result/Award, $Result/Report, $Result/Review/Title, $Result/Review/Bus, $Result/Review/Facts, $Result/Review/Stars]:
 		label.add_theme_color_override("font_color", INK)
 	$Result/Title.add_theme_font_override("font", bold)
+	$Result/Review/Title.add_theme_font_override("font", bold)
+	$Result/Review/Bus.add_theme_font_override("font", bold)
 	$Result/Award.add_theme_font_override("font", bold)
 	$Result/Award.add_theme_color_override("font_color", Color("#77521f"))
 	for state: String in ["normal", "hover", "pressed"]:
 		var style := StyleBoxFlat.new()
 		style.bg_color = FOREST if state == "hover" else INK
 		style.set_corner_radius_all(10)
-		for button: Button in [replay, $Undo, $Hint, $Sound, $Result/Action]:
+		for button: Button in [replay, $Undo, $Hint, $Sound, $Result/Action, $Result/Analyze, $Result/Review/Return, $Result/Review/Back]:
 			button.add_theme_stylebox_override(state, style)
 	var hint_style := StyleBoxFlat.new()
 	hint_style.bg_color = FOREST
@@ -209,6 +216,8 @@ func _restart() -> void:
 
 
 func _open_level() -> void:
+	_reset_review()
+	_set_loss_layout(false)
 	_clear_hint()
 	var definition := DispatchLevel.read_file(DispatchLevel.CAMPAIGN[level])
 	route = Route.new(definition) if definition.error.is_empty() else null
@@ -246,22 +255,98 @@ func _open_level() -> void:
 
 
 func _undo() -> void:
-	if route.history.is_empty() or (parking.locked and not result.visible):
+	if not route or route.history.is_empty() or (parking.locked and not result.visible):
 		return
+	_undo_to(route.moves - 1)
+
+
+func _undo_to(moves: int) -> void:
+	var removed := route.moves - moves
+	_reset_review()
 	_clear_hint()
 	$Hint.show()
 	$Hint.disabled = false
-	route.undo()
-	progress.runs[progress.active].pop_back()
-	progress.count_event("undos")
+	for i in range(removed):
+		route.undo()
+	progress.runs[progress.active].resize(moves)
+	# Save the truncated log and the matching undo count together.
+	progress.count_event("undos", removed)
 	result.hide()
 	parking.locked = false
 	parking.cancel_press()
 	$Undo.visible = not route.history.is_empty()
 	$Undo.disabled = false
-	status = "Ход отменён"
+	status = "Ход отменён" if removed == 1 else "Отменено ходов: %d" % removed
+	_layout()
 	parking.queue_redraw()
 	queue_redraw()
+
+
+func _set_loss_layout(lost: bool) -> void:
+	$Result/Analyze.visible = lost
+	if lost:
+		$Result/Report.offset_top = 83
+	$Result/Report.offset_bottom = 185 if lost else 237
+	$Result/Action.offset_top = 274 if lost else 335
+	$Result/Action.offset_bottom = 348 if lost else 409
+	replay.offset_top = 352 if lost else 250
+	replay.offset_bottom = 426 if lost else 324
+
+
+func _start_review() -> void:
+	if not route or not route.stranded() or not result.visible:
+		return
+	loss_review = LossReview.new(route.layout, progress.runs[progress.active])
+	for item in [$Result/Title, $Result/Report, $Result/Analyze, $Result/Action, replay]:
+		item.hide()
+	$Result/Review/Title.text = "Разбор поражения"
+	$Result/Review/Bus.hide()
+	$Result/Review/Facts.text = "Проверяем ходы…"
+	$Result/Review/Stars.hide()
+	$Result/Review/Return.hide()
+	$Result/Review.show()
+	$Result/Review/Back.grab_focus()
+	_layout()
+	set_process(true)
+
+
+func _reset_review() -> void:
+	loss_review = null
+	$Result/Review.hide()
+	$Result/Title.show()
+	$Result/Report.show()
+	$Result/Action.show()
+	replay.show()
+
+
+func _close_review() -> void:
+	_reset_review()
+	set_process(false)
+	$Result/Analyze.show()
+	$Result/Analyze.grab_focus()
+	_layout()
+
+
+func _show_review() -> void:
+	if loss_review.mistake == 0:
+		$Result/Review/Facts.text = "Не удалось определить ход, на котором пропало решение."
+		return
+	var move := loss_review.mistake
+	var bus := loss_review.bus
+	var rear := route.layout.rear[bus]
+	var color := route.layout.colors[bus]
+	$Result/Review/Title.text = "Ошибка на ходу %d" % move
+	$Result/Review/Bus.text = "%s автобус · %s\nЗадняя клетка: ряд %d, столбец %d" % [COLOR_NAMES[color].capitalize(), EXIT_NAMES[route.layout.direction[bus]], rear.y + 1, rear.x + 1]
+	$Result/Review/Bus.show()
+	$Result/Review/Facts.text = "До выезда путь к победе был.\nПосле выезда — ни одного."
+	$Result/Review/Stars.show()
+	$Result/Review/Return.text = "Вернуться перед ходом %d" % move
+	$Result/Review/Return.show()
+
+
+func _restore_review() -> void:
+	if $Result/Review.visible and loss_review and loss_review.finished and loss_review.mistake > 0:
+		_undo_to(loss_review.mistake - 1)
 
 
 func _clear_hint() -> void:
@@ -283,9 +368,16 @@ func _request_hint() -> void:
 
 
 func _process(_delta: float) -> void:
+	var deadline := Time.get_ticks_usec() + 1500
+	if loss_review:
+		while not loss_review.finished and Time.get_ticks_usec() < deadline:
+			loss_review.step()
+		if loss_review.finished:
+			set_process(false)
+			_show_review()
+		return
 	if not search:
 		return
-	var deadline := Time.get_ticks_usec() + 1500
 	while not search.finished and Time.get_ticks_usec() < deadline:
 		search.step()
 	if not search.finished:
@@ -367,6 +459,7 @@ func _layout_result_summary(finale: bool) -> void:
 
 func _show_settled() -> void:
 	_layout_result_summary(route.complete() and level + 1 == DispatchLevel.CAMPAIGN.size())
+	_set_loss_layout(route.stranded())
 	$Routes.disabled = false
 	$Undo.visible = not route.history.is_empty()
 	$Undo.disabled = false
