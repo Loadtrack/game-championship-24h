@@ -4,6 +4,8 @@
 
 ## Сдача по материалам «Проектим»
 
+[Карточка подачи 0.13.1: комплект, происхождение RPM и статус](ПОДАЧА-0.13.1.md).
+
 Используем 2D, рендерер Compatibility и сборку Godot из инструкции. В выданном шаблоне указан релиз `4.4.1-auroraos-4`. Конкурсная сдача включает ссылку на проект из шаблона в GitVerse и оба RPM игры (aarch64 и armv7hl) из артефакта `aurora-rpm` последней успешной сборки. Точное время сдачи в файле кейса не указано. [Полное описание кейса](https://drive.google.com/file/d/1U20yvIrmkuRJuK5qwgJccvskriNa6bK1/view?usp=sharing) · [Инструкция ПМиФИ ОмГТУ](https://wiki.pmifi.ru/guides/godot-aurora) · [Шаблон CI/CD](https://gitverse.ru/pmifi/godot-aurora-build-ci-cd)
 
 | Версия | Что входит |
