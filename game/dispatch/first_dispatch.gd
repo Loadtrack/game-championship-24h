@@ -46,6 +46,7 @@ var search: Search
 var loss_review: LossReview
 var route: Route
 var bold := FontVariation.new()
+var finale_summary := false
 var motion := Motion.IDLE
 var animated_bus := Route.EMPTY
 var phase := 0.0
@@ -66,6 +67,7 @@ func _ready() -> void:
 	$Undo.pressed.connect(_undo)
 	$Hint.pressed.connect(_request_hint)
 	$Result/Action.pressed.connect(_result_action)
+	$Result/Schedule.pressed.connect($Routes.show_popup)
 	$Result/Analyze.pressed.connect(_start_review)
 	$Result/Review/Back.pressed.connect(_close_review)
 	$Result/Review/Return.pressed.connect(_restore_review)
@@ -151,7 +153,7 @@ func _layout() -> void:
 	# Keep the last row tappable on short phones without shrinking the text.
 	var menu: PopupMenu = $Routes.get_popup()
 	var rows := menu.item_count
-	var separation := clampi(floori((size.y - 150.0) / maxi(1, rows)) - 36, 8, 44)
+	var separation := clampi(floori((size.y - 150.0) / maxi(1, rows)) - 36, 2, 44)
 	if menu.get_theme_constant("v_separation") != separation:
 		menu.add_theme_constant_override("v_separation", separation)
 	var side := minf(size.x - 84, size.y - 655)
@@ -168,10 +170,12 @@ func _layout() -> void:
 			parking.size *= minf(1.0, available / parking.size.y)
 			parking.position = Vector2(board_center.x - parking.size.x * 0.5, top)
 	var reviewing: bool = $Result/Review.visible
-	var height := maxf(566, $Result/Review.get_combined_minimum_size().y + 48) if reviewing else 443.0
+	var height := 554.0 if finale_summary else 443.0
+	if reviewing:
+		height = maxf(566, $Result/Review.get_combined_minimum_size().y + 48)
 	result.size = Vector2(minf(size.x - 100, 610), height)
 	result.position = board_center - result.size * 0.5
-	if reviewing:
+	if reviewing or finale_summary:
 		result.position.y = maxf(24, minf(result.position.y, size.y - height - 24))
 	queue_redraw()
 
@@ -211,18 +215,19 @@ func _style_result() -> void:
 	panel.border_width_top = 6
 	panel.border_color = GOLD
 	result.add_theme_stylebox_override("panel", panel)
-	for label: Label in [$Result/Title, $Result/Cities, $Result/Award, $Result/Report, $Result/Review/Title, $Result/Review/Bus, $Result/Review/Facts, $Result/Review/Stars]:
+	for label: Label in [$Result/Title, $Result/Cities, $Result/Award, $Result/Record, $Result/Report, $Result/Review/Title, $Result/Review/Bus, $Result/Review/Facts, $Result/Review/Stars]:
 		label.add_theme_color_override("font_color", INK)
 	$Result/Title.add_theme_font_override("font", bold)
 	$Result/Review/Title.add_theme_font_override("font", bold)
 	$Result/Review/Bus.add_theme_font_override("font", bold)
 	$Result/Award.add_theme_font_override("font", bold)
+	$Result/Record.add_theme_font_override("font", bold)
 	$Result/Award.add_theme_color_override("font_color", Color("#77521f"))
 	for state: String in ["normal", "hover", "pressed"]:
 		var style := StyleBoxFlat.new()
 		style.bg_color = FOREST if state == "hover" else INK
 		style.set_corner_radius_all(10)
-		for button: Button in [replay, $Undo, $Hint, $Sound, $Result/Action, $Result/Analyze, $Result/Review/Return, $Result/Review/Back]:
+		for button: Button in [replay, $Undo, $Hint, $Sound, $Result/Action, $Result/Schedule, $Result/Analyze, $Result/Review/Return, $Result/Review/Back]:
 			button.add_theme_stylebox_override(state, style)
 	var hint_style := StyleBoxFlat.new()
 	hint_style.bg_color = FOREST
@@ -359,11 +364,11 @@ func _set_loss_layout(lost: bool) -> void:
 	$Result/Analyze.visible = lost
 	if lost:
 		$Result/Report.offset_top = 83
-	$Result/Report.offset_bottom = 185 if lost else 237
-	$Result/Action.offset_top = 274 if lost else 335
-	$Result/Action.offset_bottom = 348 if lost else 409
-	replay.offset_top = 352 if lost else 250
-	replay.offset_bottom = 426 if lost else 324
+	$Result/Report.offset_bottom = 185 if lost else (286 if finale_summary else 237)
+	$Result/Action.offset_top = 274 if lost else (462 if finale_summary else 335)
+	$Result/Action.offset_bottom = $Result/Action.offset_top + 74
+	replay.offset_top = 352 if lost else (298 if finale_summary else 250)
+	replay.offset_bottom = replay.offset_top + 74
 
 
 func _start_review() -> void:
@@ -640,14 +645,18 @@ func _dispatch(bus: int) -> void:
 
 
 func _layout_result_summary(finale: bool) -> void:
+	finale_summary = finale
 	$Result/Cities.visible = finale
+	$Result/Record.visible = finale
+	$Result/Schedule.visible = finale
 	var total := DispatchLevel.CAMPAIGN.size()
 	$Result/Cities.text = "Авторские рейсы: %d из %d" % [total, total]
 	$Result/Title.offset_top = 13 if finale else 22
 	$Result/Title.offset_bottom = 68 if finale else 81
 	$Result/Award.offset_top = 110 if finale else 80
-	$Result/Award.offset_bottom = 164 if finale else 140
-	$Result/Report.offset_top = 168 if finale else 147
+	$Result/Award.offset_bottom = 160 if finale else 140
+	$Result/Award.add_theme_font_size_override("font_size", 37 if finale else 46)
+	$Result/Report.offset_top = 209 if finale else 147
 
 
 func _show_settled() -> void:
@@ -715,13 +724,15 @@ func _show_award() -> void:
 		stars += int(hints == 0) + int(perfect)
 		reason = "Без подсказок" if hints == 0 else "Подсказки: %d" % hints
 		reason += "\nВыезды: %d из %d · отмены: %d · отскоки: %d" % [departures, route.layout.colors.size(), undos, bounces]
-	var award_prefix := "Рейс %d · " % DispatchLevel.CAMPAIGN.size() if $Result/Cities.visible else ""
+	var award_prefix := "Попытка · " if finale_summary else ""
 	$Result/Award.text = award_prefix + "%s%s   %d из 3" % ["★".repeat(stars), "☆".repeat(3 - stars), stars]
 	$Result/Award.show()
 	$Result/Report.text = reason
 	if stars > progress.current_record():
 		progress.set_record(stars)
 		_update_menu()
+	if finale_summary:
+		$Result/Record.text = "Рекорд рейса %d: %d из 3" % [level + 1, progress.current_record()]
 
 
 func _animate(action: Motion, bus: int, seconds: float) -> void:

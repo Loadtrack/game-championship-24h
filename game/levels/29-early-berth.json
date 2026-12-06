@@ -1,0 +1,12 @@
+{
+  "title": "Кто ждёт у перрона",
+  "grid": [5, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "green", "rear": [2, 1], "direction": "right", "capacity": 1},
+    {"color": "red", "rear": [0, 0], "direction": "down", "capacity": 1},
+    {"color": "blue", "rear": [4, 4], "direction": "left", "capacity": 1},
+    {"color": "plum", "rear": [2, 3], "direction": "up", "capacity": 2}
+  ],
+  "queue": ["plum", "red", "plum", "green", "blue"]
+}

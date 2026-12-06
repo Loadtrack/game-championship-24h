@@ -110,6 +110,16 @@ offset_bottom = 140.0
 theme_override_font_sizes/font_size = 46
 horizontal_alignment = 1
 
+[node name="Record" type="Label" parent="Dispatch/Result"]
+visible = false
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 166.0
+offset_right = -24.0
+offset_bottom = 205.0
+theme_override_font_sizes/font_size = 31
+horizontal_alignment = 1
+
 [node name="Report" type="Label" parent="Dispatch/Result"]
 anchor_right = 1.0
 offset_left = 24.0
@@ -129,6 +139,17 @@ offset_top = 250.0
 offset_right = 158.0
 offset_bottom = 324.0
 text = "Повторить рейс"
+
+[node name="Schedule" type="Button" parent="Dispatch/Result"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -190.0
+offset_top = 380.0
+offset_right = 190.0
+offset_bottom = 454.0
+theme_override_font_sizes/font_size = 28
+text = "К расписанию"
 
 [node name="Action" type="Button" parent="Dispatch/Result"]
 anchor_left = 0.5
