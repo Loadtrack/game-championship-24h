@@ -88,8 +88,8 @@ func _final_screen(stars: int, record: int) -> void:
 
 
 func _run() -> void:
-	if DispatchLevel.CAMPAIGN.size() != 22:
-		_check(false, "В кампании должно быть 22 рейса")
+	if DispatchLevel.CAMPAIGN.size() != 24:
+		_check(false, "В кампании должно быть 24 рейса")
 		quit(1)
 		return
 	_layouts()
@@ -115,7 +115,7 @@ func _run() -> void:
 	screen.get_node("Routes").show_popup()
 	await process_frame
 	var menu: PopupMenu = screen.get_node("Routes").get_popup()
-	_check(menu.visible and menu.item_count == 25 and not menu.is_item_disabled(menu.get_item_index(20)) and menu.is_item_disabled(menu.get_item_index(21)), "Три группы, №21 открыт, №22 пока закрыт")
+	_check(menu.visible and menu.item_count == DispatchLevel.CAMPAIGN.size() + DispatchLevel.CITIES.size() and not menu.is_item_disabled(menu.get_item_index(20)) and menu.is_item_disabled(menu.get_item_index(21)), "Три группы, №21 открыт, №22 пока закрыт")
 	for i in range(21):
 		_check(not menu.is_item_disabled(menu.get_item_index(i)), "После финала рейс №%d доступен" % (i + 1))
 	menu.hide()

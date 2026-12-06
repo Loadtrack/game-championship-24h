@@ -1,0 +1,39 @@
+/opt/app/ru.prirechny.avtovokzal/0.17.0-1/bin/ru.prirechny.avtovokzal
+Update 0.17.0 → 0.18.0 with scenario unfinished
+b57a9fbcf713bf017affd2a9f5cc8962edda65b90c0d701d8f43e3fe84d7f39f  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+a6aca1341f6ddf93d18e56a4f0018a3d6b203591b82ed09df3de04964d870d8f  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.18.0-1/bin/ru.prirechny.avtovokzal
+b57a9fbcf713bf017affd2a9f5cc8962edda65b90c0d701d8f43e3fe84d7f39f  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+a6aca1341f6ddf93d18e56a4f0018a3d6b203591b82ed09df3de04964d870d8f  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+timetable: item 0, 28 rows, touch at 87 (panel end 749)
+timetable: item 23, 28 rows, touch at 712 (panel end 749)
+Unfinished #22 restored after two accepted moves; #22->#23->#24, 3/3 each new route, exact #24 restart after first shuttle, last authored row tapped
+Reinstall signed 0.17.0 for scenario won
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.17.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.17.0 → 0.18.0 with scenario won
+4d7cf3c16fbb0053292ab5c8598e4189c2f26aff2e301d5419c74a02defc025b  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+0db486b1c7407da2814dc47852494b67304411b08cfb9108a83a46b79ab4e980  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.18.0-1/bin/ru.prirechny.avtovokzal
+4d7cf3c16fbb0053292ab5c8598e4189c2f26aff2e301d5419c74a02defc025b  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+0db486b1c7407da2814dc47852494b67304411b08cfb9108a83a46b79ab4e980  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+timetable: item 22, 28 rows, touch at 687 (panel end 749)
+Won #22: same active #14 and records, #23 selectable, #24 locked, endless available
+Reinstall signed 0.17.0 for scenario legacy
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.17.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.17.0 → 0.18.0 with scenario legacy
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+01f9954fea02be251a661eb2a3e779abfdc93c2d0e3616b783bdd7cc869c7bca  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.18.0-1/bin/ru.prirechny.avtovokzal
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+01f9954fea02be251a661eb2a3e779abfdc93c2d0e3616b783bdd7cc869c7bca  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+timetable: item 10000, 28 rows, touch at 737 (panel end 749)
+Last menu entry tapped: old endless #32 entered without ever winning #22, same two departures

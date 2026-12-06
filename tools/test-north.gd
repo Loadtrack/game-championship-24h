@@ -6,7 +6,9 @@ const Factory := preload("res://dispatch/generation/endless_factory.gd")
 const PLAN := [0, 2, 3, 4, 1, 7, 6, 5, 8]
 const OLD := "20-last-shift.json"
 const NORTH := "21-circle-in-snow.json"
-const FINAL := "22-deceptive-circle.json"
+const OLD_NORTH := "22-deceptive-circle.json"
+const R23 := "23-crossing-tracks.json"
+const FINAL := "24-one-bay-two-shuttles.json"
 var prefix := "user://north-v3-%d" % OS.get_process_id()
 var failures := 0
 var scene: Control
@@ -99,7 +101,7 @@ func check_design() -> void:
 	var intro := new_route(NORTH)
 	check(intro.clearance(0) == -1 and intro.clearance(1) != -1 and intro.replay([0]), "Visible blue exit blocks green")
 	check(intro.queue == [2, 3, 4] and intro.bays == [-1, -1, -1] and intro.clearance(1) == -1, "Blue takes the pair and opens the green exit")
-	var fork := new_route(FINAL)
+	var fork := new_route(OLD_NORTH)
 	check(fork.replay([0]) and fork.queue.size() == 6 and fork.bays == [0, -1, -1] and fork.seats[0] == 1, "Shared northern fork")
 	check(fork.clearance(1) == -1 and fork.clearance(2) == -1 and fork.clearance(3) != -1 and fork.clearance(4) != -1, "Two exits from a common position")
 	var wrong := fork.copy_position()
@@ -110,8 +112,38 @@ func check_design() -> void:
 	check(right.replay([4]) and right.bays == [-1, -1, -1] and right.queue.size() == 2, "Plum starts the triple departure")
 
 
+func check_old_north(won: bool, include_record: bool = true) -> void:
+	erase()
+	var saves := CampaignProgress.new(prefix)
+	var early := "14-paired-tickets.json"
+	for path: String in DispatchLevel.CAMPAIGN.slice(0, 22):
+		saves.runs[path.get_file()] = []
+	saves.active = early if won else OLD_NORTH
+	saves.best_stars[early] = 3
+	saves.earned_endless = won
+	saves.sound_enabled = false
+	saves.runs[OLD_NORTH] = ([] if include_record else [0, 2, 3, 4, 1]) if won else [0, 2]
+	if won and include_record:
+		saves.best_stars[OLD_NORTH] = 3
+	saves.changed()
+	await open()
+	check(page.progress.active == saves.active and page.progress.best_stars.size() == saves.best_stars.size() and page.progress.endless_unlocked() == won,
+		"0.17 v4: keep active, records and achievement")
+	for id in saves.best_stars:
+		check(int(page.progress.best_stars.get(id, 0)) == saves.best_stars[id], "0.17 v4: unchanged record for " + id)
+	check(page.progress.runs.has(R23) == won and not page.progress.runs.has(FINAL), "0.17 v4: confirmed 22 opens exactly 23")
+	if not won:
+		var previous := new_route(OLD_NORTH)
+		previous.replay([0, 2])
+		check(state(previous) == state(page.route), "0.17 v4: active unfinished 22 keeps boarding and undo")
+	await close()
+
+
 func _run() -> void:
 	check_design()
+	await check_old_north(true)
+	await check_old_north(true, false)
+	await check_old_north(false)
 	var early := "14-paired-tickets.json"
 	v3(early, [], {OLD: 2, early: 3})
 	await open()
@@ -172,7 +204,21 @@ func _run() -> void:
 	check(page.progress.best_stars[NORTH] == 3 and not page.progress.endless_unlocked(), "Intro clean win opens 22, not endless")
 	button("Result/Action")
 	for bus in [0, 2, 3, 4, 1]:
-		await drive(bus, bus == 1)
+		await drive(bus)
+	check(page.progress.best_stars[OLD_NORTH] == 3 and not page.progress.endless_unlocked() and page.get_node("Result/Action").text == "Следующий рейс · 23", "Old northern finale opens 23 only in a fresh expanded campaign")
+	button("Result/Action")
+	for bus in [0, 1, 2, 3]:
+		await drive(bus)
+	check(page.progress.best_stars[R23] == 3 and not page.progress.endless_unlocked() and page.get_node("Result/Action").text == "Следующий рейс · 24", "23 clean win opens 24, not endless")
+	button("Result/Action")
+	for bus in [0, 1, 2]:
+		await drive(bus)
+	var between := state(page.route)
+	await close()
+	await open()
+	check(page.progress.active == FINAL and state(page.route) == between and page.get_node("Undo").visible and not page.progress.endless_unlocked(), "24 between short shuttles survives reload")
+	for bus in [3, 4]:
+		await drive(bus, bus == 4)
 	check(page.progress.best_stars[FINAL] == 3 and page.progress.endless_unlocked() and page.get_node("Result/Title").text == "Кампания пройдена", "New finale grants persistent access")
 	page.progress.reset_run(FINAL)
 	page.progress.best_stars.erase(FINAL) # The achievement does not depend on recalculating the current boundary.
@@ -183,5 +229,5 @@ func _run() -> void:
 	await close()
 	erase()
 	if failures == 0:
-		print("Northern routes: shared fork, first two clean wins, v3 migrations and atomic permanent entitlement passed")
+		print("Northern routes: v3/v4 upgrades, clean wins #21–24, replay between shuttles and atomic permanent entitlement passed")
 	quit(1 if failures else 0)

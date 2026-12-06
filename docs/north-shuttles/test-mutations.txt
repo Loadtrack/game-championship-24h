@@ -1,0 +1,9 @@
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+
+23: green crosses blue with a one-cell gap and touches plum's nose
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+
+24: same green ticket boards the long bus, but blocks the last bay
+24: first shuttle leaves the waiting buses untouched; plum in front, one bay
+24: queue, seats and free bays after each departure
+24: plum, then waiting blue, then waiting red
