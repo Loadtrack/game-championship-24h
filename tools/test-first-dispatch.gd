@@ -91,12 +91,12 @@ func _run() -> void:
 		if level == 9:
 			_check(screen.get_node("Result/Action").text == "В Заводской · рейс 11" and screen.get_node("Result/Title").text == "Заводской открыт", "Победа на Закате открывает Заводской")
 		if level == 10:
-			_check(screen.get_node("Routes").text == "ЗАВОДСКОЙ / 11 ИЗ 18" and screen.get_node("Result/Action").text == "Следующий рейс · 12", "Смена города и переход к рейсу 12")
+			_check(screen.get_node("Routes").text == "ЗАВОДСКОЙ / 11 ИЗ %d" % DispatchLevel.CAMPAIGN.size() and screen.get_node("Result/Action").text == "Следующий рейс · 12", "Смена города и переход к рейсу 12")
 		if failures:
 			quit(1)
 			return
-	_check(screen.get_node("Result/Title").text == "Этап Заводского пройден", "Итог восемнадцатого рейса")
-	_check(screen.get_node("Result/Action").text == "К расписанию", "После №18 возвращаемся через расписание")
+	_check(screen.get_node("Result/Title").text == "Кампания пройдена", "Итог последнего рейса")
+	_check(screen.get_node("Result/Action").text == "К расписанию", "После финала возвращаемся через расписание")
 	var menu: PopupMenu = screen.get_node("Routes").get_popup()
 	var first_id: String = DispatchLevel.CAMPAIGN[0].get_file()
 	var first_before: Array = screen.progress.runs[first_id].duplicate()

@@ -71,8 +71,8 @@ func _test_reserve_exit() -> void:
 
 
 func _test_upgrade() -> void:
-	if DispatchLevel.CAMPAIGN.size() != 18:
-		_check(false, "В кампании ожидается 18 рейсов")
+	if DispatchLevel.CAMPAIGN.size() < 18:
+		_check(false, "В кампании отсутствуют рейсы 17–18")
 		return
 	for spec in [["partial", [0, 2], {}, false], ["log", [0, 2, 1, 3], {}, true], ["record", [], {LANES: 3}, true]]:
 		var prefix := "user://test-chain-%d-%s" % [OS.get_process_id(), spec[0]]

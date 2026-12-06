@@ -8,6 +8,7 @@ const Route := preload("res://dispatch/first_route.gd")
 const Parking := preload("res://dispatch/parking.gd")
 const FACTORY := preload("res://art/zavodskoy-gate.svg")
 const TERMINAL := preload("res://art/terminal.webp")
+const STARS_FONT := preload("res://art/fonts/DejaVuStars.ttf")
 const PASSENGERS := [
 	preload("res://art/passenger_1.svg"), preload("res://art/passenger_2.svg"),
 	preload("res://art/passenger_3.svg"), preload("res://art/passenger_4.svg"),
@@ -39,6 +40,7 @@ var status := "В автобусе 2 кресла"
 
 func _ready() -> void:
 	bold.base_font = ThemeDB.fallback_font
+	bold.fallbacks = [STARS_FONT]
 	bold.variation_embolden = 0.65
 	_style_result()
 	parking.bus_tapped.connect(_dispatch)
@@ -142,6 +144,10 @@ func _layout() -> void:
 
 
 func _style_result() -> void:
+	var menu_font := FontVariation.new()
+	menu_font.base_font = ThemeDB.fallback_font
+	menu_font.fallbacks = [STARS_FONT]
+	$Routes.get_popup().add_theme_font_override("font", menu_font)
 	var panel := StyleBoxFlat.new()
 	panel.bg_color = PAPER
 	panel.set_corner_radius_all(18)
