@@ -880,5 +880,7 @@ func _draw_bay(index: int) -> void:
 		var left := slot.get_center().x + 6
 		var width := slot.end.x - left - 3
 		_text(Vector2(left, 510), label, 27, INK, true, width, HORIZONTAL_ALIGNMENT_CENTER)
-		var unit := _count_form(free, "место", "места", "мест")
-		_text(Vector2(left, 536), unit, 23, FOREST, false, width, HORIZONTAL_ALIGNMENT_CENTER)
+		var occupancy := "%d/%d занято" % [route.seats[bus], route.layout.capacities[bus]]
+		var desired := ThemeDB.fallback_font.get_string_size(occupancy, HORIZONTAL_ALIGNMENT_LEFT, -1, 23).x
+		var font_size := clampi(floori(23 * (width - 1) / maxf(desired, 1.0)), 13, 23)
+		_text(Vector2(left, 536), occupancy, font_size, FOREST, false, width, HORIZONTAL_ALIGNMENT_CENTER)
