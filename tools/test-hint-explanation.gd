@@ -30,6 +30,7 @@ func _solve(r: DispatchRoute) -> Array[int]:
 func open(level: int, log: Array) -> void:
 	prefix = "user://test-expl-%d-%d" % [OS.get_process_id(), level]
 	var seed := CampaignProgress.new(prefix)
+	seed.sound_enabled = false
 	for i in range(level):
 		seed.runs[DispatchLevel.CAMPAIGN[i].get_file()] = []
 	seed.active = DispatchLevel.CAMPAIGN[level - 1].get_file()
@@ -63,7 +64,7 @@ func ask(expected: String, bus: int) -> void:
 	check(page.progress.attempts.get(page.progress.active, {}).get("hints", 0) == count + 1, "Exactly one request counted")
 	check(page.parking.hinted_bus == bus and state() == previous, "Highlight only; no position, history or log mutation")
 	var note = page.get_node_or_null("HintCard/Explanation")
-	check(note != null and (note.visible and note.text == expected if not expected.is_empty() else not note.is_visible_in_tree()), "Expected visible explanation: %s" % expected)
+	check(note != null and (note.is_visible_in_tree() and note.text == expected if not expected.is_empty() else not note.is_visible_in_tree()), "Expected visible explanation: %s" % expected)
 
 func tap(bus: int) -> void:
 	var board: Control = page.get_node("Parking")
@@ -109,6 +110,13 @@ func _run() -> void:
 	for bus in [3, 4, 2]:
 		await tap(bus)
 	check(page.route.complete() and page.get_node("Result/Award").text.ends_with("2 из 3"), "One hint removes only the independent star")
+	check(page.get_node("Result/Replay").is_visible_in_tree(), "Replay is available after victory")
+	page.get_node("Result/Replay").pressed.emit()
+	check(page.route.moves == 0 and not page.get_node("HintCard").visible and page.parking.hinted_bus == DispatchRoute.EMPTY, "Replay resets the route and clears hint UI")
+	check(page.progress.attempts.get(page.progress.active, {}).get("hints", 0) == 0, "Replay starts a fresh attempt")
+	for bus in [0, 1]:
+		await tap(bus)
+	await ask(PAIR, 3)
 	await close(true)
 	await open(16, [])
 	var green: DispatchRoute = page.route.copy_position()
