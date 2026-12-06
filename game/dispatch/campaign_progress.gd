@@ -47,21 +47,21 @@ func load_saved() -> void:
 		var setting: Variant = latest.get("sound_enabled", true)
 		sound_enabled = setting if setting is bool else true
 
-		_restore_city_unlock()
+		_restore_missing_unlock()
 
 
-func _restore_city_unlock() -> void:
-	# 0.8.0 ended at Sunset. Presence in runs means unlocked, not won.
-	# The record survives replay/undo; a completed log covers a close during boarding.
-	var gate: int = DispatchLevel.CITIES[1].first
-	var sunset_path: String = DispatchLevel.CAMPAIGN[gate - 1]
-	var sunset := sunset_path.get_file()
-	var factory: String = DispatchLevel.CAMPAIGN[gate].get_file()
-	if not runs.has(sunset) or runs.has(factory):
+func _restore_missing_unlock() -> void:
+	# The last unlocked route can have a record (even after replay/undo),
+	# or a winning log saved before the victory animation and record.
+	var next := runs.size()
+	if next >= DispatchLevel.CAMPAIGN.size():
 		return
-	var route := DispatchRoute.new(DispatchLevel.read_file(sunset_path))
-	if best_stars.has(sunset) or (route.replay(runs[sunset]) and route.complete()):
-		runs[factory] = []
+	var path: String = DispatchLevel.CAMPAIGN[next - 1]
+	var previous := path.get_file()
+	var route := DispatchRoute.new(DispatchLevel.read_file(path))
+	if best_stars.has(previous) or (route.replay(runs[previous]) and route.complete()):
+		var unlocked: String = DispatchLevel.CAMPAIGN[next].get_file()
+		runs[unlocked] = []
 		changed()
 
 

@@ -70,7 +70,7 @@ func _ready() -> void:
 	menu_hover.bg_color = Color("#345153")
 	menu_hover.set_corner_radius_all(5)
 	menu.add_theme_stylebox_override("hover", menu_hover)
-	menu.add_theme_constant_override("v_separation", 52)
+	menu.add_theme_constant_override("v_separation", 44)
 	for index in range(DispatchLevel.CAMPAIGN.size()):
 		var city: int = DispatchLevel.city_index(index)
 		var group: Dictionary = DispatchLevel.CITIES[city]

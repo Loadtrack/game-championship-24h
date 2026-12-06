@@ -1,0 +1,13 @@
+{
+  "title": "Парные билеты",
+  "grid": [6, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "red", "rear": [1, 0], "direction": "right", "capacity": 3},
+    {"color": "green", "rear": [0, 3], "direction": "up", "capacity": 2},
+    {"color": "blue", "rear": [0, 4], "direction": "right", "capacity": 1},
+    {"color": "blue", "rear": [3, 3], "direction": "up", "capacity": 2},
+    {"color": "plum", "rear": [5, 2], "direction": "down", "capacity": 1}
+  ],
+  "queue": ["red", "green", "blue", "blue", "plum", "red", "red", "blue", "green"]
+}
