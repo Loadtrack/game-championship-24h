@@ -5,6 +5,7 @@ signal bus_tapped(bus: int)
 const Route := preload("res://dispatch/first_route.gd")
 const Sign := preload("res://dispatch/route_sign.gd")
 var industrial := false
+var winter := false
 
 const GRID := preload("res://art/parking.svg")
 const VEHICLES := [preload("res://art/bus_red.svg"), preload("res://art/bus_blue.svg"),
@@ -23,10 +24,13 @@ var blocked_edge := PackedVector2Array()
 func _draw() -> void:
 	if route == null:
 		return
-	# The texture spans five cells on each axis.
-	var source_size := GRID.get_size() * Vector2(route.layout.grid) / 5.0
-	draw_texture_rect_region(GRID, Rect2(Vector2.ZERO, size), Rect2(Vector2.ZERO, source_size), Color("#dfc0ba") if industrial else Color.WHITE, false, false)
 	var cell := size.x / route.layout.grid.x
+	if winter:
+		_draw_snow(cell)
+	else:
+		# The texture spans five cells on each axis.
+		var source_size := GRID.get_size() * Vector2(route.layout.grid) / 5.0
+		draw_texture_rect_region(GRID, Rect2(Vector2.ZERO, size), Rect2(Vector2.ZERO, source_size), Color("#dfc0ba") if industrial else Color.WHITE, false, false)
 	var show_capacity := route.layout.capacities.count(2) != route.layout.capacities.size()
 	for bus in route.parking:
 		var direction := Vector2(route.layout.direction[bus])
@@ -50,7 +54,24 @@ func _draw() -> void:
 		var start := blocked_edge[0] * cell
 		var end := blocked_edge[1] * cell
 		draw_line(start, end, Color("#172e32"), cell * 0.15, true)
-		draw_line(start, end, Color("#ffd299"), cell * 0.075, true)
+		draw_line(start, end, Color("#ee775f") if winter else Color("#ffd299"), cell * 0.075, true)
+
+
+func _draw_snow(cell: float) -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#c6dce7"))
+	for y in range(route.layout.grid.y):
+		for x in range(route.layout.grid.x):
+			if (x + y) % 2 == 0:
+				draw_rect(Rect2(Vector2(x, y) * cell, Vector2.ONE * cell), Color("#d8e9ee"))
+	for x in range(route.layout.grid.x + 1):
+		draw_line(Vector2(x * cell, 0), Vector2(x * cell, size.y), Color("#668696"), maxf(1.0, cell * 0.016))
+	for y in range(route.layout.grid.y + 1):
+		draw_line(Vector2(0, y * cell), Vector2(size.x, y * cell), Color("#668696"), maxf(1.0, cell * 0.016))
+	for i in range(route.layout.grid.x):
+		var x := (i + 0.35) * cell
+		var y := cell * (0.08 + 0.03 * (i % 3))
+		draw_line(Vector2(x - cell * 0.19, y), Vector2(x + cell * 0.20, y), Color("#f7fbfa"), cell * 0.045, true)
+		draw_line(Vector2(x, size.y - y), Vector2(x + cell * 0.30, size.y - y), Color("#f7fbfa"), cell * 0.04, true)
 
 
 func _draw_capacity(center: Vector2, direction: Vector2, cell: float, capacity: int) -> void:

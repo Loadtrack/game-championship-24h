@@ -1,0 +1,13 @@
+{
+  "title": "Обманчивый круг",
+  "grid": [6, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "green", "rear": [0, 4], "direction": "right", "capacity": 2},
+    {"color": "blue", "rear": [5, 0], "direction": "left", "capacity": 2},
+    {"color": "red", "rear": [2, 3], "direction": "right", "capacity": 1},
+    {"color": "blue", "rear": [3, 1], "direction": "down", "capacity": 1},
+    {"color": "plum", "rear": [0, 2], "direction": "right", "capacity": 1}
+  ],
+  "queue": ["green", "blue", "plum", "red", "green", "blue", "blue"]
+}

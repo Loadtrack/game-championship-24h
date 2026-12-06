@@ -13,6 +13,7 @@ const EXIT_NAMES := {Vector2i.LEFT: "влево", Vector2i.RIGHT: "вправо"
 const COLOR_NAMES := ["красный", "синий", "зелёный", "сиреневый"]
 const Route := preload("res://dispatch/first_route.gd")
 const Parking := preload("res://dispatch/parking.gd")
+const WINTER := preload("res://art/northern-station.svg")
 const FACTORY := preload("res://art/zavodskoy-gate.svg")
 const TERMINAL := preload("res://art/terminal.webp")
 const STARS_FONT := preload("res://art/fonts/DejaVuStars.ttf")
@@ -150,7 +151,7 @@ func _layout() -> void:
 	# Keep the last row tappable on short phones without shrinking the text.
 	var menu: PopupMenu = $Routes.get_popup()
 	var rows := menu.item_count
-	var separation := clampi(floori((size.y - 150.0) / maxi(1, rows)) - 36, 28, 44)
+	var separation := clampi(floori((size.y - 150.0) / maxi(1, rows)) - 36, 8, 44)
 	if menu.get_theme_constant("v_separation") != separation:
 		menu.add_theme_constant_override("v_separation", separation)
 	var side := minf(size.x - 84, size.y - 655)
@@ -300,6 +301,7 @@ func _open_level() -> void:
 	_update_menu()
 	$Routes.disabled = false
 	parking.industrial = _industrial()
+	parking.winter = _theme() == "winter"
 	parking.route = route
 	parking.locked = route == null
 	parking.cancel_press()
@@ -493,8 +495,12 @@ func _result_action() -> void:
 			_enter_endless()
 
 
+func _theme() -> String:
+	return "factory" if progress.in_endless else DispatchLevel.CITIES[DispatchLevel.city_index(level)].theme
+
+
 func _industrial() -> bool:
-	return progress.in_endless or DispatchLevel.city_index(level) == 1
+	return _theme() == "factory"
 
 
 func _enter_endless() -> void:
@@ -604,8 +610,7 @@ func _dispatch(bus: int) -> void:
 	var gap := route.clearance(bus)
 	if gap == Route.EMPTY:
 		# Commit at acceptance, before yielding to the exit or boarding animation.
-		progress.current_log().append(bus)
-		progress.changed()
+		progress.commit_departure(bus, route.layout)
 	else:
 		progress.count_event("bounces")
 	status = "Выезд перекрыт" if gap != Route.EMPTY else "Автобус выезжает"
@@ -636,6 +641,7 @@ func _dispatch(bus: int) -> void:
 
 func _layout_result_summary(finale: bool) -> void:
 	$Result/Cities.visible = finale
+	$Result/Cities.text = "Пройдены все %d авторских рейса" % DispatchLevel.CAMPAIGN.size()
 	$Result/Title.offset_top = 13 if finale else 22
 	$Result/Title.offset_bottom = 68 if finale else 81
 	$Result/Award.offset_top = 110 if finale else 80
@@ -670,9 +676,13 @@ func _show_settled() -> void:
 				$Result/Title.text = "Кампания пройдена"
 				$Result/Action.text = "Бесконечные рейсы"
 			elif DispatchLevel.city_index(level) != DispatchLevel.city_index(level + 1):
-				$Result/Title.text = "Заводской открыт"
-				$Result/Action.text = "В Заводской · рейс 11"
+				var city: Dictionary = DispatchLevel.CITIES[DispatchLevel.city_index(level + 1)]
+				$Result/Title.text = city.opened
+				$Result/Action.text = "%s · рейс %02d" % [city.arrival, level + 2]
 			_show_award()
+			if finale:
+				_update_menu()
+				_layout()
 		else:
 			status = "Перрон заполнен"
 			$Result/Award.hide()
@@ -749,13 +759,16 @@ func _draw() -> void:
 		return
 	var w := size.x
 	var industrial := _industrial()
-	var accent := Color("#e9a164") if industrial else GOLD
+	var winter := _theme() == "winter"
+	var accent := Color("#83cbdc") if winter else (Color("#e9a164") if industrial else GOLD)
 	# The header, banner, queue and bays already paint opaque bands. The
 	# viewport clear supplies the outer margin; only the parking area needs this fill.
-	draw_rect(Rect2(0, 567, w, size.y - 567), Color("#362f37") if industrial else ASPHALT)
-	draw_rect(Rect2(0, 0, w, 100), Color("#3d2932") if industrial else INK)
+	draw_rect(Rect2(0, 567, w, size.y - 567), Color("#233f54") if winter else (Color("#362f37") if industrial else ASPHALT))
+	draw_rect(Rect2(0, 0, w, 100), Color("#16364c") if winter else (Color("#3d2932") if industrial else INK))
 	var banner := Rect2(0, 100, w, 127)
-	if industrial:
+	if winter:
+		draw_texture_rect(WINTER, banner, false)
+	elif industrial:
 		draw_texture_rect(FACTORY, banner, false)
 	else:
 		var crop_height := TERMINAL.get_width() * banner.size.y / w
@@ -764,14 +777,14 @@ func _draw() -> void:
 	var title_size := clampi(floori(63 * title_width / maxf(1, bold.get_string_size(route.layout.title, HORIZONTAL_ALIGNMENT_LEFT, -1, 63).x)), 32, 63)
 	_text(Vector2(28, banner.get_center().y + (bold.get_ascent(title_size) - bold.get_descent(title_size)) * 0.5), route.layout.title, title_size, INK, true, title_width)
 	draw_rect(Rect2(0, 227, w, 5), accent)
-	draw_rect(Rect2(0, 232, w, 191), Color("#f5e8d8") if industrial else PAPER)
+	draw_rect(Rect2(0, 232, w, 191), Color("#eff8f8") if winter else (Color("#f5e8d8") if industrial else PAPER))
 	_text(Vector2(34, 274), "Очередь", 34, INK, true)
 	var n := route.queue.size()
 	var total := "Пусто" if n == 0 else "%d %s" % [n, _count_form(n, "пассажир", "пассажира", "пассажиров")]
 	_text(Vector2(w - 265, 272), total, 24, FOREST, false, 230, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_line(Vector2(35, 285), Vector2(w - 35, 285), Color("#c9c7b5"), 2)
 	_draw_queue()
-	draw_rect(Rect2(0, 423, w, 141), Color("#e1ccc0") if industrial else SAGE)
+	draw_rect(Rect2(0, 423, w, 141), Color("#cee4ec") if winter else (Color("#e1ccc0") if industrial else SAGE))
 	_text(Vector2(34, 465), "Перрон", 34, INK, true)
 	_text(Vector2(w - 335, 462), "Стоянок свободно %d/%d" % [route.bays.count(Route.EMPTY), route.bays.size()], 23, FOREST, false, 300, HORIZONTAL_ALIGNMENT_RIGHT)
 	for i in range(route.bays.size()):

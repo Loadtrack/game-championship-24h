@@ -22,10 +22,13 @@ const CAMPAIGN := [
 	"res://levels/18-reserve-exit.json",
 	"res://levels/19-row-by-row.json",
 	"res://levels/20-last-shift.json",
+	"res://levels/21-circle-in-snow.json",
+	"res://levels/22-deceptive-circle.json",
 ]
 const CITIES := [
-	{"title": "Приречный", "first": 0},
-	{"title": "Заводской", "first": 10},
+	{"title": "Приречный", "first": 0, "theme": "river"},
+	{"title": "Заводской", "first": 10, "theme": "factory", "opened": "Заводской открыт", "arrival": "В Заводской"},
+	{"title": "Северный", "first": 20, "theme": "winter", "opened": "Северный открыт", "arrival": "В Северный"},
 ]
 const COLORS := ["red", "blue", "green", "plum"]
 const DIRECTIONS := {

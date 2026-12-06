@@ -1,7 +1,9 @@
 class_name CampaignProgress
 extends RefCounted
 
-const VERSION := 3
+const VERSION := 4
+# Only legacy files infer an earned achievement from the OLD boundary.
+const LEGACY_FINALE := "res://levels/20-last-shift.json"
 var prefix: String
 var active: String
 # Each accepted departure determines the following boarding sequence. Replaying
@@ -12,6 +14,7 @@ var best_stars: Dictionary = {}
 var sound_enabled := true
 var endless: Dictionary = {}
 var in_endless := false
+var earned_endless := false
 var revision := 0
 var dirty := false
 
@@ -46,35 +49,39 @@ func load_saved() -> void:
 		else:
 			attempts = latest.attempts
 			best_stars = latest.best_stars
-		if latest.version == VERSION:
+		if latest.version >= 3:
 			endless = latest.endless
-			in_endless = latest.in_endless and endless_unlocked()
+		earned_endless = latest.earned_endless if latest.version == VERSION else (not endless.is_empty() or _won(LEGACY_FINALE))
+		# A complete journal is proof even if power was lost before stars.
+		var recover_award := not earned_endless and _won(DispatchLevel.CAMPAIGN.back())
+		earned_endless = earned_endless or recover_award
+		in_endless = latest.get("in_endless", false) and earned_endless
 		var setting: Variant = latest.get("sound_enabled", true)
 		sound_enabled = setting if setting is bool else true
 
-		_restore_missing_unlock()
+		var opened := _restore_missing_unlock()
+		if latest.version != VERSION or recover_award or opened:
+			changed()
 
 
-func _restore_missing_unlock() -> void:
+func _restore_missing_unlock() -> bool:
 	# The last unlocked route can have a record (even after replay/undo),
 	# or a winning log saved before the victory animation and record.
 	var next := runs.size()
 	if next >= DispatchLevel.CAMPAIGN.size():
-		return
-	var path: String = DispatchLevel.CAMPAIGN[next - 1]
-	var previous := path.get_file()
-	var route := DispatchRoute.new(DispatchLevel.read_file(path))
-	if best_stars.has(previous) or (route.replay(runs[previous]) and route.complete()):
+		return false
+	if _won(DispatchLevel.CAMPAIGN[next - 1]):
 		var unlocked: String = DispatchLevel.CAMPAIGN[next].get_file()
 		runs[unlocked] = []
-		changed()
+		return true
+	return false
 
 
 func _valid(value: Variant) -> bool:
 	if not value is Dictionary:
 		return false
 	# JSON numbers are floats; Array.has would compare their type as well.
-	if value.get("version") != 1 and value.get("version") != 2 and value.get("version") != VERSION:
+	if not _count_valid(value.get("version")) or value.version < 1 or value.version > VERSION:
 		return false
 	var seq: Variant = value.get("revision")
 	if not (seq is float or seq is int) or seq < 1 or seq != floor(seq) or seq > 9007199254740991:
@@ -107,16 +114,31 @@ func _valid(value: Variant) -> bool:
 			if not logs.has(id) or not _count_valid(best) or best < 1 or best > 3:
 				return false
 	if value.version == VERSION:
+		if not value.get("earned_endless") is bool:
+			return false
+	if value.version >= 3:
 		if not value.get("in_endless") is bool or not value.get("endless") is Dictionary:
 			return false
 		if value.endless.is_empty():
 			return not value.in_endless
-		return _valid_endless(value.endless)
+		return (value.version < VERSION or value.earned_endless) and _valid_endless(value.endless)
 	return true
 
 
 func endless_unlocked() -> bool:
-	var path: String = DispatchLevel.CAMPAIGN.back()
+	return earned_endless
+
+
+func commit_departure(bus: int, definition: DispatchLevel) -> void:
+	var log := current_log()
+	log.append(bus)
+	if not in_endless and not earned_endless and active == DispatchLevel.CAMPAIGN.back().get_file() and log.size() == definition.rear.size():
+		var proof := DispatchRoute.new(definition)
+		earned_endless = proof.replay(log) and proof.complete()
+	changed()
+
+
+func _won(path: String) -> bool:
 	var id: String = path.get_file()
 	if best_stars.get(id, 0) > 0:
 		return true
@@ -202,7 +224,7 @@ func flush() -> void:
 	if not file:
 		push_warning("Не удалось записать прогресс: %s" % error_string(FileAccess.get_open_error()))
 		return
-	var bytes := JSON.stringify({"version": VERSION, "revision": next, "active": active, "runs": runs, "attempts": attempts, "best_stars": best_stars, "sound_enabled": sound_enabled, "endless": endless, "in_endless": in_endless}).to_utf8_buffer()
+	var bytes := JSON.stringify({"version": VERSION, "revision": next, "active": active, "runs": runs, "attempts": attempts, "best_stars": best_stars, "sound_enabled": sound_enabled, "endless": endless, "in_endless": in_endless, "earned_endless": earned_endless}).to_utf8_buffer()
 	file.store_buffer(bytes)
 	file.flush()
 	var ok := file.get_error() == OK and file.get_position() == bytes.size()
