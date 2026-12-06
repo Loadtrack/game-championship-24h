@@ -1,5 +1,10 @@
 extends Control
 
+const Endless := preload("res://dispatch/generation/endless_factory.gd")
+const ENDLESS_MENU := 10000
+# Avoid flashing the loading message on very fast devices. Menu remains live.
+const PREPARING_MS := 350
+
 const HintExplanation := preload("res://dispatch/hint_explanation.gd")
 const LossReview := preload("res://dispatch/loss_review.gd")
 const Search := preload("res://dispatch/route_search.gd")
@@ -31,6 +36,11 @@ enum Motion { IDLE, ARRIVE, BOARD, DEPART }
 @onready var replay: Button = $Result/Replay
 var progress := CampaignProgress.new()
 var level := 0
+var generation_rng := RandomNumberGenerator.new()
+var jobs: Array[Dictionary] = []
+var token := 0
+var preparing := false
+var retry_number := 0
 var search: Search
 var loss_review: LossReview
 var route: Route
@@ -91,6 +101,7 @@ func _ready() -> void:
 		menu.add_radio_check_item(title, index)
 		menu.set_item_metadata(menu.item_count - 1, title)
 	progress.load_saved()
+	generation_rng.randomize()
 	$Sound.set_pressed_no_signal(progress.sound_enabled)
 	_update_sound_button()
 	$Sound.toggled.connect(_toggle_sound)
@@ -138,8 +149,8 @@ func _fit_page() -> void:
 func _layout() -> void:
 	# Keep the last row tappable on short phones without shrinking the text.
 	var menu: PopupMenu = $Routes.get_popup()
-	var rows := DispatchLevel.CAMPAIGN.size() + DispatchLevel.CITIES.size()
-	var separation := clampi(floori((size.y - 150.0) / rows) - 36, 28, 44)
+	var rows := menu.item_count
+	var separation := clampi(floori((size.y - 150.0) / maxi(1, rows)) - 36, 28, 44)
 	if menu.get_theme_constant("v_separation") != separation:
 		menu.add_theme_constant_override("v_separation", separation)
 	var side := minf(size.x - 84, size.y - 655)
@@ -224,12 +235,19 @@ func _style_result() -> void:
 
 
 func _select_level(index: int) -> void:
-	if index == level or $Routes.disabled or index < 0 or index >= DispatchLevel.CAMPAIGN.size():
+	if $Routes.disabled:
+		return
+	if index == ENDLESS_MENU:
+		_enter_endless()
+		return
+	if index < 0 or index >= DispatchLevel.CAMPAIGN.size() or (index == level and not progress.in_endless and not preparing and retry_number == 0):
 		return
 	var id: String = DispatchLevel.CAMPAIGN[index].get_file()
 	if not progress.runs.has(id):
 		return
+	_cancel_generation()
 	level = index
+	progress.in_endless = false
 	progress.active = id
 	progress.changed()
 	_open_level()
@@ -238,19 +256,32 @@ func _select_level(index: int) -> void:
 func _update_menu() -> void:
 	var city: String = DispatchLevel.CITIES[DispatchLevel.city_index(level)].title
 	$Routes.text = "%s / %02d ИЗ %02d" % [city.to_upper(), level + 1, DispatchLevel.CAMPAIGN.size()]
+	if progress.in_endless:
+		$Routes.text = "∞ / РЕЙС %02d" % int(progress.endless.number)
 	var menu: PopupMenu = $Routes.get_popup()
+	if progress.endless_unlocked() and menu.get_item_index(ENDLESS_MENU) == -1:
+		menu.add_radio_check_item("∞   Бесконечные рейсы", ENDLESS_MENU)
+	var endless_item := menu.get_item_index(ENDLESS_MENU)
+	if endless_item != -1:
+		menu.set_item_checked(endless_item, progress.in_endless)
 	for index in range(DispatchLevel.CAMPAIGN.size()):
 		var item := menu.get_item_index(index)
 		var id: String = DispatchLevel.CAMPAIGN[index].get_file()
 		var best := int(progress.best_stars.get(id, 0))
 		var title: String = menu.get_item_metadata(item)
 		menu.set_item_text(item, title + ("   " + "★".repeat(best) if best else ""))
-		menu.set_item_checked(item, index == level)
+		menu.set_item_checked(item, index == level and not progress.in_endless)
 		menu.set_item_disabled(item, not progress.runs.has(id))
 
 
 func _restart() -> void:
-	progress.reset_run(progress.active)
+	if preparing:
+		return
+	if progress.in_endless:
+		progress.endless.log = []
+		progress.endless.counters = {}
+	else:
+		progress.reset_run(progress.active)
 	progress.changed()
 	_open_level()
 
@@ -259,16 +290,16 @@ func _open_level() -> void:
 	_reset_review()
 	_set_loss_layout(false)
 	_clear_hint()
-	var definition := DispatchLevel.read_file(DispatchLevel.CAMPAIGN[level])
+	var definition := DispatchLevel.from_data(progress.endless.layout) if progress.in_endless else DispatchLevel.read_file(DispatchLevel.CAMPAIGN[level])
 	route = Route.new(definition) if definition.error.is_empty() else null
 	$Hint.visible = route != null
 	$Hint.disabled = false
-	if route and not route.replay(progress.runs[progress.active]):
+	if route and not route.replay(progress.current_log()):
 		route = null
 		definition.error = "Не удалось восстановить рейс."
 	_update_menu()
 	$Routes.disabled = false
-	parking.industrial = DispatchLevel.city_index(level) == 1
+	parking.industrial = _industrial()
 	parking.route = route
 	parking.locked = route == null
 	parking.cancel_press()
@@ -295,7 +326,7 @@ func _open_level() -> void:
 
 
 func _undo() -> void:
-	if not route or route.history.is_empty() or (parking.locked and not result.visible):
+	if preparing or not route or route.history.is_empty() or (parking.locked and not result.visible):
 		return
 	_undo_to(route.moves - 1)
 
@@ -308,7 +339,7 @@ func _undo_to(moves: int) -> void:
 	$Hint.disabled = false
 	for i in range(removed):
 		route.undo()
-	progress.runs[progress.active].resize(moves)
+	progress.current_log().resize(moves)
 	# Save the truncated log and the matching undo count together.
 	progress.count_event("undos", removed)
 	result.hide()
@@ -336,7 +367,7 @@ func _set_loss_layout(lost: bool) -> void:
 func _start_review() -> void:
 	if not route or not route.stranded() or not result.visible:
 		return
-	loss_review = LossReview.new(route.layout, progress.runs[progress.active])
+	loss_review = LossReview.new(route.layout, progress.current_log())
 	for item in [$Result/Title, $Result/Report, $Result/Analyze, $Result/Action, replay]:
 		item.hide()
 	$Result/Review/Title.text = "Разбор поражения"
@@ -361,7 +392,7 @@ func _reset_review() -> void:
 
 func _close_review() -> void:
 	_reset_review()
-	set_process(false)
+	set_process(not jobs.is_empty())
 	$Result/Analyze.show()
 	$Result/Analyze.grab_focus()
 	_layout()
@@ -391,7 +422,7 @@ func _restore_review() -> void:
 
 func _clear_hint() -> void:
 	search = null
-	set_process(false)
+	set_process(not jobs.is_empty())
 	parking.hinted_bus = Route.EMPTY
 	if $HintCard.visible:
 		$HintCard.hide()
@@ -412,12 +443,14 @@ func _request_hint() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not jobs.is_empty():
+		_poll_generation()
 	var deadline := Time.get_ticks_usec() + 1500
 	if loss_review:
 		while not loss_review.finished and Time.get_ticks_usec() < deadline:
 			loss_review.step()
 		if loss_review.finished:
-			set_process(false)
+			set_process(not jobs.is_empty())
 			_show_review()
 		return
 	if not search:
@@ -437,21 +470,127 @@ func _process(_delta: float) -> void:
 		_layout()
 		status = "%s · %s" % [Sign.NAMES[route.layout.colors[bus]], EXIT_NAMES[route.layout.direction[bus]]]
 	search = null
-	set_process(false)
+	set_process(not jobs.is_empty())
 	parking.queue_redraw()
 	queue_redraw()
 
 
 func _result_action() -> void:
-	if not route:
+	if preparing or not result.visible:
+		return
+	if retry_number > 0:
+		_begin_generation(retry_number)
+	elif not route:
 		_select_level(0)
 	elif route.stranded():
 		_undo()
-	else:
-		if level + 1 < DispatchLevel.CAMPAIGN.size():
+	elif route.complete():
+		if progress.in_endless:
+			_begin_generation(int(progress.endless.number) + 1)
+		elif level + 1 < DispatchLevel.CAMPAIGN.size():
 			_select_level(level + 1)
 		else:
-			$Routes.show_popup()
+			_enter_endless()
+
+
+func _industrial() -> bool:
+	return progress.in_endless or DispatchLevel.city_index(level) == 1
+
+
+func _enter_endless() -> void:
+	if not progress.endless_unlocked() or preparing or $Routes.disabled:
+		return
+	if progress.endless.is_empty():
+		_begin_generation(1)
+	elif not progress.in_endless:
+		_cancel_generation()
+		progress.in_endless = true
+		progress.changed()
+		_open_level()
+
+
+func _begin_generation(number: int) -> void:
+	if preparing or jobs.size() >= 2:
+		return
+	_clear_hint()
+	_reset_review()
+	_set_loss_layout(false)
+	_layout_result_summary(false)
+	preparing = true
+	retry_number = number
+	token += 1
+	var thread := Thread.new()
+	var seed := generation_rng.randi_range(1, 2147483647)
+	var recent: Array = progress.endless.get("recent", []).duplicate()
+	var started := Time.get_ticks_msec()
+	if thread.start(Endless.build.bind(seed, number, recent)) != OK:
+		_generation_failed("Не удалось начать подготовку парковки.")
+		return
+	jobs.append({"thread": thread, "token": token, "visible_at": started + PREPARING_MS, "started": started})
+	parking.locked = true
+	parking.cancel_press()
+	$Hint.hide()
+	$Undo.hide()
+	$Result/Analyze.hide()
+	$Result/Award.hide()
+	replay.hide()
+	$Result/Title.text = "Готовим парковку…"
+	$Result/Report.text = "Можно вернуться в кампанию через расписание."
+	$Result/Action.hide()
+	result.show()
+	set_process(true)
+	_layout()
+
+
+func _generation_failed(message: String) -> void:
+	preparing = false
+	$Result/Title.text = "Парковка не готова"
+	$Result/Report.text = message
+	$Result/Action.text = "Попробовать снова"
+	$Result/Action.show()
+	$Result/Action.grab_focus()
+	result.show()
+
+
+func _cancel_generation() -> void:
+	token += 1
+	preparing = false
+	retry_number = 0
+
+
+func _poll_generation() -> void:
+	for i in range(jobs.size() - 1, -1, -1):
+		var job := jobs[i]
+		var thread: Thread = job.thread
+		var current: bool = job.token == token and preparing
+		if thread.is_alive() or (current and Time.get_ticks_msec() < job.visible_at):
+			continue
+		var entry: Dictionary = thread.wait_to_finish()
+		jobs.remove_at(i)
+		if not current:
+			continue
+		preparing = false
+		if entry.has("error"):
+			_generation_failed(entry.error)
+			continue
+		entry.recent.append(entry.key)
+		if entry.recent.size() > Endless.RECENT:
+			entry.recent.pop_front()
+		progress.endless = entry
+		progress.in_endless = true
+		retry_number = 0
+		progress.changed()
+		_open_level()
+		if OS.get_cmdline_user_args().has("--endless-trace"):
+			print("ENDLESS_READY ", JSON.stringify({"number": entry.number, "ms": Time.get_ticks_msec() - job.started, "attempts": entry.attempts, "build_us": entry.build_us}))
+	if jobs.is_empty() and not search and not loss_review:
+		set_process(false)
+
+
+func _exit_tree() -> void:
+	for job in jobs:
+		(job.thread as Thread).wait_to_finish()
+	jobs.clear()
 
 
 func _dispatch(bus: int) -> void:
@@ -465,7 +604,7 @@ func _dispatch(bus: int) -> void:
 	var gap := route.clearance(bus)
 	if gap == Route.EMPTY:
 		# Commit at acceptance, before yielding to the exit or boarding animation.
-		progress.runs[progress.active].append(bus)
+		progress.current_log().append(bus)
 		progress.changed()
 	else:
 		progress.count_event("bounces")
@@ -505,7 +644,8 @@ func _layout_result_summary(finale: bool) -> void:
 
 
 func _show_settled() -> void:
-	_layout_result_summary(route.complete() and level + 1 == DispatchLevel.CAMPAIGN.size())
+	var finale := not progress.in_endless and level + 1 == DispatchLevel.CAMPAIGN.size()
+	_layout_result_summary(route.complete() and finale)
 	_set_loss_layout(route.stranded())
 	$Routes.disabled = false
 	$Undo.visible = not route.history.is_empty()
@@ -515,7 +655,7 @@ func _show_settled() -> void:
 	if parking.locked:
 		$Hint.hide()
 		if route.complete():
-			if level + 1 < DispatchLevel.CAMPAIGN.size():
+			if not progress.in_endless and not finale:
 				var next_id: String = DispatchLevel.CAMPAIGN[level + 1].get_file()
 				if not progress.runs.has(next_id):
 					progress.runs[next_id] = []
@@ -524,9 +664,11 @@ func _show_settled() -> void:
 			status = "Парковка свободна"
 			$Result/Title.text = "Рейс завершён"
 			$Result/Action.text = "Следующий рейс · %02d" % (level + 2)
-			if level + 1 == DispatchLevel.CAMPAIGN.size():
+			if progress.in_endless:
+				$Result/Action.text = "Следующий рейс"
+			elif finale:
 				$Result/Title.text = "Кампания пройдена"
-				$Result/Action.text = "К расписанию"
+				$Result/Action.text = "Бесконечные рейсы"
 			elif DispatchLevel.city_index(level) != DispatchLevel.city_index(level + 1):
 				$Result/Title.text = "Заводской открыт"
 				$Result/Action.text = "В Заводской · рейс 11"
@@ -548,7 +690,7 @@ func _show_settled() -> void:
 
 
 func _show_award() -> void:
-	var counters: Dictionary = progress.attempts.get(progress.active, {})
+	var counters: Dictionary = progress.current_counters()
 	var undos := int(counters.get("undos", 0))
 	var hints := int(counters.get("hints", 0))
 	var bounces := int(counters.get("bounces", 0))
@@ -562,13 +704,12 @@ func _show_award() -> void:
 		stars += int(hints == 0) + int(perfect)
 		reason = "Без подсказок" if hints == 0 else "Подсказки: %d" % hints
 		reason += "\nВыезды: %d из %d · отмены: %d · отскоки: %d" % [departures, route.layout.colors.size(), undos, bounces]
-	var award_prefix := "Рейс 20 · " if $Result/Cities.visible else ""
+	var award_prefix := "Рейс %d · " % DispatchLevel.CAMPAIGN.size() if $Result/Cities.visible else ""
 	$Result/Award.text = award_prefix + "%s%s   %d из 3" % ["★".repeat(stars), "☆".repeat(3 - stars), stars]
 	$Result/Award.show()
 	$Result/Report.text = reason
-	if stars > int(progress.best_stars.get(progress.active, 0)):
-		progress.best_stars[progress.active] = stars
-		progress.changed()
+	if stars > progress.current_record():
+		progress.set_record(stars)
 		_update_menu()
 
 
@@ -607,7 +748,7 @@ func _draw() -> void:
 	if not is_node_ready() or not route:
 		return
 	var w := size.x
-	var industrial := DispatchLevel.city_index(level) == 1
+	var industrial := _industrial()
 	var accent := Color("#e9a164") if industrial else GOLD
 	# The header, banner, queue and bays already paint opaque bands. The
 	# viewport clear supplies the outer margin; only the parking area needs this fill.
@@ -693,7 +834,7 @@ func _bay_rect(index: int) -> Rect2:
 
 func _draw_bay(index: int) -> void:
 	var slot := _bay_rect(index)
-	var industrial := DispatchLevel.city_index(level) == 1
+	var industrial := _industrial()
 	draw_rect(slot, Color("#ead7c6") if industrial else Color("#d1dbcc"))
 	draw_rect(slot.grow(-2), Color("#947d78") if industrial else Color("#849987"), false, 2)
 	var bus := route.bays[index]

@@ -10,7 +10,7 @@ func check(ok: bool, context: String) -> void:
 
 
 func _initialize() -> void:
-	var path := "res://../tools/level-generator.gd"
+	var path := "res://dispatch/generation/level-generator.gd"
 	if not FileAccess.file_exists(path):
 		printerr("RED: отсутствует генератор уровней")
 		quit(1)
@@ -40,7 +40,7 @@ func _initialize() -> void:
 			for color in level.colors:
 				seen[color] = true
 			check(level.grid == config[0] and seen.size() == config[1] and level.bay_count == config[2], "Parameters affect actual geometry, colors and bays")
-	var metrics := load("res://../tools/level-branch-metrics.gd") as GDScript
+	var metrics := load("res://dispatch/generation/level-branch-metrics.gd") as GDScript
 	var first: Dictionary = metrics.new().measure(DispatchRoute.new(DispatchLevel.read_file(DispatchLevel.CAMPAIGN[0])))
 	check(first.get("positions") == 2 and first.get("legal_exits") == 2 and first.get("winning_exits") == 2 and first.get("start_safe") == [2], "Two-bus hand-worked graph: blue then red, only 2 edges")
 	var rush: Dictionary = metrics.new().measure(DispatchRoute.new(DispatchLevel.read_file(DispatchLevel.CAMPAIGN[1])))

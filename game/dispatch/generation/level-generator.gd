@@ -29,9 +29,9 @@ static func generate(seed: int, grid: Vector2i, colors: int, bays: int, limit :=
 			rejected.geometry += 1
 			continue
 		var queue := _tickets(buses, colors, rng)
-		var json := JSON.stringify({"title": "Пробный рейс · %d" % seed, "grid": [grid.x, grid.y],
-			"bays": bays, "buses": buses, "queue": queue}, "  ") + "\n"
-		var level := read_json(json)
+		var data := {"title": "Пробный рейс · %d" % seed, "grid": [grid.x, grid.y],
+			"bays": bays, "buses": buses, "queue": queue}
+		var level := DispatchLevel.from_data(data)
 		if not level.error.is_empty():
 			return _error(attempt, "Кандидат не прошёл загрузчик: %s" % level.error)
 		var search := solve(DispatchRoute.new(level))
@@ -41,22 +41,14 @@ static func generate(seed: int, grid: Vector2i, colors: int, bays: int, limit :=
 		var replay := DispatchRoute.new(level)
 		if not replay.replay(search.solution) or not replay.complete() or replay.moves != count:
 			return _error(attempt, "Путь решателя не привёл к победе при повторе")
-		return {"json": json, "solution": search.solution, "attempts": attempt, "rejected": rejected}
+		return {"data": data, "json": JSON.stringify(data, "  ") + "\n", "solution": search.solution, "attempts": attempt, "rejected": rejected}
 	var result := _error(limit, "Лимит попыток исчерпан (%d): не размещены %d, без решения %d" % [limit, rejected.geometry, rejected.unsolvable])
 	result.rejected = rejected
 	return result
 
 
 static func read_json(text: String) -> DispatchLevel:
-	var file := FileAccess.create_temp(FileAccess.WRITE, "avtovokzal-level", "json")
-	if not file:
-		var level := DispatchLevel.new()
-		level.error = "Не удалось открыть временный JSON: %s" % error_string(FileAccess.get_open_error())
-		return level
-	file.store_string(text)
-	file.flush()
-	# The temporary file remains available until this FileAccess is released.
-	return DispatchLevel.read_file(file.get_path_absolute())
+	return DispatchLevel.from_data(JSON.parse_string(text))
 
 
 static func solve(route: DispatchRoute) -> Search:

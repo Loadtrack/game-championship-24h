@@ -1,7 +1,7 @@
 extends SceneTree
 
-const Generator := preload("./level-generator.gd")
-const Metrics := preload("./level-branch-metrics.gd")
+const Generator := preload("res://dispatch/generation/level-generator.gd")
+const Metrics := preload("res://dispatch/generation/level-branch-metrics.gd")
 
 
 func _initialize() -> void:

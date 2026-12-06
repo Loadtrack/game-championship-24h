@@ -50,6 +50,12 @@ static func city_index(route_index: int) -> int:
 	return 0
 
 
+static func from_data(data: Variant) -> DispatchLevel:
+	var level := DispatchLevel.new()
+	level.error = level._decode(data)
+	return level
+
+
 static func read_file(path: String) -> DispatchLevel:
 	var result := DispatchLevel.new()
 	var file := FileAccess.open(path, FileAccess.READ)

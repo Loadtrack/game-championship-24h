@@ -7,13 +7,15 @@ var _winning_edges := 0
 var _legal_edges := 0
 
 
-func measure(start: DispatchRoute) -> Dictionary:
+func measure(start: DispatchRoute, audit_openings := true) -> Dictionary:
 	var geometry_open: Array[int] = []
 	var winning: Array[int] = []
 	var losing: Array[int] = []
 	var witnesses := {}
 	if not _visit(start):
 		return {"error": "Граф позиции противоречит найденному решению"}
+	if not audit_openings:
+		return {"positions": _winning_positions, "legal_exits": _legal_edges, "winning_exits": _winning_edges}
 	for bus in _legal_exits(start):
 		geometry_open.append(bus + 1)
 		var next := _advance(start, bus)

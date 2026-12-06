@@ -84,7 +84,7 @@ func _complete(with_hint: bool) -> void:
 func _final_screen(stars: int, record: int) -> void:
 	_check(screen.route.complete() and screen.get_node("Result").visible and screen.get_node("Result/Title").text == "Кампания пройдена" and screen.get_node("Result/Cities").visible, "Победа в двух городах не зависит от звёзд")
 	_check(screen.get_node("Result/Award").text.ends_with("%d из 3" % stars) and screen.progress.best_stars.get(FINAL) == record, "Текущая оценка и рекорд не подменяют друг друга")
-	_check(screen.get_node("Result/Action").text == "К расписанию" and screen.progress.runs.size() == 20, "Нет рейса №21: одна кнопка к 20 доступным рейсам")
+	_check(screen.get_node("Result/Action").text == "Бесконечные рейсы" and screen.progress.runs.size() == 20, "Нет рейса №21: одна кнопка к 20 доступным рейсам")
 
 
 func _run() -> void:
@@ -112,10 +112,10 @@ func _run() -> void:
 	await process_frame
 	await _load_scene()
 	_final_screen(2, 3)
-	screen.get_node("Result/Action").pressed.emit()
+	screen.get_node("Routes").show_popup()
 	await process_frame
 	var menu: PopupMenu = screen.get_node("Routes").get_popup()
-	_check(menu.visible and menu.item_count == 22, "Одна кнопка открывает обе группы расписания после перезапуска")
+	_check(menu.visible and menu.item_count == 23, "Расписание открывает обе группы и отдельный режим после перезапуска")
 	for i in range(20):
 		_check(not menu.is_item_disabled(menu.get_item_index(i)), "После финала рейс №%d доступен" % (i + 1))
 	menu.hide()
