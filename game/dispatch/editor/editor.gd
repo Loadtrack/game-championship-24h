@@ -4,6 +4,7 @@ signal closed
 signal trial_requested(snapshot: Dictionary)
 const Draft := preload("res://dispatch/editor/draft.gd")
 const Board := preload("res://dispatch/editor/board.gd")
+const Symbols := preload("res://art/fonts/EditorSymbols.ttf")
 const DIRECTIONS := ["up", "right", "down", "left"]
 const ARROWS := ["↑ Вверх", "→ Вправо", "↓ Вниз", "← Влево"]
 const GLYPHS := ["◆", "●", "▲", "■"]
@@ -157,6 +158,11 @@ func _ready() -> void:
 
 func _theme() -> Theme:
 	var style := Theme.new()
+	# Avoid platform-dependent system fallback for ticket shapes and arrows.
+	var font := ThemeDB.fallback_font.duplicate() as Font
+	var fallbacks: Array[Font] = [Symbols]
+	font.fallbacks = fallbacks
+	style.default_font = font
 	style.default_font_size = 29
 	for type in ["Button", "OptionButton", "PopupMenu"]:
 		style.set_color("font_color", type, PAPER)
