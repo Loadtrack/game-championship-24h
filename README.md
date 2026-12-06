@@ -36,7 +36,9 @@ GODOT=/path/to/Godot.linuxbsd.editor.x86_64
 "$GODOT" --headless --path game --export-pack Linux "$PWD/builds/mobile/Prirechny.pck"
 ```
 
-**Windows x64.** Скачайте автономный `Avtovokzal.exe` из [релиза 0.13.0 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/download/avtovokzal-v0.13.0/Avtovokzal.exe). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
+**Windows x64.** Скачайте автономный `Avtovokzal.exe` из [релиза 0.13.1 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/download/avtovokzal-v0.13.1/Avtovokzal.exe). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
+
+**Аврора 0.13.1.** [Подписанные RPM](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.13.1) · [GitHub Actions](https://github.com/Loadtrack/game-championship-24h/actions/runs/47608429717) · [Проверка производительности №20](docs/performance/route20-protocol.md).
 
 **Аврора 0.13.0.** [Подписанные RPM и видео](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.13.0) · [Сборка GitHub Actions](https://github.com/Loadtrack/game-championship-24h/actions/runs/47606328961) · [Проверка финала и FPS](docs/BRIEF.md#двадцать-рейсов--0130).
 
@@ -58,10 +60,10 @@ GODOT=/path/to/Godot.linuxbsd.editor.x86_64
 
 ```bash
 tools/prepare-aurora.sh builds/mobile/aurora-project
-docker run --rm -v "$PWD/builds/mobile/aurora-project:/project" -w /project hub.omp.ru/public/sdk-build-tools:5.1.3 sh ci/build_rpm.sh 0.12.0 aarch64 armv7hl x86_64
+docker run --rm -v "$PWD/builds/mobile/aurora-project:/project" -w /project hub.omp.ru/public/sdk-build-tools:5.1.3 sh ci/build_rpm.sh 0.13.1 aarch64 armv7hl x86_64
 ```
 
-В каталоге установленного автономного эмулятора запустите `./bin/adt emulator start`, затем `./bin/adt device deploy --keep-user-data /путь/к/ru.prirechny.avtovokzal-0.13.0-1.x86_64.rpm`. Откройте «Автовокзал» в меню приложений. Для конкурсной сдачи остаётся перенести подготовленный проект в командный репозиторий GitVerse и получить его артефакт `aurora-rpm`. [Официальный эмулятор](https://developer.auroraos.ru/downloads/standalone_emulator/5.2.1.200/linux)
+В каталоге установленного автономного эмулятора запустите `./bin/adt emulator start`, затем `./bin/adt device deploy --keep-user-data /путь/к/ru.prirechny.avtovokzal-0.13.1-1.x86_64.rpm`. Откройте «Автовокзал» в меню приложений. Для конкурсной сдачи остаётся перенести подготовленный проект в командный репозиторий GitVerse и получить его артефакт `aurora-rpm`. [Официальный эмулятор](https://developer.auroraos.ru/downloads/standalone_emulator/5.2.1.200/linux)
 
 ## Уровень и материалы
 
