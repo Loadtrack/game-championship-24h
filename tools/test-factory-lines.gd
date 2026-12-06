@@ -75,8 +75,8 @@ func _test_two_exits() -> void:
 
 
 func _test_load_0100() -> void:
-	if DispatchLevel.CAMPAIGN.size() != 16:
-		_check(false, "В кампании ожидается 16 рейсов")
+	if DispatchLevel.CAMPAIGN.find("res://levels/" + LANES) != 15:
+		_check(false, "Два выезда должны остаться рейсом №16")
 		return
 	for spec in [["open", [], {}, false], ["started", [0, 1], {}, false],
 			["log", [0, 1, 3, 4, 2], {}, true], ["record", [], {PAIRED: 3}, true]]:
