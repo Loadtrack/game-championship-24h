@@ -171,8 +171,11 @@ func _layout() -> void:
 	var separation := clampi(floori((size.y - 150.0) / maxi(1, rows)) - 36, 2, 44)
 	if menu.get_theme_constant("v_separation") != separation:
 		menu.add_theme_constant_override("v_separation", separation)
-	var side := minf(size.x - 84, size.y - 655)
 	var board_center := Vector2(size.x * 0.5, 620 + (size.y - 645) * 0.5)
+	# Reserve the bottom button's hit area on short phones. Neither the
+	# entry nor the trial exit should ever intercept a parking cell.
+	var footer_clearance := 2.0 * (size.y - 100.0 - board_center.y)
+	var side := maxf(1.0, minf(minf(size.x - 84, size.y - 655), footer_clearance))
 	var grid := Vector2(route.layout.grid) if route else Vector2.ONE
 	parking.size = grid * (side / maxf(grid.x, grid.y))
 	parking.position = board_center - parking.size * 0.5
@@ -181,7 +184,7 @@ func _layout() -> void:
 		$HintCard.size = Vector2(size.x - 68, maxf(88, $HintCard.get_combined_minimum_size().y))
 		var top: float = $HintCard.position.y + $HintCard.size.y + 12
 		if parking.position.y < top:
-			var available := maxf(1.0, size.y - 24 - top)
+			var available := maxf(1.0, size.y - 100 - top)
 			parking.size *= minf(1.0, available / parking.size.y)
 			parking.position = Vector2(board_center.x - parking.size.x * 0.5, top)
 	var reviewing: bool = $Result/Review.visible
