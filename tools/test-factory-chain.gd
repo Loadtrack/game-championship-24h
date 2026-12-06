@@ -30,8 +30,10 @@ func _test_boarding_chain() -> void:
 	if not layout.error.is_empty():
 		return
 	var start := DispatchRoute.new(layout)
+	_check(start.clearance(0) != DispatchRoute.EMPTY and start.clearance(1) == DispatchRoute.EMPTY
+		and start.clearance(2) == DispatchRoute.EMPTY and start.clearance(3) == DispatchRoute.EMPTY, "№17: три автобуса доступны для подготовки; красный пока заперт")
 	var prepared := start.copy_position()
-	_check(prepared.replay([1, 2]) and prepared.bays == [1, 2, -1] and prepared.queue == start.queue and prepared.seats == [0, 0, 0, 0], "№17: два пустых автобуса ждут, девять билетов не сдвинулись")
+	_check(prepared.replay([1, 2]) and prepared.bays == [1, 2, -1] and prepared.queue == start.queue and prepared.seats == [0, 0, 0, 0] and prepared.clearance(0) == DispatchRoute.EMPTY, "№17: два пустых автобуса ждут, девять билетов не сдвинулись")
 	var observed := prepared.copy_position()
 	observed.dock(0)
 	var boarded: Array[int] = []
@@ -50,7 +52,7 @@ func _test_boarding_chain() -> void:
 	_check(prepared.replay([0]) and prepared.bays == [-1, -1, 0] and prepared.queue == [6, 7, 8] and prepared.seats == [2, 2, 2, 0], "№17: штатная цепочка оставляет три билета и ровно два свободных места")
 	_check(prepared.queue == observed.queue and prepared.bays == observed.bays and _solve(prepared) == [3], "№17: штатная посадка совпадает с наблюдаемыми шагами, осталось подать сиреневого")
 	var wrong := start.copy_position()
-	_check(wrong.replay([1, 3, 0]) and wrong.stranded() and wrong.queue.front() == 3 and _solve(wrong).is_empty(), "№17: ранний сиреневый вместо зелёного прерывает цепочку на первом треугольнике")
+	_check(wrong.replay([1, 3]) and not wrong.stranded() and wrong.clearance(0) != DispatchRoute.EMPTY and _solve(wrong).is_empty(), "№17: ранний сиреневый вместо зелёного оставляет красного запертым; расчистка займёт последнее место")
 
 
 func _test_reserve_exit() -> void:
