@@ -82,19 +82,19 @@ func _complete(with_hint: bool) -> void:
 
 
 func _final_screen(stars: int, record: int) -> void:
-	_check(screen.route.complete() and screen.get_node("Result").visible and screen.get_node("Result/Title").text == "Кампания пройдена" and screen.get_node("Result/Cities").visible, "Победа в двух городах не зависит от звёзд")
+	_check(screen.route.complete() and screen.get_node("Result").visible and screen.get_node("Result/Title").text == "Северный открыт" and not screen.get_node("Result/Cities").visible, "Победа на №20 открывает Северный, не финал кампании")
 	_check(screen.get_node("Result/Award").text.ends_with("%d из 3" % stars) and screen.progress.best_stars.get(FINAL) == record, "Текущая оценка и рекорд не подменяют друг друга")
-	_check(screen.get_node("Result/Action").text == "Бесконечные рейсы" and screen.progress.runs.size() == 20, "20 авторских рейсов и отдельная кнопка режима")
+	_check(screen.get_node("Result/Action").text == "В Северный · рейс 21" and screen.progress.runs.size() == 21 and not screen.progress.endless_unlocked(), "№20 открывает №21, но не новый бесконечный режим")
 
 
 func _run() -> void:
-	if DispatchLevel.CAMPAIGN.size() != 20:
-		_check(false, "Кампания должна завершаться на №20")
+	if DispatchLevel.CAMPAIGN.size() != 22:
+		_check(false, "В кампании должно быть 22 рейса")
 		quit(1)
 		return
 	_layouts()
 	var fixture := CampaignProgress.new(prefix)
-	for path in DispatchLevel.CAMPAIGN:
+	for path in DispatchLevel.CAMPAIGN.slice(0, 20):
 		fixture.runs[path.get_file()] = []
 	fixture.active = FINAL
 	fixture.sound_enabled = false
@@ -115,8 +115,8 @@ func _run() -> void:
 	screen.get_node("Routes").show_popup()
 	await process_frame
 	var menu: PopupMenu = screen.get_node("Routes").get_popup()
-	_check(menu.visible and menu.item_count == 23, "Расписание открывает обе группы и отдельный режим после перезапуска")
-	for i in range(20):
+	_check(menu.visible and menu.item_count == 25 and not menu.is_item_disabled(menu.get_item_index(20)) and menu.is_item_disabled(menu.get_item_index(21)), "Три группы, №21 открыт, №22 пока закрыт")
+	for i in range(21):
 		_check(not menu.is_item_disabled(menu.get_item_index(i)), "После финала рейс №%d доступен" % (i + 1))
 	menu.hide()
 	menu.id_pressed.emit(0)
@@ -126,5 +126,5 @@ func _run() -> void:
 	for slot in range(2):
 		DirAccess.remove_absolute("%s-%d.json" % [prefix, slot])
 	if failures == 0:
-		print("№19 и №20: ветви подтверждены; победы 2→3→2, перезапуск, все 20 рейсов и рекорд 3.")
+		print("№19 и №20: ветви подтверждены; победы 2→3→2, перезапуск, открыт №21, рекорд 3.")
 	quit(1 if failures else 0)

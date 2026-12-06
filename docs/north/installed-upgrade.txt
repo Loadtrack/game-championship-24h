@@ -1,0 +1,59 @@
+Reinstall exact 0.16.0 for scenario c
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.16.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.16.0 → 0.17.0 with scenario c
+/opt/app/ru.prirechny.avtovokzal/0.16.0-1/bin/ru.prirechny.avtovokzal
+74dcfeb6d04145ad956550552120a8c616aeba60f2e2339d225b1d2a655ce217  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+a89a7d8c6a5d13d043f17223e3ce7a26aa299e4d243751ee4490d14896fae9c0  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.17.0-1/bin/ru.prirechny.avtovokzal
+74dcfeb6d04145ad956550552120a8c616aeba60f2e2339d225b1d2a655ce217  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+a89a7d8c6a5d13d043f17223e3ce7a26aa299e4d243751ee4490d14896fae9c0  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+timetable: item 10, 26 rows, touch at 387 (panel end 751)
+timetable: item 0, 26 rows, touch at 90 (panel end 751)
+timetable: item 21, 26 rows, touch at 711 (panel end 751)
+timetable: item 20, 26 rows, touch at 684 (panel end 751)
+C: exact in-progress #20, won #20 -> #21 3/3 -> #22 3/3 -> timetable, touched both old cities and #22; snow hint and bounce
+Reinstall exact 0.16.0 for scenario a
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.16.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.16.0 → 0.17.0 with scenario a
+/opt/app/ru.prirechny.avtovokzal/0.16.0-1/bin/ru.prirechny.avtovokzal
+6eabce4da734fccc695c4dac06d1d05422f4b659e6f87b32314cf601c2c394d3  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+e02129cb10b74ffaebd10563fc1666a57a8187cab3f7d4905099cfd66953d1c2  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.17.0-1/bin/ru.prirechny.avtovokzal
+6eabce4da734fccc695c4dac06d1d05422f4b659e6f87b32314cf601c2c394d3  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+e02129cb10b74ffaebd10563fc1666a57a8187cab3f7d4905099cfd66953d1c2  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+A: v3 #20 won + current #14, v4 #14 selected, records match, #21 and endless available
+Reinstall exact 0.16.0 for scenario b
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.16.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.16.0 → 0.17.0 with scenario b
+/opt/app/ru.prirechny.avtovokzal/0.16.0-1/bin/ru.prirechny.avtovokzal
+a4176f8d67370cb98f0ea13671eafa11fdf524503925158c2c20d85d24d8f047  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+4b61df6f9aa2ad7d9a91f5b9942db3205dbc8ab2a423b411960d11b660ef2cb0  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.17.0-1/bin/ru.prirechny.avtovokzal
+a4176f8d67370cb98f0ea13671eafa11fdf524503925158c2c20d85d24d8f047  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+4b61df6f9aa2ad7d9a91f5b9942db3205dbc8ab2a423b411960d11b660ef2cb0  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+timetable: item 20, 26 rows, touch at 684 (panel end 751)
+B: resumed exact endless #32.0 at [1.0, 3.0]; undo, later select #21 by touch
+Additional run: old win only, endless has never been started
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.16.0-1/bin/ru.prirechny.avtovokzal
+timetable: item 13, 23 rows, touch at 545 (panel end 785)
+Saved profile a revision 412
+cf97ecf5630afcb63b4e5135c3ff45c9ad5bbc2713d51ba42521477efe4ab6d1  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+92f1333040439370f341c326151e5e5dd6186bf9ecbe0a7f16ae023c99377a4f  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.17.0-1/bin/ru.prirechny.avtovokzal
+cf97ecf5630afcb63b4e5135c3ff45c9ad5bbc2713d51ba42521477efe4ab6d1  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+92f1333040439370f341c326151e5e5dd6186bf9ecbe0a7f16ae023c99377a4f  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+A: v3 #20 won + current #14, v4 #14 selected, records match, #21 and endless available

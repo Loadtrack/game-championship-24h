@@ -1,0 +1,13 @@
+ru.prirechny.avtovokzal 0.17.0-1 aarch64
+Signatures successfully verified for "/north-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.17.0-1.aarch64.rpm"
+625b17197a2e6d57eb74ea74757885a3e6d504a863bf5a5860cd555ffcfc9db5  /north-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.17.0-1.aarch64.rpm
+1da67e17b05e593d454a70c40a178649ce56f21476dc4e8b59baf9f77bde0d78  resources.pck aarch64
+ru.prirechny.avtovokzal 0.17.0-1 armv7hl
+Signatures successfully verified for "/north-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.17.0-1.armv7hl.rpm"
+eb60d55b45d34cde06890e92a74895a3278006ae3fb3e8f3e3a0e0c6479bf163  /north-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.17.0-1.armv7hl.rpm
+1da67e17b05e593d454a70c40a178649ce56f21476dc4e8b59baf9f77bde0d78  resources.pck armv7hl
+ru.prirechny.avtovokzal 0.17.0-1 x86_64
+Signatures successfully verified for "/north-rpms/aurora-emulator/ru.prirechny.avtovokzal-0.17.0-1.x86_64.rpm"
+03ad3b5b35e02537202759776053a4c5f11e93cf5465803546704e9c43a75299  /north-rpms/aurora-emulator/ru.prirechny.avtovokzal-0.17.0-1.x86_64.rpm
+1da67e17b05e593d454a70c40a178649ce56f21476dc4e8b59baf9f77bde0d78  resources.pck x86_64
+Local rebuild with tracked northern-station.svg.import (same UID as installed CI package): byte-for-byte match.
