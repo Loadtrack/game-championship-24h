@@ -55,6 +55,10 @@ func _run() -> void:
 		for slot in range(2):
 			DirAccess.remove_absolute("%s-%d.json" % [progress.prefix, slot])
 
+	var gate := DispatchRoute.new(DispatchLevel.read_file(DispatchLevel.CAMPAIGN[10]))
+	_check(gate.clearance(0) != DispatchRoute.EMPTY and gate.replay([1]) and gate.clearance(0) == DispatchRoute.EMPTY, "У Проходной именно зелёный открывает путь синему")
+	_check(gate.replay([0, 2, 3]) and gate.complete(), "Решение Проходной после чтения двух синих билетов")
+
 	var layout := DispatchLevel.read_file(DispatchLevel.CAMPAIGN[11])
 	var route := DispatchRoute.new(layout)
 	_check(route.replay([0, 1]) and route.bays == [0, 1, -1] and route.seats == [1, 1, 0, 0, 0], "После двух посадок одно место свободно")
