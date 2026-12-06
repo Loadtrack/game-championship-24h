@@ -4,6 +4,8 @@
 
 Игра запоминает последний выбранный рейс и положение автобусов на каждом открытом уровне. Принятый выезд сохраняется сразу. Если закрыть игру во время посадки, при следующем запуске пассажиры уже займут свои места, а полные автобусы уедут. Кнопка «Отменить ход» работает и после перезапуска. [Меню открытых рейсов](docs/screenshots/prirechny-routes.png)
 
+После поражения можно отменить последний ход или выбрать «Разобрать поражение». Разбор показывает первый выезд, после которого уже нельзя выиграть. Просмотр ничего не меняет; возврат отбрасывает ошибочный ход и все последующие, а также сохраняет восстановленную позицию. Эти выезды считаются отменёнными, не подсказанными: звезду за точность в этой попытке уже не получить.
+
 ### Звёзды за рейс
 
 - **★ За победу.** До победы звёзды за попытку не начисляются.
@@ -36,7 +38,9 @@ GODOT=/path/to/Godot.linuxbsd.editor.x86_64
 "$GODOT" --headless --path game --export-pack Linux "$PWD/builds/mobile/Prirechny.pck"
 ```
 
-**Windows x64.** Скачайте автономный `Avtovokzal.exe` из [релиза 0.13.1 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/download/avtovokzal-v0.13.1/Avtovokzal.exe). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
+**Windows x64.** Скачайте автономный `Avtovokzal.exe` из [релиза 0.14.0 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/download/avtovokzal-v0.14.0/Avtovokzal.exe). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
+
+**Аврора 0.14.0.** [Подписанные RPM](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.14.0) · [GitHub Actions](https://github.com/Loadtrack/game-championship-24h/actions/runs/47610286697) · [Разбор поражения №18 и протокол](docs/QA-LOSS-REVIEW.md).
 
 **Аврора 0.13.1.** [Подписанные RPM](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.13.1) · [GitHub Actions](https://github.com/Loadtrack/game-championship-24h/actions/runs/47608429717) · [Проверка производительности №20](docs/performance/route20-protocol.md) · [Карточка конкурсной подачи](docs/ПОДАЧА-0.13.1.md).
 
