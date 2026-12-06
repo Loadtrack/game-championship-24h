@@ -1,0 +1,99 @@
+{
+  "bays": 3,
+  "buses": [
+    {
+      "capacity": 3,
+      "color": "green",
+      "direction": "down",
+      "rear": [
+        1,
+        1
+      ]
+    },
+    {
+      "capacity": 3,
+      "color": "blue",
+      "direction": "down",
+      "rear": [
+        5,
+        0
+      ]
+    },
+    {
+      "capacity": 2,
+      "color": "red",
+      "direction": "down",
+      "rear": [
+        2,
+        2
+      ]
+    },
+    {
+      "capacity": 1,
+      "color": "plum",
+      "direction": "right",
+      "rear": [
+        0,
+        3
+      ]
+    },
+    {
+      "capacity": 1,
+      "color": "plum",
+      "direction": "left",
+      "rear": [
+        5,
+        2
+      ]
+    },
+    {
+      "capacity": 1,
+      "color": "plum",
+      "direction": "up",
+      "rear": [
+        2,
+        1
+      ]
+    },
+    {
+      "capacity": 2,
+      "color": "blue",
+      "direction": "down",
+      "rear": [
+        3,
+        4
+      ]
+    },
+    {
+      "capacity": 2,
+      "color": "green",
+      "direction": "right",
+      "rear": [
+        0,
+        0
+      ]
+    }
+  ],
+  "grid": [
+    6,
+    6
+  ],
+  "queue": [
+    "plum",
+    "blue",
+    "blue",
+    "green",
+    "red",
+    "plum",
+    "green",
+    "green",
+    "plum",
+    "green",
+    "green",
+    "blue",
+    "blue",
+    "blue",
+    "red"
+  ],
+  "title": "Пробный рейс · 41023"
+}

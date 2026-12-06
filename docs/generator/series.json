@@ -1,0 +1,4272 @@
+{
+  "primary": [
+    {
+      "attempts": 2,
+      "legal_exits": 88,
+      "positions": 35,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41001,
+      "solution": [
+        1,
+        2,
+        6,
+        4,
+        3,
+        8,
+        7,
+        5
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          6,
+          4,
+          3,
+          8,
+          7,
+          5
+        ],
+        "2": [
+          2,
+          1,
+          6,
+          4,
+          3,
+          8,
+          7,
+          5
+        ]
+      },
+      "start_safe": [
+        1,
+        2
+      ],
+      "start_unsafe": [
+        3,
+        7
+      ],
+      "winning_exits": 57,
+      "winning_fraction": 0.647727272727273,
+      "status": "ok",
+      "sha256": "d3c13f486cf5fa073a196f94c3a8984471e89b0eeb56a1ef11ec355ddf7a7975",
+      "geometry_sha256": "328335e3aba33054e68ce6c1332cbe8e4f8baabd5e97f70a2f1ce1ca6f60c9a9"
+    },
+    {
+      "attempts": 3,
+      "legal_exits": 54,
+      "positions": 19,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 2
+      },
+      "seed": 41002,
+      "solution": [
+        3,
+        4,
+        1,
+        2,
+        6,
+        7,
+        5,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        3,
+        4,
+        7
+      ],
+      "start_paths": {
+        "3": [
+          3,
+          4,
+          1,
+          2,
+          6,
+          7,
+          5,
+          8
+        ],
+        "4": [
+          4,
+          1,
+          3,
+          2,
+          6,
+          7,
+          5,
+          8
+        ]
+      },
+      "start_safe": [
+        3,
+        4
+      ],
+      "start_unsafe": [
+        7
+      ],
+      "winning_exits": 23,
+      "winning_fraction": 0.425925925925926,
+      "status": "ok",
+      "sha256": "9b3f91b78fb597738aa6dd48b01ffe250c035a9f8a11799b4057fcbffa94d294",
+      "geometry_sha256": "a4fdc75450ac7c16faa4c08a8466d5a4a41bf503cf524d0bd3cd60a7a9a285f9"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 49,
+      "positions": 26,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41003,
+      "solution": [
+        2,
+        4,
+        8,
+        1,
+        3,
+        5,
+        7,
+        6
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        4,
+        8
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          4,
+          8,
+          1,
+          3,
+          5,
+          7,
+          6
+        ],
+        "4": [
+          4,
+          2,
+          8,
+          1,
+          3,
+          5,
+          7,
+          6
+        ]
+      },
+      "start_safe": [
+        2,
+        4
+      ],
+      "start_unsafe": [
+        3,
+        8
+      ],
+      "winning_exits": 34,
+      "winning_fraction": 0.693877551020408,
+      "status": "ok",
+      "sha256": "79b077e86e7c48a9d588e945dd740ea02625cea77b259a180de1eea44323f5cd",
+      "geometry_sha256": "702d40224b8723111cabd310807a44de1db37e1b6789d2471dbda3ce8ceaf848"
+    },
+    {
+      "attempts": 3,
+      "legal_exits": 76,
+      "positions": 27,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 2
+      },
+      "seed": 41004,
+      "solution": [
+        6,
+        7,
+        8,
+        4,
+        5,
+        3,
+        1,
+        2
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "6": [
+          6,
+          7,
+          8,
+          4,
+          5,
+          3,
+          1,
+          2
+        ],
+        "7": [
+          7,
+          5,
+          8,
+          3,
+          6,
+          1,
+          4,
+          2
+        ],
+        "8": [
+          8,
+          6,
+          4,
+          7,
+          5,
+          3,
+          1,
+          2
+        ]
+      },
+      "start_safe": [
+        6,
+        7,
+        8
+      ],
+      "start_unsafe": [
+        2
+      ],
+      "winning_exits": 42,
+      "winning_fraction": 0.552631578947368,
+      "status": "ok",
+      "sha256": "2951beebb143ed86cafd1fdc0397af9870521c7055561e13d143ae80cc1547c8",
+      "geometry_sha256": "c95c6ecf4c4816db9cd07151bed0cf6d6bd7455377f75e0a31c924cc2f6a2d97"
+    },
+    {
+      "attempts": 5,
+      "legal_exits": 1110,
+      "positions": 306,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 4
+      },
+      "seed": 41005,
+      "solution": [
+        1,
+        3,
+        4,
+        6,
+        2,
+        7,
+        5,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          3,
+          4,
+          6,
+          2,
+          7,
+          5,
+          8
+        ],
+        "3": [
+          3,
+          1,
+          4,
+          6,
+          2,
+          7,
+          5,
+          8
+        ],
+        "4": [
+          4,
+          1,
+          3,
+          6,
+          2,
+          7,
+          5,
+          8
+        ],
+        "5": [
+          5,
+          1,
+          3,
+          6,
+          2,
+          7,
+          4,
+          8
+        ],
+        "6": [
+          6,
+          1,
+          3,
+          2,
+          4,
+          7,
+          5,
+          8
+        ],
+        "7": [
+          7,
+          1,
+          6,
+          2,
+          3,
+          4,
+          5,
+          8
+        ],
+        "8": [
+          8,
+          1,
+          4,
+          3,
+          6,
+          2,
+          7,
+          5
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 565,
+      "winning_fraction": 0.509009009009009,
+      "status": "ok",
+      "sha256": "c74320aeeb045f7989f5345b0f210ecb210ae2cf444bde38678aaaa5dff4db18",
+      "geometry_sha256": "26a21c1baa8a1777402ba667ae805beafc0d0fe025ac73305916ae356b2b1cf8"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 49,
+      "positions": 24,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41006,
+      "solution": [
+        8,
+        5,
+        1,
+        2,
+        7,
+        6,
+        3,
+        4
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "start_paths": {
+        "8": [
+          8,
+          5,
+          1,
+          2,
+          7,
+          6,
+          3,
+          4
+        ]
+      },
+      "start_safe": [
+        8
+      ],
+      "start_unsafe": [
+        2,
+        3,
+        7
+      ],
+      "winning_exits": 35,
+      "winning_fraction": 0.714285714285714,
+      "status": "ok",
+      "sha256": "409343532f6514c5a78785150b9bd1a89a9814867c4935c6b07b1e302d0de368",
+      "geometry_sha256": "3283480f4ea88043db2e99442e58465093bf25b5672ea1b1bd89bef9f9f39579"
+    },
+    {
+      "attempts": 4,
+      "legal_exits": 544,
+      "positions": 196,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 3
+      },
+      "seed": 41007,
+      "solution": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        5,
+        7,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          5,
+          7,
+          8
+        ],
+        "2": [
+          2,
+          1,
+          3,
+          4,
+          6,
+          5,
+          7,
+          8
+        ],
+        "3": [
+          3,
+          1,
+          2,
+          4,
+          6,
+          5,
+          7,
+          8
+        ],
+        "4": [
+          4,
+          1,
+          3,
+          2,
+          6,
+          5,
+          7,
+          8
+        ],
+        "5": [
+          5,
+          1,
+          3,
+          2,
+          6,
+          4,
+          7,
+          8
+        ],
+        "6": [
+          6,
+          1,
+          3,
+          2,
+          4,
+          5,
+          7,
+          8
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "start_unsafe": [],
+      "winning_exits": 412,
+      "winning_fraction": 0.757352941176471,
+      "status": "ok",
+      "sha256": "d3b881fb300c56ea7e6f67f22766001def466e052838288e5bdd30d9e3299825",
+      "geometry_sha256": "a4fd39ccc6d9573114c529dd4bb7c7df5c3a767959c7747cb305ae769b0731cc"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 98,
+      "positions": 39,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41008,
+      "solution": [
+        4,
+        5,
+        2,
+        7,
+        6,
+        3,
+        8,
+        1
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        4,
+        5,
+        6
+      ],
+      "start_paths": {
+        "4": [
+          4,
+          5,
+          2,
+          7,
+          6,
+          3,
+          8,
+          1
+        ],
+        "5": [
+          5,
+          2,
+          4,
+          7,
+          6,
+          3,
+          8,
+          1
+        ],
+        "6": [
+          6,
+          5,
+          2,
+          7,
+          3,
+          4,
+          8,
+          1
+        ]
+      },
+      "start_safe": [
+        4,
+        5,
+        6
+      ],
+      "start_unsafe": [],
+      "winning_exits": 50,
+      "winning_fraction": 0.510204081632653,
+      "status": "ok",
+      "sha256": "101798e3c0b19ee14765f953788149ef26e29cb685b70a7920ecb899e0324cd1",
+      "geometry_sha256": "305d86427c669c31145c446514ddd3112cca700d1b0382f1ff48744efdd6829f"
+    },
+    {
+      "attempts": 7,
+      "legal_exits": 166,
+      "positions": 55,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 6
+      },
+      "seed": 41009,
+      "solution": [
+        2,
+        1,
+        7,
+        8,
+        4,
+        5,
+        6,
+        3
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          1,
+          7,
+          8,
+          4,
+          5,
+          6,
+          3
+        ],
+        "5": [
+          5,
+          2,
+          7,
+          1,
+          8,
+          4,
+          6,
+          3
+        ],
+        "7": [
+          7,
+          2,
+          1,
+          8,
+          4,
+          5,
+          6,
+          3
+        ],
+        "8": [
+          8,
+          4,
+          5,
+          2,
+          1,
+          6,
+          7,
+          3
+        ]
+      },
+      "start_safe": [
+        2,
+        5,
+        7,
+        8
+      ],
+      "start_unsafe": [
+        3
+      ],
+      "winning_exits": 80,
+      "winning_fraction": 0.481927710843373,
+      "status": "ok",
+      "sha256": "da57912d56d940ad9972057abbf8392be4b6c52924edb5615b872a02a9a2050a",
+      "geometry_sha256": "9092ac0f80f0b52fcda9a7656c229ee29e11853d59c67ba16eafad90623ab400"
+    },
+    {
+      "attempts": 4,
+      "legal_exits": 312,
+      "positions": 97,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 3
+      },
+      "seed": 41010,
+      "solution": [
+        2,
+        4,
+        8,
+        5,
+        3,
+        6,
+        7,
+        1
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          4,
+          8,
+          5,
+          3,
+          6,
+          7,
+          1
+        ],
+        "4": [
+          4,
+          2,
+          8,
+          5,
+          3,
+          6,
+          7,
+          1
+        ],
+        "7": [
+          7,
+          4,
+          8,
+          5,
+          3,
+          6,
+          1,
+          2
+        ],
+        "8": [
+          8,
+          2,
+          4,
+          5,
+          3,
+          6,
+          7,
+          1
+        ]
+      },
+      "start_safe": [
+        2,
+        4,
+        7,
+        8
+      ],
+      "start_unsafe": [
+        1,
+        6
+      ],
+      "winning_exits": 154,
+      "winning_fraction": 0.493589743589744,
+      "status": "ok",
+      "sha256": "72c118db27c5712f4ec3f80f67b5227aeda152662b7590099fd4a6f824b8dd4a",
+      "geometry_sha256": "86bf7dad383f2d51003657d53452158d041880a16ff930ae8085ee24e57bc0b2"
+    },
+    {
+      "attempts": 2,
+      "legal_exits": 187,
+      "positions": 61,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41011,
+      "solution": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        7,
+        1
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          7,
+          1
+        ],
+        "3": [
+          3,
+          2,
+          4,
+          5,
+          6,
+          8,
+          7,
+          1
+        ],
+        "4": [
+          4,
+          2,
+          3,
+          5,
+          6,
+          8,
+          7,
+          1
+        ]
+      },
+      "start_safe": [
+        2,
+        3,
+        4
+      ],
+      "start_unsafe": [
+        5
+      ],
+      "winning_exits": 87,
+      "winning_fraction": 0.46524064171123,
+      "status": "ok",
+      "sha256": "8d15d12a0070ba1645c2c484d0b0ef5063411f290789a38e79ac795f72cbcd1f",
+      "geometry_sha256": "28fe8488cc55a455f42a2d4ef44f45bf6f697d2d6eb05f0d0a2c0735c0ba513f"
+    },
+    {
+      "attempts": 3,
+      "legal_exits": 52,
+      "positions": 20,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 2
+      },
+      "seed": 41012,
+      "solution": [
+        3,
+        4,
+        8,
+        6,
+        2,
+        5,
+        1,
+        7
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        3,
+        4,
+        5
+      ],
+      "start_paths": {
+        "3": [
+          3,
+          4,
+          8,
+          6,
+          2,
+          5,
+          1,
+          7
+        ],
+        "4": [
+          4,
+          3,
+          8,
+          6,
+          2,
+          5,
+          1,
+          7
+        ]
+      },
+      "start_safe": [
+        3,
+        4
+      ],
+      "start_unsafe": [
+        5
+      ],
+      "winning_exits": 24,
+      "winning_fraction": 0.461538461538462,
+      "status": "ok",
+      "sha256": "02957541e2b7e912362328150607ecfe1e98095104a2d4b366b11990211799f3",
+      "geometry_sha256": "bdd87d509e21cee414b264c3e601f54b9ddb315330162694a60c08648c56d158"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 444,
+      "positions": 128,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41013,
+      "solution": [
+        1,
+        4,
+        6,
+        3,
+        2,
+        7,
+        8,
+        5
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          7,
+          8,
+          5
+        ],
+        "3": [
+          3,
+          4,
+          6,
+          1,
+          2,
+          7,
+          8,
+          5
+        ],
+        "4": [
+          4,
+          1,
+          6,
+          3,
+          2,
+          7,
+          8,
+          5
+        ],
+        "6": [
+          6,
+          1,
+          4,
+          3,
+          2,
+          7,
+          8,
+          5
+        ],
+        "7": [
+          7,
+          4,
+          6,
+          3,
+          1,
+          2,
+          8,
+          5
+        ],
+        "8": [
+          8,
+          1,
+          6,
+          3,
+          4,
+          2,
+          7,
+          5
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "start_unsafe": [
+        2
+      ],
+      "winning_exits": 230,
+      "winning_fraction": 0.518018018018018,
+      "status": "ok",
+      "sha256": "fe7fa1a0c567216342092804badd30f888639ac8c93356f6c6951380ba8a88be",
+      "geometry_sha256": "3731735b73f42a241183c12841488ec87d68a5f71b9e79f8a89c9410d74421f5"
+    },
+    {
+      "attempts": 2,
+      "legal_exits": 633,
+      "positions": 209,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41014,
+      "solution": [
+        2,
+        4,
+        5,
+        6,
+        3,
+        7,
+        8,
+        1
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          4,
+          5,
+          6,
+          3,
+          7,
+          8,
+          1
+        ],
+        "4": [
+          4,
+          2,
+          5,
+          6,
+          3,
+          7,
+          8,
+          1
+        ],
+        "5": [
+          5,
+          2,
+          4,
+          6,
+          3,
+          7,
+          8,
+          1
+        ],
+        "6": [
+          6,
+          2,
+          4,
+          5,
+          3,
+          7,
+          8,
+          1
+        ],
+        "7": [
+          7,
+          2,
+          4,
+          5,
+          6,
+          3,
+          8,
+          1
+        ],
+        "8": [
+          8,
+          2,
+          5,
+          6,
+          3,
+          7,
+          1,
+          4
+        ]
+      },
+      "start_safe": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 367,
+      "winning_fraction": 0.579778830963665,
+      "status": "ok",
+      "sha256": "3a0779f5001300362610582b87d51f0ee23501cc9c6db8ae0430272e1febabc6",
+      "geometry_sha256": "6b0383fad59d061264da83ad93e541a611b9d8f0f9ccc30e8673f9183f6729d7"
+    },
+    {
+      "attempts": 3,
+      "legal_exits": 505,
+      "positions": 158,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 2
+      },
+      "seed": 41015,
+      "solution": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        2,
+        7
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          8,
+          2,
+          7
+        ],
+        "3": [
+          3,
+          1,
+          4,
+          5,
+          6,
+          8,
+          2,
+          7
+        ],
+        "4": [
+          4,
+          1,
+          3,
+          5,
+          6,
+          8,
+          2,
+          7
+        ],
+        "5": [
+          5,
+          1,
+          3,
+          4,
+          6,
+          8,
+          2,
+          7
+        ],
+        "6": [
+          6,
+          1,
+          3,
+          4,
+          5,
+          8,
+          2,
+          7
+        ],
+        "7": [
+          7,
+          1,
+          3,
+          4,
+          5,
+          8,
+          6,
+          2
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start_unsafe": [],
+      "winning_exits": 307,
+      "winning_fraction": 0.607920792079208,
+      "status": "ok",
+      "sha256": "0a6da85edc49f3beae11df09f223c5fa71d1c5e78bcece33839fe9ccfa27a282",
+      "geometry_sha256": "6a03ed66e304cafa05d5c0f90e29f9a0c82dd4077194c22757241a040496caca"
+    },
+    {
+      "attempts": 2,
+      "legal_exits": 595,
+      "positions": 183,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41016,
+      "solution": [
+        1,
+        2,
+        3,
+        8,
+        4,
+        5,
+        7,
+        6
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          3,
+          8,
+          4,
+          5,
+          7,
+          6
+        ],
+        "2": [
+          2,
+          1,
+          3,
+          8,
+          4,
+          5,
+          7,
+          6
+        ],
+        "3": [
+          3,
+          1,
+          2,
+          8,
+          4,
+          5,
+          7,
+          6
+        ],
+        "4": [
+          4,
+          1,
+          8,
+          3,
+          2,
+          5,
+          7,
+          6
+        ],
+        "7": [
+          7,
+          1,
+          2,
+          3,
+          8,
+          4,
+          5,
+          6
+        ],
+        "8": [
+          8,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          6
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 317,
+      "winning_fraction": 0.532773109243697,
+      "status": "ok",
+      "sha256": "d0c7340024cf3191f1e919a5f48a028f9e7d7160a29e4540545359daeb2d0441",
+      "geometry_sha256": "9f9d368ff14257e3ad310341c4f95fc0bbd91045d5af3d9d048572560833231e"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 191,
+      "positions": 65,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41017,
+      "solution": [
+        2,
+        3,
+        4,
+        5,
+        1,
+        7,
+        6,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          3,
+          4,
+          5,
+          1,
+          7,
+          6,
+          8
+        ],
+        "3": [
+          3,
+          2,
+          4,
+          5,
+          1,
+          7,
+          6,
+          8
+        ],
+        "7": [
+          7,
+          2,
+          3,
+          4,
+          1,
+          5,
+          6,
+          8
+        ]
+      },
+      "start_safe": [
+        2,
+        3,
+        7
+      ],
+      "start_unsafe": [
+        8
+      ],
+      "winning_exits": 123,
+      "winning_fraction": 0.643979057591623,
+      "status": "ok",
+      "sha256": "3bf7bdf3a3789c6d2802eb2f744120a22ee3a2599a4190c178bd412e0af15292",
+      "geometry_sha256": "f68759331a90d7729ea6dcb723ef1e10df7803bf53cb541d0ab21c5d14e0a67b"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 103,
+      "positions": 31,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41018,
+      "solution": [
+        1,
+        4,
+        5,
+        3,
+        8,
+        7,
+        6,
+        2
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          4,
+          5,
+          3,
+          8,
+          7,
+          6,
+          2
+        ],
+        "4": [
+          4,
+          1,
+          5,
+          3,
+          8,
+          7,
+          6,
+          2
+        ],
+        "8": [
+          8,
+          1,
+          4,
+          5,
+          3,
+          7,
+          6,
+          2
+        ]
+      },
+      "start_safe": [
+        1,
+        4,
+        8
+      ],
+      "start_unsafe": [
+        2
+      ],
+      "winning_exits": 48,
+      "winning_fraction": 0.466019417475728,
+      "status": "ok",
+      "sha256": "9e39d42aae59278b9488ed85703ba2227d7a0e9508f56b8fd2e7c87e29e2f543",
+      "geometry_sha256": "c4db1a878d2c19847ab6c2bf624b2dcccb9707ce5662d7696af55da56a9013b5"
+    },
+    {
+      "attempts": 5,
+      "legal_exits": 274,
+      "positions": 77,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 4
+      },
+      "seed": 41019,
+      "solution": [
+        1,
+        2,
+        6,
+        5,
+        3,
+        8,
+        4,
+        7
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          6,
+          5,
+          3,
+          8,
+          4,
+          7
+        ],
+        "2": [
+          2,
+          1,
+          6,
+          5,
+          3,
+          8,
+          4,
+          7
+        ],
+        "6": [
+          6,
+          1,
+          2,
+          5,
+          3,
+          8,
+          4,
+          7
+        ],
+        "7": [
+          7,
+          1,
+          2,
+          6,
+          5,
+          3,
+          8,
+          4
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "start_unsafe": [
+        4,
+        8
+      ],
+      "winning_exits": 128,
+      "winning_fraction": 0.467153284671533,
+      "status": "ok",
+      "sha256": "cb3c54bcf9e2fb71ac934cba70b20203dc5e04db1b3d70d6750333cb36d02025",
+      "geometry_sha256": "c44ed67e2b5715f2fdd5b76f5ee72486cb706e88174ff90dea5949b77f27a91a"
+    },
+    {
+      "attempts": 2,
+      "legal_exits": 1382,
+      "positions": 346,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41020,
+      "solution": [
+        1,
+        2,
+        3,
+        5,
+        4,
+        6,
+        7,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          3,
+          5,
+          4,
+          6,
+          7,
+          8
+        ],
+        "2": [
+          2,
+          1,
+          3,
+          5,
+          4,
+          6,
+          7,
+          8
+        ],
+        "3": [
+          3,
+          1,
+          2,
+          5,
+          4,
+          6,
+          7,
+          8
+        ],
+        "4": [
+          4,
+          1,
+          2,
+          5,
+          3,
+          6,
+          7,
+          8
+        ],
+        "5": [
+          5,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "6": [
+          6,
+          1,
+          2,
+          3,
+          5,
+          4,
+          7,
+          8
+        ],
+        "7": [
+          7,
+          1,
+          2,
+          5,
+          3,
+          6,
+          8,
+          4
+        ],
+        "8": [
+          8,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 826,
+      "winning_fraction": 0.597684515195369,
+      "status": "ok",
+      "sha256": "da8d5fdb3927a51e8291c5f16ca9dc46663378436878281c6c604fb5bc889ef2",
+      "geometry_sha256": "4b4d4474ff91f7545ceca844aeaee6e50c3b2facb8325c20909653b2749b344e"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 1009,
+      "positions": 309,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41021,
+      "solution": [
+        1,
+        2,
+        3,
+        6,
+        4,
+        5,
+        7,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          3,
+          6,
+          4,
+          5,
+          7,
+          8
+        ],
+        "2": [
+          2,
+          1,
+          3,
+          6,
+          4,
+          5,
+          7,
+          8
+        ],
+        "3": [
+          3,
+          1,
+          2,
+          6,
+          4,
+          5,
+          7,
+          8
+        ],
+        "4": [
+          4,
+          1,
+          2,
+          6,
+          3,
+          5,
+          7,
+          8
+        ],
+        "5": [
+          5,
+          1,
+          2,
+          6,
+          4,
+          7,
+          8,
+          3
+        ],
+        "7": [
+          7,
+          1,
+          2,
+          6,
+          3,
+          4,
+          5,
+          8
+        ],
+        "8": [
+          8,
+          2,
+          3,
+          4,
+          5,
+          1,
+          7,
+          6
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 549,
+      "winning_fraction": 0.54410307234886,
+      "status": "ok",
+      "sha256": "51c2d973a9ca3ca4727634ee37eb7a74bca7b2be2ddd3406355327f5c364946c",
+      "geometry_sha256": "d37dc82cd61fcfca285816aa51b10a49a8c03cb397ede7371009f8e3834c36a1"
+    },
+    {
+      "attempts": 8,
+      "legal_exits": 174,
+      "positions": 64,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 7
+      },
+      "seed": 41022,
+      "solution": [
+        2,
+        3,
+        7,
+        6,
+        4,
+        8,
+        1,
+        5
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          3,
+          7,
+          6,
+          4,
+          8,
+          1,
+          5
+        ],
+        "3": [
+          3,
+          2,
+          7,
+          6,
+          4,
+          8,
+          1,
+          5
+        ],
+        "7": [
+          7,
+          2,
+          3,
+          6,
+          4,
+          8,
+          1,
+          5
+        ],
+        "8": [
+          8,
+          2,
+          7,
+          6,
+          3,
+          4,
+          1,
+          5
+        ]
+      },
+      "start_safe": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 117,
+      "winning_fraction": 0.672413793103448,
+      "status": "ok",
+      "sha256": "08fc1d1a2bb52afb3e98c5462c070379d6182c954bad13b88831db38e2ea157d",
+      "geometry_sha256": "b3a7376eac354871ef1334ed115f29ca7c32c322df49b890f16a671354eb6be9"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 53,
+      "positions": 32,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41023,
+      "solution": [
+        3,
+        4,
+        1,
+        7,
+        5,
+        2,
+        6,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        3,
+        6,
+        7
+      ],
+      "start_paths": {
+        "3": [
+          3,
+          4,
+          1,
+          7,
+          5,
+          2,
+          6,
+          8
+        ],
+        "6": [
+          6,
+          3,
+          4,
+          7,
+          1,
+          5,
+          2,
+          8
+        ],
+        "7": [
+          7,
+          3,
+          4,
+          1,
+          5,
+          2,
+          6,
+          8
+        ]
+      },
+      "start_safe": [
+        3,
+        6,
+        7
+      ],
+      "start_unsafe": [],
+      "winning_exits": 49,
+      "winning_fraction": 0.924528301886792,
+      "status": "ok",
+      "sha256": "5e54c1842af2201f7ddde488f9551dee9a4056abe6bb496ad5f6265ef51c344c",
+      "geometry_sha256": "e80e992a09ecaa5a4f18ca318ce8476ede956916aff7ac9278bcef29161eb4ce"
+    },
+    {
+      "attempts": 12,
+      "legal_exits": 118,
+      "positions": 50,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 11
+      },
+      "seed": 41024,
+      "solution": [
+        2,
+        7,
+        8,
+        3,
+        4,
+        5,
+        6,
+        1
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        4,
+        6,
+        7
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          7,
+          8,
+          3,
+          4,
+          5,
+          6,
+          1
+        ],
+        "6": [
+          6,
+          7,
+          2,
+          8,
+          3,
+          4,
+          5,
+          1
+        ],
+        "7": [
+          7,
+          2,
+          8,
+          3,
+          4,
+          5,
+          6,
+          1
+        ]
+      },
+      "start_safe": [
+        2,
+        6,
+        7
+      ],
+      "start_unsafe": [
+        4
+      ],
+      "winning_exits": 71,
+      "winning_fraction": 0.601694915254237,
+      "status": "ok",
+      "sha256": "e48823a52e57e36ac27b34eb3b92be3c4961aa01d19c5d75ee0faae1142da5df",
+      "geometry_sha256": "6043a7d2d1e8e1f3678df567b335cc854d7a34e4a607f7a9d9088bcb42215af9"
+    },
+    {
+      "attempts": 3,
+      "legal_exits": 221,
+      "positions": 87,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 2
+      },
+      "seed": 41025,
+      "solution": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        4,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        6
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          4,
+          8
+        ],
+        "2": [
+          2,
+          1,
+          3,
+          5,
+          6,
+          7,
+          4,
+          8
+        ],
+        "6": [
+          6,
+          1,
+          2,
+          3,
+          5,
+          7,
+          4,
+          8
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        6
+      ],
+      "start_unsafe": [],
+      "winning_exits": 171,
+      "winning_fraction": 0.773755656108597,
+      "status": "ok",
+      "sha256": "03f4025dcbc15ea6277c6d035a697ef5e1e6fa8e02c02bbfe9c83285a7c91637",
+      "geometry_sha256": "a7a74f6551dc5de10409a78f641b56bc69eaffbc57f91d962d1502c2c8948471"
+    },
+    {
+      "attempts": 2,
+      "legal_exits": 367,
+      "positions": 136,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41026,
+      "solution": [
+        1,
+        2,
+        3,
+        5,
+        4,
+        6,
+        8,
+        7
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          3,
+          5,
+          4,
+          6,
+          8,
+          7
+        ],
+        "2": [
+          2,
+          1,
+          3,
+          5,
+          4,
+          6,
+          8,
+          7
+        ],
+        "4": [
+          4,
+          1,
+          2,
+          5,
+          3,
+          6,
+          8,
+          7
+        ],
+        "5": [
+          5,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          7
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "start_unsafe": [],
+      "winning_exits": 241,
+      "winning_fraction": 0.656675749318801,
+      "status": "ok",
+      "sha256": "77166fb6669967992cafd6da5da37cbfa3bffe165a99302f9a83ffacb29ed4c5",
+      "geometry_sha256": "99ec67a9ab866fee63fe5abc874bbad37117c0f9d1ace82f5f7a8b3784306f63"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 220,
+      "positions": 73,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41027,
+      "solution": [
+        1,
+        5,
+        7,
+        8,
+        3,
+        4,
+        2,
+        6
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          5,
+          7,
+          8,
+          3,
+          4,
+          2,
+          6
+        ],
+        "3": [
+          3,
+          5,
+          7,
+          8,
+          1,
+          4,
+          2,
+          6
+        ],
+        "5": [
+          5,
+          1,
+          7,
+          8,
+          3,
+          4,
+          2,
+          6
+        ],
+        "7": [
+          7,
+          1,
+          5,
+          8,
+          3,
+          4,
+          2,
+          6
+        ],
+        "8": [
+          8,
+          3,
+          5,
+          7,
+          1,
+          4,
+          2,
+          6
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        5,
+        7,
+        8
+      ],
+      "start_unsafe": [
+        2
+      ],
+      "winning_exits": 106,
+      "winning_fraction": 0.481818181818182,
+      "status": "ok",
+      "sha256": "97fb10a53107a84db86cb03dd2d27b7add6a2d7a1b08db78059357b03cae0deb",
+      "geometry_sha256": "ea4e52bc8c535babca29025605460fffb1cf5142bdd5f5cfd8ff2a3fe46286c8"
+    },
+    {
+      "attempts": 7,
+      "legal_exits": 227,
+      "positions": 80,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 6
+      },
+      "seed": 41028,
+      "solution": [
+        3,
+        5,
+        1,
+        2,
+        6,
+        7,
+        4,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start_paths": {
+        "3": [
+          3,
+          5,
+          1,
+          2,
+          6,
+          7,
+          4,
+          8
+        ],
+        "5": [
+          5,
+          1,
+          3,
+          2,
+          6,
+          7,
+          4,
+          8
+        ],
+        "7": [
+          7,
+          5,
+          1,
+          2,
+          3,
+          6,
+          4,
+          8
+        ]
+      },
+      "start_safe": [
+        3,
+        5,
+        7
+      ],
+      "start_unsafe": [
+        4,
+        6
+      ],
+      "winning_exits": 108,
+      "winning_fraction": 0.475770925110132,
+      "status": "ok",
+      "sha256": "e2ef55e862960cbaeedffe56846732fe224ff58daf324b2672c07f37592bafbd",
+      "geometry_sha256": "80fd2e992dd584dfa8c7537eb1f6a54440502d480dc8384e1f88957ffa3655a7"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 566,
+      "positions": 171,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41029,
+      "solution": [
+        1,
+        4,
+        6,
+        2,
+        3,
+        5,
+        8,
+        7
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          4,
+          6,
+          2,
+          3,
+          5,
+          8,
+          7
+        ],
+        "3": [
+          3,
+          4,
+          7,
+          1,
+          5,
+          8,
+          6,
+          2
+        ],
+        "4": [
+          4,
+          1,
+          6,
+          2,
+          3,
+          5,
+          8,
+          7
+        ],
+        "5": [
+          5,
+          4,
+          7,
+          3,
+          1,
+          8,
+          6,
+          2
+        ],
+        "6": [
+          6,
+          1,
+          4,
+          2,
+          3,
+          5,
+          8,
+          7
+        ],
+        "7": [
+          7,
+          3,
+          4,
+          1,
+          5,
+          8,
+          6,
+          2
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start_unsafe": [],
+      "winning_exits": 312,
+      "winning_fraction": 0.551236749116608,
+      "status": "ok",
+      "sha256": "a193fb22ff93934d50fa2de28f45e0f1543097e99968a7ca7cb474a1008dc904",
+      "geometry_sha256": "55737fe63ce9a40974556fcfcc7315c4445f04d2e537921fd13353bb15706e93"
+    },
+    {
+      "attempts": 3,
+      "legal_exits": 447,
+      "positions": 132,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 2
+      },
+      "seed": 41030,
+      "solution": [
+        3,
+        4,
+        7,
+        1,
+        5,
+        2,
+        8,
+        6
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "start_paths": {
+        "3": [
+          3,
+          4,
+          7,
+          1,
+          5,
+          2,
+          8,
+          6
+        ],
+        "4": [
+          4,
+          3,
+          7,
+          1,
+          5,
+          2,
+          8,
+          6
+        ],
+        "5": [
+          5,
+          3,
+          7,
+          4,
+          1,
+          2,
+          8,
+          6
+        ],
+        "7": [
+          7,
+          3,
+          4,
+          1,
+          5,
+          2,
+          8,
+          6
+        ],
+        "8": [
+          8,
+          3,
+          7,
+          4,
+          1,
+          2,
+          5,
+          6
+        ]
+      },
+      "start_safe": [
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "start_unsafe": [
+        2
+      ],
+      "winning_exits": 191,
+      "winning_fraction": 0.427293064876958,
+      "status": "ok",
+      "sha256": "985d09bc27cd0c2414aa47d5076f51e4b8bb233c82090b0310ea2d7a8d2d5234",
+      "geometry_sha256": "ca20f54e7ce755b2237f6396181e518b9ae79a1c4c65e261f54487f8bb2b5f1e"
+    },
+    {
+      "attempts": 4,
+      "legal_exits": 141,
+      "positions": 56,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 3
+      },
+      "seed": 41031,
+      "solution": [
+        1,
+        4,
+        6,
+        3,
+        7,
+        8,
+        5,
+        2
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        4,
+        6
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          4,
+          6,
+          3,
+          7,
+          8,
+          5,
+          2
+        ],
+        "4": [
+          4,
+          1,
+          6,
+          3,
+          7,
+          8,
+          5,
+          2
+        ],
+        "6": [
+          6,
+          1,
+          3,
+          4,
+          7,
+          8,
+          5,
+          2
+        ]
+      },
+      "start_safe": [
+        1,
+        4,
+        6
+      ],
+      "start_unsafe": [],
+      "winning_exits": 74,
+      "winning_fraction": 0.524822695035461,
+      "status": "ok",
+      "sha256": "1844d7b39a308a20aecc4f04ea75cdd6926eec75d53bee8c7411795a307bbdb9",
+      "geometry_sha256": "6137cdc5274914acc2831c26840e1f194e6c1dbf40c471ea870852953dcbcab3"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 126,
+      "positions": 50,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41032,
+      "solution": [
+        1,
+        3,
+        4,
+        8,
+        6,
+        2,
+        7,
+        5
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        5,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          3,
+          4,
+          8,
+          6,
+          2,
+          7,
+          5
+        ],
+        "5": [
+          5,
+          1,
+          3,
+          8,
+          6,
+          2,
+          7,
+          4
+        ],
+        "8": [
+          8,
+          1,
+          3,
+          4,
+          6,
+          2,
+          7,
+          5
+        ]
+      },
+      "start_safe": [
+        1,
+        5,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 64,
+      "winning_fraction": 0.507936507936508,
+      "status": "ok",
+      "sha256": "42c66af677ee4d6411e4f49a011358d2691ce349082df3cde0c4a4fa587ee16e",
+      "geometry_sha256": "5c87943ba6bd2fcd98145ea811c028e29378b0b9808baf9e51a8367c3c6e6e3a"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 67,
+      "positions": 29,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41033,
+      "solution": [
+        7,
+        1,
+        4,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "7": [
+          7,
+          1,
+          4,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "8": [
+          8,
+          7,
+          4,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "start_safe": [
+        7,
+        8
+      ],
+      "start_unsafe": [
+        6
+      ],
+      "winning_exits": 43,
+      "winning_fraction": 0.641791044776119,
+      "status": "ok",
+      "sha256": "20ff5a88a84b84456cda4bde1ee3931c8e495037d2d1c1af0718ee7e571bca8d",
+      "geometry_sha256": "07352de761030f913e13f240757357a804ad67c8a8d825decf487919b6bd57ec"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 48,
+      "positions": 21,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41034,
+      "solution": [
+        2,
+        5,
+        6,
+        1,
+        4,
+        8,
+        3,
+        7
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        5
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          5,
+          6,
+          1,
+          4,
+          8,
+          3,
+          7
+        ],
+        "5": [
+          5,
+          2,
+          6,
+          1,
+          4,
+          8,
+          3,
+          7
+        ]
+      },
+      "start_safe": [
+        2,
+        5
+      ],
+      "start_unsafe": [
+        1
+      ],
+      "winning_exits": 23,
+      "winning_fraction": 0.479166666666667,
+      "status": "ok",
+      "sha256": "4adcb231cfec86bb81dbde77a4be5caf62c5e127071ce379d6c6aaefd0b264bd",
+      "geometry_sha256": "cb8f7cfee33f36150409a12fce4ba3e6932adfd5df2383e2b95cadfa4c829a11"
+    },
+    {
+      "attempts": 4,
+      "legal_exits": 306,
+      "positions": 104,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 3
+      },
+      "seed": 41035,
+      "solution": [
+        1,
+        3,
+        4,
+        5,
+        2,
+        6,
+        7,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          3,
+          4,
+          5,
+          2,
+          6,
+          7,
+          8
+        ],
+        "3": [
+          3,
+          1,
+          4,
+          5,
+          2,
+          6,
+          7,
+          8
+        ],
+        "4": [
+          4,
+          1,
+          3,
+          5,
+          2,
+          6,
+          7,
+          8
+        ],
+        "6": [
+          6,
+          1,
+          3,
+          4,
+          2,
+          5,
+          7,
+          8
+        ],
+        "8": [
+          8,
+          3,
+          4,
+          1,
+          5,
+          6,
+          2,
+          7
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        4,
+        6,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 178,
+      "winning_fraction": 0.581699346405229,
+      "status": "ok",
+      "sha256": "dffe6e2631cdcc206a5fab9cc15804a61206f2375195479e39ce38deebb8261a",
+      "geometry_sha256": "d87ba5a848d3818a1c5a4f239fbab7580516f5f03c7010e933ff6e5e7e7df0ab"
+    },
+    {
+      "attempts": 2,
+      "legal_exits": 132,
+      "positions": 46,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41036,
+      "solution": [
+        1,
+        7,
+        2,
+        4,
+        6,
+        3,
+        5,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          7,
+          2,
+          4,
+          6,
+          3,
+          5,
+          8
+        ],
+        "2": [
+          2,
+          7,
+          4,
+          1,
+          6,
+          3,
+          5,
+          8
+        ],
+        "6": [
+          6,
+          7,
+          2,
+          4,
+          3,
+          1,
+          5,
+          8
+        ],
+        "7": [
+          7,
+          1,
+          2,
+          4,
+          6,
+          3,
+          5,
+          8
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "start_unsafe": [
+        5
+      ],
+      "winning_exits": 65,
+      "winning_fraction": 0.492424242424242,
+      "status": "ok",
+      "sha256": "717fdbaf27e931bcc88b8fa327c745b6e8e3466005721faa473fa444a28250a7",
+      "geometry_sha256": "1b9c72630a4e27ea6604a342a0fa21208ea31b843f274db2c8aa1012d4594da2"
+    }
+  ],
+  "stress": [
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41001,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41002,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 49,
+      "positions": 26,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41003,
+      "solution": [
+        2,
+        4,
+        8,
+        1,
+        3,
+        5,
+        7,
+        6
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        4,
+        8
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          4,
+          8,
+          1,
+          3,
+          5,
+          7,
+          6
+        ],
+        "4": [
+          4,
+          2,
+          8,
+          1,
+          3,
+          5,
+          7,
+          6
+        ]
+      },
+      "start_safe": [
+        2,
+        4
+      ],
+      "start_unsafe": [
+        3,
+        8
+      ],
+      "winning_exits": 34,
+      "winning_fraction": 0.693877551020408,
+      "status": "ok",
+      "sha256": "79b077e86e7c48a9d588e945dd740ea02625cea77b259a180de1eea44323f5cd",
+      "geometry_sha256": "702d40224b8723111cabd310807a44de1db37e1b6789d2471dbda3ce8ceaf848"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41004,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41005,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 49,
+      "positions": 24,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41006,
+      "solution": [
+        8,
+        5,
+        1,
+        2,
+        7,
+        6,
+        3,
+        4
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "start_paths": {
+        "8": [
+          8,
+          5,
+          1,
+          2,
+          7,
+          6,
+          3,
+          4
+        ]
+      },
+      "start_safe": [
+        8
+      ],
+      "start_unsafe": [
+        2,
+        3,
+        7
+      ],
+      "winning_exits": 35,
+      "winning_fraction": 0.714285714285714,
+      "status": "ok",
+      "sha256": "409343532f6514c5a78785150b9bd1a89a9814867c4935c6b07b1e302d0de368",
+      "geometry_sha256": "3283480f4ea88043db2e99442e58465093bf25b5672ea1b1bd89bef9f9f39579"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41007,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 98,
+      "positions": 39,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41008,
+      "solution": [
+        4,
+        5,
+        2,
+        7,
+        6,
+        3,
+        8,
+        1
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        4,
+        5,
+        6
+      ],
+      "start_paths": {
+        "4": [
+          4,
+          5,
+          2,
+          7,
+          6,
+          3,
+          8,
+          1
+        ],
+        "5": [
+          5,
+          2,
+          4,
+          7,
+          6,
+          3,
+          8,
+          1
+        ],
+        "6": [
+          6,
+          5,
+          2,
+          7,
+          3,
+          4,
+          8,
+          1
+        ]
+      },
+      "start_safe": [
+        4,
+        5,
+        6
+      ],
+      "start_unsafe": [],
+      "winning_exits": 50,
+      "winning_fraction": 0.510204081632653,
+      "status": "ok",
+      "sha256": "101798e3c0b19ee14765f953788149ef26e29cb685b70a7920ecb899e0324cd1",
+      "geometry_sha256": "305d86427c669c31145c446514ddd3112cca700d1b0382f1ff48744efdd6829f"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41009,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41010,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41011,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41012,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 444,
+      "positions": 128,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41013,
+      "solution": [
+        1,
+        4,
+        6,
+        3,
+        2,
+        7,
+        8,
+        5
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          4,
+          6,
+          3,
+          2,
+          7,
+          8,
+          5
+        ],
+        "3": [
+          3,
+          4,
+          6,
+          1,
+          2,
+          7,
+          8,
+          5
+        ],
+        "4": [
+          4,
+          1,
+          6,
+          3,
+          2,
+          7,
+          8,
+          5
+        ],
+        "6": [
+          6,
+          1,
+          4,
+          3,
+          2,
+          7,
+          8,
+          5
+        ],
+        "7": [
+          7,
+          4,
+          6,
+          3,
+          1,
+          2,
+          8,
+          5
+        ],
+        "8": [
+          8,
+          1,
+          6,
+          3,
+          4,
+          2,
+          7,
+          5
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "start_unsafe": [
+        2
+      ],
+      "winning_exits": 230,
+      "winning_fraction": 0.518018018018018,
+      "status": "ok",
+      "sha256": "fe7fa1a0c567216342092804badd30f888639ac8c93356f6c6951380ba8a88be",
+      "geometry_sha256": "3731735b73f42a241183c12841488ec87d68a5f71b9e79f8a89c9410d74421f5"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41014,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41015,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41016,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 191,
+      "positions": 65,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41017,
+      "solution": [
+        2,
+        3,
+        4,
+        5,
+        1,
+        7,
+        6,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          3,
+          4,
+          5,
+          1,
+          7,
+          6,
+          8
+        ],
+        "3": [
+          3,
+          2,
+          4,
+          5,
+          1,
+          7,
+          6,
+          8
+        ],
+        "7": [
+          7,
+          2,
+          3,
+          4,
+          1,
+          5,
+          6,
+          8
+        ]
+      },
+      "start_safe": [
+        2,
+        3,
+        7
+      ],
+      "start_unsafe": [
+        8
+      ],
+      "winning_exits": 123,
+      "winning_fraction": 0.643979057591623,
+      "status": "ok",
+      "sha256": "3bf7bdf3a3789c6d2802eb2f744120a22ee3a2599a4190c178bd412e0af15292",
+      "geometry_sha256": "f68759331a90d7729ea6dcb723ef1e10df7803bf53cb541d0ab21c5d14e0a67b"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 103,
+      "positions": 31,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41018,
+      "solution": [
+        1,
+        4,
+        5,
+        3,
+        8,
+        7,
+        6,
+        2
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          4,
+          5,
+          3,
+          8,
+          7,
+          6,
+          2
+        ],
+        "4": [
+          4,
+          1,
+          5,
+          3,
+          8,
+          7,
+          6,
+          2
+        ],
+        "8": [
+          8,
+          1,
+          4,
+          5,
+          3,
+          7,
+          6,
+          2
+        ]
+      },
+      "start_safe": [
+        1,
+        4,
+        8
+      ],
+      "start_unsafe": [
+        2
+      ],
+      "winning_exits": 48,
+      "winning_fraction": 0.466019417475728,
+      "status": "ok",
+      "sha256": "9e39d42aae59278b9488ed85703ba2227d7a0e9508f56b8fd2e7c87e29e2f543",
+      "geometry_sha256": "c4db1a878d2c19847ab6c2bf624b2dcccb9707ce5662d7696af55da56a9013b5"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41019,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41020,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 1009,
+      "positions": 309,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41021,
+      "solution": [
+        1,
+        2,
+        3,
+        6,
+        4,
+        5,
+        7,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          2,
+          3,
+          6,
+          4,
+          5,
+          7,
+          8
+        ],
+        "2": [
+          2,
+          1,
+          3,
+          6,
+          4,
+          5,
+          7,
+          8
+        ],
+        "3": [
+          3,
+          1,
+          2,
+          6,
+          4,
+          5,
+          7,
+          8
+        ],
+        "4": [
+          4,
+          1,
+          2,
+          6,
+          3,
+          5,
+          7,
+          8
+        ],
+        "5": [
+          5,
+          1,
+          2,
+          6,
+          4,
+          7,
+          8,
+          3
+        ],
+        "7": [
+          7,
+          1,
+          2,
+          6,
+          3,
+          4,
+          5,
+          8
+        ],
+        "8": [
+          8,
+          2,
+          3,
+          4,
+          5,
+          1,
+          7,
+          6
+        ]
+      },
+      "start_safe": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 549,
+      "winning_fraction": 0.54410307234886,
+      "status": "ok",
+      "sha256": "51c2d973a9ca3ca4727634ee37eb7a74bca7b2be2ddd3406355327f5c364946c",
+      "geometry_sha256": "d37dc82cd61fcfca285816aa51b10a49a8c03cb397ede7371009f8e3834c36a1"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41022,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 53,
+      "positions": 32,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41023,
+      "solution": [
+        3,
+        4,
+        1,
+        7,
+        5,
+        2,
+        6,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        3,
+        6,
+        7
+      ],
+      "start_paths": {
+        "3": [
+          3,
+          4,
+          1,
+          7,
+          5,
+          2,
+          6,
+          8
+        ],
+        "6": [
+          6,
+          3,
+          4,
+          7,
+          1,
+          5,
+          2,
+          8
+        ],
+        "7": [
+          7,
+          3,
+          4,
+          1,
+          5,
+          2,
+          6,
+          8
+        ]
+      },
+      "start_safe": [
+        3,
+        6,
+        7
+      ],
+      "start_unsafe": [],
+      "winning_exits": 49,
+      "winning_fraction": 0.924528301886792,
+      "status": "ok",
+      "sha256": "5e54c1842af2201f7ddde488f9551dee9a4056abe6bb496ad5f6265ef51c344c",
+      "geometry_sha256": "e80e992a09ecaa5a4f18ca318ce8476ede956916aff7ac9278bcef29161eb4ce"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41024,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41025,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41026,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 220,
+      "positions": 73,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41027,
+      "solution": [
+        1,
+        5,
+        7,
+        8,
+        3,
+        4,
+        2,
+        6
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          5,
+          7,
+          8,
+          3,
+          4,
+          2,
+          6
+        ],
+        "3": [
+          3,
+          5,
+          7,
+          8,
+          1,
+          4,
+          2,
+          6
+        ],
+        "5": [
+          5,
+          1,
+          7,
+          8,
+          3,
+          4,
+          2,
+          6
+        ],
+        "7": [
+          7,
+          1,
+          5,
+          8,
+          3,
+          4,
+          2,
+          6
+        ],
+        "8": [
+          8,
+          3,
+          5,
+          7,
+          1,
+          4,
+          2,
+          6
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        5,
+        7,
+        8
+      ],
+      "start_unsafe": [
+        2
+      ],
+      "winning_exits": 106,
+      "winning_fraction": 0.481818181818182,
+      "status": "ok",
+      "sha256": "97fb10a53107a84db86cb03dd2d27b7add6a2d7a1b08db78059357b03cae0deb",
+      "geometry_sha256": "ea4e52bc8c535babca29025605460fffb1cf5142bdd5f5cfd8ff2a3fe46286c8"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41028,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 566,
+      "positions": 171,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41029,
+      "solution": [
+        1,
+        4,
+        6,
+        2,
+        3,
+        5,
+        8,
+        7
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          4,
+          6,
+          2,
+          3,
+          5,
+          8,
+          7
+        ],
+        "3": [
+          3,
+          4,
+          7,
+          1,
+          5,
+          8,
+          6,
+          2
+        ],
+        "4": [
+          4,
+          1,
+          6,
+          2,
+          3,
+          5,
+          8,
+          7
+        ],
+        "5": [
+          5,
+          4,
+          7,
+          3,
+          1,
+          8,
+          6,
+          2
+        ],
+        "6": [
+          6,
+          1,
+          4,
+          2,
+          3,
+          5,
+          8,
+          7
+        ],
+        "7": [
+          7,
+          3,
+          4,
+          1,
+          5,
+          8,
+          6,
+          2
+        ]
+      },
+      "start_safe": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "start_unsafe": [],
+      "winning_exits": 312,
+      "winning_fraction": 0.551236749116608,
+      "status": "ok",
+      "sha256": "a193fb22ff93934d50fa2de28f45e0f1543097e99968a7ca7cb474a1008dc904",
+      "geometry_sha256": "55737fe63ce9a40974556fcfcc7315c4445f04d2e537921fd13353bb15706e93"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41030,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41031,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 126,
+      "positions": 50,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41032,
+      "solution": [
+        1,
+        3,
+        4,
+        8,
+        6,
+        2,
+        7,
+        5
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        5,
+        8
+      ],
+      "start_paths": {
+        "1": [
+          1,
+          3,
+          4,
+          8,
+          6,
+          2,
+          7,
+          5
+        ],
+        "5": [
+          5,
+          1,
+          3,
+          8,
+          6,
+          2,
+          7,
+          4
+        ],
+        "8": [
+          8,
+          1,
+          3,
+          4,
+          6,
+          2,
+          7,
+          5
+        ]
+      },
+      "start_safe": [
+        1,
+        5,
+        8
+      ],
+      "start_unsafe": [],
+      "winning_exits": 64,
+      "winning_fraction": 0.507936507936508,
+      "status": "ok",
+      "sha256": "42c66af677ee4d6411e4f49a011358d2691ce349082df3cde0c4a4fa587ee16e",
+      "geometry_sha256": "5c87943ba6bd2fcd98145ea811c028e29378b0b9808baf9e51a8367c3c6e6e3a"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 67,
+      "positions": 29,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41033,
+      "solution": [
+        7,
+        1,
+        4,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        6,
+        7,
+        8
+      ],
+      "start_paths": {
+        "7": [
+          7,
+          1,
+          4,
+          2,
+          3,
+          5,
+          6,
+          8
+        ],
+        "8": [
+          8,
+          7,
+          4,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "start_safe": [
+        7,
+        8
+      ],
+      "start_unsafe": [
+        6
+      ],
+      "winning_exits": 43,
+      "winning_fraction": 0.641791044776119,
+      "status": "ok",
+      "sha256": "20ff5a88a84b84456cda4bde1ee3931c8e495037d2d1c1af0718ee7e571bca8d",
+      "geometry_sha256": "07352de761030f913e13f240757357a804ad67c8a8d825decf487919b6bd57ec"
+    },
+    {
+      "attempts": 1,
+      "legal_exits": 48,
+      "positions": 21,
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 0
+      },
+      "seed": 41034,
+      "solution": [
+        2,
+        5,
+        6,
+        1,
+        4,
+        8,
+        3,
+        7
+      ],
+      "solution_length": 8,
+      "start_legal": [
+        1,
+        2,
+        5
+      ],
+      "start_paths": {
+        "2": [
+          2,
+          5,
+          6,
+          1,
+          4,
+          8,
+          3,
+          7
+        ],
+        "5": [
+          5,
+          2,
+          6,
+          1,
+          4,
+          8,
+          3,
+          7
+        ]
+      },
+      "start_safe": [
+        2,
+        5
+      ],
+      "start_unsafe": [
+        1
+      ],
+      "winning_exits": 23,
+      "winning_fraction": 0.479166666666667,
+      "status": "ok",
+      "sha256": "4adcb231cfec86bb81dbde77a4be5caf62c5e127071ce379d6c6aaefd0b264bd",
+      "geometry_sha256": "cb8f7cfee33f36150409a12fce4ba3e6932adfd5df2383e2b95cadfa4c829a11"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41035,
+      "status": "exhausted"
+    },
+    {
+      "attempts": 1,
+      "error": "Лимит попыток исчерпан (1): не размещены 0, без решения 1",
+      "rejected": {
+        "geometry": 0,
+        "unsolvable": 1
+      },
+      "seed": 41036,
+      "status": "exhausted"
+    }
+  ],
+  "repeated": [
+    41001,
+    41002,
+    41003,
+    41004
+  ],
+  "invalid": [
+    {
+      "parameters": {
+        "grid": [
+          3,
+          6
+        ]
+      },
+      "attempts": 0,
+      "error": "Парковка: ширина и высота должны быть от 4 до 8 клеток",
+      "seed": 41001,
+      "status": "unsupported"
+    },
+    {
+      "parameters": {
+        "colors": 5
+      },
+      "attempts": 0,
+      "error": "Поддерживается от 2 до 4 цветов",
+      "seed": 41001,
+      "status": "unsupported"
+    },
+    {
+      "parameters": {
+        "bays": 2
+      },
+      "attempts": 0,
+      "error": "У перрона должно быть от 3 до 7 мест",
+      "seed": 41001,
+      "status": "unsupported"
+    },
+    {
+      "parameters": {
+        "bays": 8
+      },
+      "attempts": 0,
+      "error": "У перрона должно быть от 3 до 7 мест",
+      "seed": 41001,
+      "status": "unsupported"
+    }
+  ]
+}

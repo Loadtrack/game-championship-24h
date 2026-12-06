@@ -1,0 +1,98 @@
+{
+  "bays": 3,
+  "buses": [
+    {
+      "capacity": 2,
+      "color": "green",
+      "direction": "right",
+      "rear": [
+        1,
+        5
+      ]
+    },
+    {
+      "capacity": 3,
+      "color": "plum",
+      "direction": "up",
+      "rear": [
+        5,
+        2
+      ]
+    },
+    {
+      "capacity": 1,
+      "color": "red",
+      "direction": "left",
+      "rear": [
+        2,
+        3
+      ]
+    },
+    {
+      "capacity": 1,
+      "color": "blue",
+      "direction": "down",
+      "rear": [
+        0,
+        1
+      ]
+    },
+    {
+      "capacity": 1,
+      "color": "red",
+      "direction": "up",
+      "rear": [
+        3,
+        5
+      ]
+    },
+    {
+      "capacity": 2,
+      "color": "green",
+      "direction": "right",
+      "rear": [
+        0,
+        4
+      ]
+    },
+    {
+      "capacity": 3,
+      "color": "plum",
+      "direction": "right",
+      "rear": [
+        4,
+        4
+      ]
+    },
+    {
+      "capacity": 1,
+      "color": "blue",
+      "direction": "up",
+      "rear": [
+        3,
+        1
+      ]
+    }
+  ],
+  "grid": [
+    6,
+    6
+  ],
+  "queue": [
+    "green",
+    "blue",
+    "plum",
+    "green",
+    "plum",
+    "red",
+    "green",
+    "plum",
+    "green",
+    "plum",
+    "plum",
+    "blue",
+    "red",
+    "plum"
+  ],
+  "title": "Пробный рейс · 41006"
+}
