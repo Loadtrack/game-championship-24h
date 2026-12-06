@@ -1,0 +1,14 @@
+{
+  "title": "Последнее кресло",
+  "grid": [6, 6],
+  "bays": 3,
+  "buses": [
+    {"color": "red", "rear": [0, 0], "direction": "right", "capacity": 2},
+    {"color": "blue", "rear": [5, 3], "direction": "down", "capacity": 2},
+    {"color": "green", "rear": [0, 1], "direction": "right", "capacity": 1},
+    {"color": "green", "rear": [5, 2], "direction": "left", "capacity": 2},
+    {"color": "blue", "rear": [3, 4], "direction": "up", "capacity": 1},
+    {"color": "plum", "rear": [0, 4], "direction": "right", "capacity": 1}
+  ],
+  "queue": ["red", "blue", "green", "red", "plum", "blue", "blue", "green", "green"]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Второй билет",
+  "grid": [6, 6],
+  "bays": 3,
+  "buses": [
+    {"color": "green", "rear": [0, 1], "direction": "down", "capacity": 2},
+    {"color": "plum", "rear": [4, 4], "direction": "left", "capacity": 2},
+    {"color": "red", "rear": [2, 0], "direction": "right", "capacity": 1},
+    {"color": "red", "rear": [4, 2], "direction": "up", "capacity": 2},
+    {"color": "blue", "rear": [3, 2], "direction": "left", "capacity": 1}
+  ],
+  "queue": ["green", "plum", "red", "red", "blue", "green", "plum", "red"]
+}

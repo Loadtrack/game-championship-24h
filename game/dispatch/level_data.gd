@@ -28,6 +28,8 @@ const CAMPAIGN := [
 	"res://levels/24-one-bay-two-shuttles.json",
 	"res://levels/25-two-red-tracks.json",
 	"res://levels/26-space-to-clear.json",
+	"res://levels/27-second-ticket.json",
+	"res://levels/28-one-seat-to-spare.json",
 ]
 const CITIES := [
 	{"title": "Приречный", "first": 0, "theme": "river"},
