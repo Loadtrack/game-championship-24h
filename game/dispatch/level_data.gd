@@ -16,6 +16,8 @@ const CAMPAIGN := [
 	"res://levels/12-shift-change.json",
 	"res://levels/13-ticket-relay.json",
 	"res://levels/14-paired-tickets.json",
+	"res://levels/15-early-dispatch.json",
+	"res://levels/16-two-exits.json",
 ]
 const CITIES := [
 	{"title": "Приречный", "first": 0},

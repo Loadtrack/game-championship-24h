@@ -55,9 +55,9 @@ func _test_blue_capacity() -> void:
 
 
 func _test_load() -> void:
-	var shift_index := DispatchLevel.CAMPAIGN.size() - 3
+	var shift_index := DispatchLevel.CAMPAIGN.find("res://levels/" + SHIFT)
 	if shift_index != 11:
-		_check(false, "В кампании ожидается 14 рейсов")
+		_check(false, "Пересменка должна остаться рейсом №12")
 		return
 	for spec in [["open", [], {}, false], ["started", [0, 1], {}, false],
 			["log", [0, 1, 2, 3, 4], {}, true], ["record", [], {SHIFT: 2}, true]]:

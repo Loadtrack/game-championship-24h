@@ -70,7 +70,6 @@ func _ready() -> void:
 	menu_hover.bg_color = Color("#345153")
 	menu_hover.set_corner_radius_all(5)
 	menu.add_theme_stylebox_override("hover", menu_hover)
-	menu.add_theme_constant_override("v_separation", 44)
 	for index in range(DispatchLevel.CAMPAIGN.size()):
 		var city: int = DispatchLevel.city_index(index)
 		var group: Dictionary = DispatchLevel.CITIES[city]
@@ -126,6 +125,12 @@ func _fit_page() -> void:
 
 
 func _layout() -> void:
+	# Keep the last row tappable on short phones without shrinking the text.
+	var menu: PopupMenu = $Routes.get_popup()
+	var rows := DispatchLevel.CAMPAIGN.size() + DispatchLevel.CITIES.size()
+	var separation := clampi(floori((size.y - 150.0) / rows) - 36, 28, 44)
+	if menu.get_theme_constant("v_separation") != separation:
+		menu.add_theme_constant_override("v_separation", separation)
 	var side := minf(size.x - 84, size.y - 655)
 	var board_center := Vector2(size.x * 0.5, 620 + (size.y - 645) * 0.5)
 	var grid := Vector2(route.layout.grid) if route else Vector2.ONE

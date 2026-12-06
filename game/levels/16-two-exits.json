@@ -1,0 +1,12 @@
+{
+  "title": "Два выезда",
+  "grid": [6, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "green", "rear": [3, 1], "direction": "up", "capacity": 2},
+    {"color": "plum", "rear": [4, 3], "direction": "down", "capacity": 2},
+    {"color": "red", "rear": [0, 1], "direction": "right", "capacity": 2},
+    {"color": "blue", "rear": [0, 3], "direction": "right", "capacity": 1}
+  ],
+  "queue": ["red", "red", "blue", "green", "plum", "green", "plum"]
+}
