@@ -641,7 +641,8 @@ func _dispatch(bus: int) -> void:
 
 func _layout_result_summary(finale: bool) -> void:
 	$Result/Cities.visible = finale
-	$Result/Cities.text = "Пройдены все %d авторских рейса" % DispatchLevel.CAMPAIGN.size()
+	var total := DispatchLevel.CAMPAIGN.size()
+	$Result/Cities.text = "Авторские рейсы: %d из %d" % [total, total]
 	$Result/Title.offset_top = 13 if finale else 22
 	$Result/Title.offset_bottom = 68 if finale else 81
 	$Result/Award.offset_top = 110 if finale else 80
