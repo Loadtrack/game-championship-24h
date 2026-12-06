@@ -70,6 +70,16 @@ offset_top = 116.0
 offset_bottom = 216.0
 text = "Отменить ход"
 
+[node name="HintCard" type="PanelContainer" parent="Dispatch"]
+visible = false
+mouse_filter = 2
+
+[node name="Explanation" type="Label" parent="Dispatch/HintCard"]
+mouse_filter = 2
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="Result" type="Panel" parent="Dispatch"]
 visible = false
 

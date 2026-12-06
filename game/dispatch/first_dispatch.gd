@@ -1,5 +1,6 @@
 extends Control
 
+const HintExplanation := preload("res://dispatch/hint_explanation.gd")
 const LossReview := preload("res://dispatch/loss_review.gd")
 const Search := preload("res://dispatch/route_search.gd")
 const Sign := preload("res://dispatch/route_sign.gd")
@@ -45,6 +46,8 @@ func _ready() -> void:
 	bold.fallbacks = [STARS_FONT]
 	bold.variation_embolden = 0.65
 	_style_result()
+	_style_hint_card()
+	$HintCard.minimum_size_changed.connect(_fit_hint_card)
 	parking.bus_tapped.connect(_dispatch)
 	get_parent_control().resized.connect(_fit_page)
 	resized.connect(_layout)
@@ -144,6 +147,14 @@ func _layout() -> void:
 	var grid := Vector2(route.layout.grid) if route else Vector2.ONE
 	parking.size = grid * (side / maxf(grid.x, grid.y))
 	parking.position = board_center - parking.size * 0.5
+	if $HintCard.visible:
+		$HintCard.position = Vector2(34, 624)
+		$HintCard.size = Vector2(size.x - 68, maxf(88, $HintCard.get_combined_minimum_size().y))
+		var top: float = $HintCard.position.y + $HintCard.size.y + 12
+		if parking.position.y < top:
+			var available := maxf(1.0, size.y - 24 - top)
+			parking.size *= minf(1.0, available / parking.size.y)
+			parking.position = Vector2(board_center.x - parking.size.x * 0.5, top)
 	var reviewing: bool = $Result/Review.visible
 	var height := maxf(566, $Result/Review.get_combined_minimum_size().y + 48) if reviewing else 443.0
 	result.size = Vector2(minf(size.x - 100, 610), height)
@@ -151,6 +162,25 @@ func _layout() -> void:
 	if reviewing:
 		result.position.y = maxf(24, minf(result.position.y, size.y - height - 24))
 	queue_redraw()
+
+
+func _fit_hint_card() -> void:
+	if $HintCard.visible:
+		_layout()
+
+
+func _style_hint_card() -> void:
+	var note := StyleBoxFlat.new()
+	note.bg_color = Color("#283e42")
+	note.border_color = GOLD
+	note.border_width_left = 4
+	note.set_corner_radius_all(10)
+	note.content_margin_left = 18
+	note.content_margin_right = 18
+	note.content_margin_top = 9
+	note.content_margin_bottom = 9
+	$HintCard.add_theme_stylebox_override("panel", note)
+	$HintCard/Explanation.add_theme_color_override("font_color", CREAM)
 
 
 func _fit_review() -> void:
@@ -363,6 +393,10 @@ func _clear_hint() -> void:
 	search = null
 	set_process(false)
 	parking.hinted_bus = Route.EMPTY
+	if $HintCard.visible:
+		$HintCard.hide()
+		$HintCard/Explanation.text = ""
+		_layout()
 	parking.blocked_edge.clear()
 	parking.queue_redraw()
 
@@ -398,6 +432,9 @@ func _process(_delta: float) -> void:
 	else:
 		var bus := search.solution[0]
 		parking.hinted_bus = bus
+		$HintCard/Explanation.text = HintExplanation.describe(route, search.solution)
+		$HintCard.show()
+		_layout()
 		status = "%s · %s" % [Sign.NAMES[route.layout.colors[bus]], EXIT_NAMES[route.layout.direction[bus]]]
 	search = null
 	set_process(false)
