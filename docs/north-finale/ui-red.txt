@@ -1,0 +1,11 @@
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+
+Last-attempt rating is explicitly labeled
+Current rating and record coexist without overwriting each other
+Last-attempt rating is explicitly labeled
+Current rating and record coexist without overwriting each other
+Last-attempt rating is explicitly labeled
+Current rating and record coexist without overwriting each other
+Last-attempt rating is explicitly labeled
+Current rating and record coexist without overwriting each other
+Dedicated final schedule action

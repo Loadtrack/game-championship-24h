@@ -1,0 +1,12 @@
+ru.prirechny.avtovokzal 0.21.0-1 aarch64
+Signatures successfully verified for "/finale-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.21.0-1.aarch64.rpm"
+277f367b19fc7c7140b1cae0769119e229b117f52d5855829a9dc6319757f0b2  /finale-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.21.0-1.aarch64.rpm
+812e945092b79a1e94ea0c4143404fac0e16e58c203b48eefadcf11e0934111a  resources.pck aarch64
+ru.prirechny.avtovokzal 0.21.0-1 armv7hl
+Signatures successfully verified for "/finale-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.21.0-1.armv7hl.rpm"
+4d6f35a3f9abae6adb02bf479185ba4a5921aa0095a8b5151cd39acde4b4e9b3  /finale-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.21.0-1.armv7hl.rpm
+812e945092b79a1e94ea0c4143404fac0e16e58c203b48eefadcf11e0934111a  resources.pck armv7hl
+ru.prirechny.avtovokzal 0.21.0-1 x86_64
+Signatures successfully verified for "/finale-rpms/aurora-emulator/ru.prirechny.avtovokzal-0.21.0-1.x86_64.rpm"
+8961e371daa6eab790d41276b2a720c9306efd1299dc86991ab4c40e8527362a  /finale-rpms/aurora-emulator/ru.prirechny.avtovokzal-0.21.0-1.x86_64.rpm
+812e945092b79a1e94ea0c4143404fac0e16e58c203b48eefadcf11e0934111a  resources.pck x86_64

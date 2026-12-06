@@ -13,7 +13,7 @@ func _initialize() -> void:
 		_walk(DispatchRoute.new(level), [])
 		print("%s: %d законных историй до поражения" % [level.title, checked - prior])
 		loss_levels += int(checked > prior)
-	print("Итого: %d историй поражения на %d из 20 рейсов; ошибок %d" % [checked, loss_levels, failures])
+	print("Итого: %d историй поражения на %d из %d рейсов; ошибок %d" % [checked, loss_levels, DispatchLevel.CAMPAIGN.size(), failures])
 	quit(1 if failures else 0)
 
 func _walk(route: DispatchRoute, log: Array) -> void:

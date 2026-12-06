@@ -1,0 +1,10 @@
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+Root physical: (320, 640); label ПРИРЕЧНЫЙ / 01 ИЗ 30
+First popup (18, 100) (423, 1326) embedding true
+After touch #30: 30-three-cities.json (visible = false)
+Second popup (18, 100) (423, 1326)
+After touch endless: true

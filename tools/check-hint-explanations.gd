@@ -13,7 +13,7 @@ func _initialize() -> void:
 	for file in DispatchLevel.CAMPAIGN:
 		visited.clear()
 		walk(DispatchRoute.new(DispatchLevel.read_file(file)))
-	print("Audited all 20 routes: %s; failures: %d" % [counts, failures])
+	print("Audited all %d routes: %s; failures: %d" % [DispatchLevel.CAMPAIGN.size(), counts, failures])
 	quit(1 if failures else 0)
 
 

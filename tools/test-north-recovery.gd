@@ -99,7 +99,7 @@ func check_recovery(r: DispatchRoute) -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.is_empty():
-		check(DispatchLevel.CAMPAIGN.size() == 28 and DispatchLevel.CAMPAIGN.back().ends_with(R28), "Expected 28 authored routes ending at #28")
+		check(DispatchLevel.CAMPAIGN.size() >= 28 and DispatchLevel.CAMPAIGN[27].ends_with(R28), "Expected recovery at slot 28")
 		args = PackedStringArray(["res://levels/" + R27, "res://levels/" + R28])
 	var queue_json: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
 	var rescue := DispatchLevel.read_file(args[1])

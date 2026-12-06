@@ -1,0 +1,6 @@
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+
+29-early-berth.json · Кто ждёт у перрона · автобусов 4, пассажиров 5
+Решение: №1 green → №2 red → №4 plum → №3 blue
+30-three-cities.json · Рейс трёх городов · автобусов 6, пассажиров 10
+Решение: №1 plum → №2 green → №3 red → №4 blue → №5 red → №6 green

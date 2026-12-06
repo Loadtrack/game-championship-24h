@@ -1,0 +1,48 @@
+/opt/app/ru.prirechny.avtovokzal/0.20.0-1/bin/ru.prirechny.avtovokzal
+Update 0.20.0 → 0.21.0 with scenario unfinished
+508ce4885086f14867b82546b49c94dcb8253c666686aa11b4bdf39bc183932d  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+74eb7bc712ccbe318d5b27d22ae845b21ee948f36db33e9191077fcb790954ae  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.21.0-1/bin/ru.prirechny.avtovokzal
+508ce4885086f14867b82546b49c94dcb8253c666686aa11b4bdf39bc183932d  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+74eb7bc712ccbe318d5b27d22ae845b21ee948f36db33e9191077fcb790954ae  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+Unfinished #28: identical accepted log, visible queue, bays, seats and arrows
+Saved profile final-win revision 508
+timetable: item 0, 34 rows, touch at 81 (panel end 746)
+timetable: item 29, 34 rows, touch at 715 (panel end 746)
+Fresh entitlement after #30 only: signed RPM #28 -> #29 -> #30; 2->3->2 efforts; relaunch last 2/3, record 3/3, all 30 rows, both final actions
+Reinstall signed 0.20.0 for scenario won
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.20.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.20.0 → 0.21.0 with scenario won
+223d29511bdb1f6f18b8509f2983a6c4002f532a9392568486c58f02f0db6bdf  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+22fae1cc973b0483c1ad0aec05be18fbea26741c7c557ceef0f292467f88987f  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.21.0-1/bin/ru.prirechny.avtovokzal
+223d29511bdb1f6f18b8509f2983a6c4002f532a9392568486c58f02f0db6bdf  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+22fae1cc973b0483c1ad0aec05be18fbea26741c7c557ceef0f292467f88987f  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+timetable: item 28, 34 rows, touch at 695 (panel end 746)
+Won #28: same active #14, records, logs and earned endless. #29 selectable, #30 locked.
+Reinstall signed 0.20.0 for scenario endless
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.20.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.20.0 → 0.21.0 with scenario endless
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+aa5617088cda6e33fe23cc64efe0658f0fb8b88dc27216a48ba44b16784d374e  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.21.0-1/bin/ru.prirechny.avtovokzal
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+aa5617088cda6e33fe23cc64efe0658f0fb8b88dc27216a48ba44b16784d374e  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+Active endless #32: position pixel-identical on update; Undo removes 3, replay restores [1.0, 3.0], same layout/key
+timetable: item 19, 34 rows, touch at 490 (panel end 746)
+/opt/app/ru.prirechny.avtovokzal/0.21.0-1/bin/ru.prirechny.avtovokzal
+Pack /usr/share/ru.prirechny.avtovokzal/resources.pck 812e945092b79a1e94ea0c4143404fac0e16e58c203b48eefadcf11e0934111a  /usr/share/ru.prirechny.avtovokzal/resources.pck
+installed-0.21.0 1 min 32 median 37.0 max 47 below30 0 wall 30.0 [37, 37, 39, 35, 39, 35, 33, 32, 39, 37, 39, 38, 38, 43, 39, 36, 34, 32, 36, 37, 38, 41, 39, 47, 37, 41, 35, 40, 36, 32]
+installed-0.21.0 2 min 32 median 37.0 max 42 below30 0 wall 30.01 [38, 40, 40, 35, 37, 34, 33, 37, 35, 34, 36, 38, 38, 36, 39, 34, 35, 35, 35, 37, 37, 32, 41, 39, 38, 37, 39, 38, 40, 42]
+installed-0.21.0 3 min 28 median 36.5 max 41 below30 1 wall 29.97 [39, 35, 36, 34, 28, 30, 33, 37, 35, 38, 35, 37, 32, 36, 34, 39, 36, 37, 39, 39, 36, 40, 37, 35, 34, 37, 38, 37, 41, 40]
+Independent video, from blue choice through clean finale and full schedule
