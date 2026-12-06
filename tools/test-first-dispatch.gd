@@ -199,10 +199,10 @@ func _check_rush_hour() -> void:
 	for cell in [Vector2i(3, 2), Vector2i(0, 2), Vector2i(1, 0), Vector2i(4, 3)]:
 		_tap(cell)
 		await _settle()
-	_check(screen.progress.best_stars[screen.progress.active] == 3 and screen.get_node("Result/Report").text.contains("3 из 3"), "Чистая победа в час пик")
+	_check(screen.progress.best_stars[screen.progress.active] == 3 and screen.get_node("Result/Award").text.contains("3 из 3"), "Чистая победа в час пик")
 	_click_button("Result/Replay")
 	await _play_by_hints()
-	_check(screen.get_node("Result/Report").text.contains("2 из 3") and screen.progress.best_stars[screen.progress.active] == 3, "Худший повтор сохранил лучшую оценку")
+	_check(screen.get_node("Result/Award").text.contains("2 из 3") and screen.progress.best_stars[screen.progress.active] == 3, "Худший повтор сохранил лучшую оценку")
 
 func _dispatch_under_taps() -> void:
 	# The plum bus can exit. Tapping it during the red bus's turn must

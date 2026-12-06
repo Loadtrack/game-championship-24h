@@ -118,6 +118,33 @@ func _run() -> void:
 	screen.get_node("Undo").pressed.emit()
 	await _reopen()
 	_check(screen.level == 1 and screen.route.moves == 1 and screen.route.bays == [1, -1, -1], "Запись после повреждённой копии")
+	# Recover the exact Rush Hour loss without asking for a hint.
+	screen._restart()
+	for bus in [1, 2, 3]:
+		await _send(bus)
+	_check(screen.route.stranded(), "Три автобуса должны заполнить перрон")
+	screen.get_node("Result/Action").pressed.emit()
+	await _reopen()
+	_check(screen.progress.attempts.get(screen.progress.active, {}).get("undos") == 1, "Счётчик отмен должен пережить перезапуск")
+	for bus in [0, 3]:
+		await _send(bus)
+	_check(screen.route.moves == 4 and screen.get_node("Result/Award").text.contains("2 из 3"), "Одна отмена при четырёх итоговых ходах даёт две звезды")
+	_check(screen.get_node("Result/Report").text.contains("Выезды: 5 из 4 · отмены: 1"), "Итог должен объяснять отменённый выезд")
+	screen.get_node("Result/Replay").pressed.emit()
+	for bus in [1, 0, 2, 3]:
+		await _send(bus)
+	_check(screen.get_node("Result/Award").text.contains("3 из 3"), "Точные выезды без подсказок дают три звезды")
+	screen.get_node("Result/Replay").pressed.emit()
+	await _send(0)
+	await _reopen()
+	_check(screen.route.moves == 0 and screen.progress.attempts.get(screen.progress.active, {}).get("bounces") == 1, "Отскок должен сохраниться, не добавив ход")
+	for bus in [1, 0, 2, 3]:
+		await _send(bus)
+	await _reopen()
+	_check(screen.get_node("Result/Report").text.contains("отскоки: 1") and screen.get_node("Result/Award").text.contains("2 из 3"), "Отскок должен снизить оценку после перезапуска")
+	menu = screen.get_node("Routes").get_popup()
+	_check(screen.progress.best_stars.get(screen.progress.active) == 3 and menu.get_item_text(1).ends_with("★★★"), "Худшая партия не должна изменить сохранённый рекорд")
+
 	station.free()
 	for slot in range(2):
 		DirAccess.remove_absolute("%s-%d.json" % [prefix, slot])

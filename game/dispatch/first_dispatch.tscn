@@ -82,30 +82,39 @@ theme_override_font_sizes/font_size = 43
 text = "Рейс завершён"
 horizontal_alignment = 1
 
-[node name="Report" type="Label" parent="Dispatch/Result"]
-offset_left = 12.0
-offset_right = -12.0
-autowrap_mode = 3
-offset_top = 75.0
+[node name="Award" type="Label" parent="Dispatch/Result"]
+visible = false
 anchor_right = 1.0
-offset_bottom = 183.0
-theme_override_font_sizes/font_size = 25
+offset_top = 80.0
+offset_bottom = 140.0
+theme_override_font_sizes/font_size = 46
 horizontal_alignment = 1
+
+[node name="Report" type="Label" parent="Dispatch/Result"]
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 147.0
+offset_right = -24.0
+offset_bottom = 237.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Replay" type="Button" parent="Dispatch/Result"]
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -158.0
-offset_top = 197.0
+offset_top = 250.0
 offset_right = 158.0
-offset_bottom = 283.0
+offset_bottom = 324.0
 text = "Повторить рейс"
 
 [node name="Action" type="Button" parent="Dispatch/Result"]
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -190.0
-offset_top = 292.0
+offset_top = 335.0
 offset_right = 190.0
-offset_bottom = 374.0
+offset_bottom = 409.0
 text = "Следующий рейс"

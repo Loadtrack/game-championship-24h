@@ -49,7 +49,10 @@ func load_saved() -> void:
 
 
 func _valid(value: Variant) -> bool:
-	if not value is Dictionary or value.get("version") not in [1, VERSION]:
+	if not value is Dictionary:
+		return false
+	# JSON numbers are floats; Array.has would compare their type as well.
+	if value.get("version") != 1 and value.get("version") != VERSION:
 		return false
 	var seq: Variant = value.get("revision")
 	if not (seq is float or seq is int) or seq < 1 or seq != floor(seq) or seq > 9007199254740991:

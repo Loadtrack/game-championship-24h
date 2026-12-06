@@ -131,9 +131,11 @@ func _style_result() -> void:
 	panel.border_width_top = 6
 	panel.border_color = GOLD
 	result.add_theme_stylebox_override("panel", panel)
-	for label: Label in [$Result/Title, $Result/Report]:
+	for label: Label in [$Result/Title, $Result/Award, $Result/Report]:
 		label.add_theme_color_override("font_color", INK)
 	$Result/Title.add_theme_font_override("font", bold)
+	$Result/Award.add_theme_font_override("font", bold)
+	$Result/Award.add_theme_color_override("font_color", Color("#77521f"))
 	for state: String in ["normal", "hover", "pressed"]:
 		var style := StyleBoxFlat.new()
 		style.bg_color = FOREST if state == "hover" else INK
@@ -201,6 +203,7 @@ func _open_level() -> void:
 	$Result/Action.visible = route != null or level != 0
 	if not route:
 		push_error(definition.error)
+		$Result/Award.hide()
 		$Result/Title.text = "Ошибка уровня"
 		$Result/Report.text = definition.error
 		$Result/Action.text = "К первому рейсу"
@@ -348,6 +351,7 @@ func _show_settled() -> void:
 			$Result/Action.text = "Следующий рейс" if level + 1 < DispatchLevel.CAMPAIGN.size() else "К первому рейсу"
 		else:
 			status = "Перрон заполнен"
+			$Result/Award.hide()
 			$Result/Title.text = "Мест больше нет"
 			var color := route.layout.tickets[route.queue.front()]
 			$Result/Report.text = "%s на билете. Нужен %s автобус." % [Sign.NAMES[color], COLOR_NAMES[color]]
@@ -374,9 +378,11 @@ func _show_award() -> void:
 		reason = "Победа в рейсе из старого сохранения.\nПовторите рейс для полной оценки."
 	else:
 		stars += int(hints == 0) + int(perfect)
-		reason = ("★ Без подсказок" if hints == 0 else "☆ Использовано подсказок: %d" % hints)
-		reason += "\n★ Все выезды с первой попытки" if perfect else "\n☆ Выезды %d/%d · отмены %d · отскоки %d" % [departures, route.layout.colors.size(), undos, bounces]
-	$Result/Report.text = "%s%s   %d из 3 за рейс\n%s" % ["★".repeat(stars), "☆".repeat(3 - stars), stars, reason]
+		reason = "Без подсказок" if hints == 0 else "Подсказки: %d" % hints
+		reason += "\nВыезды: %d из %d · отмены: %d · отскоки: %d" % [departures, route.layout.colors.size(), undos, bounces]
+	$Result/Award.text = "%s%s   %d из 3" % ["★".repeat(stars), "☆".repeat(3 - stars), stars]
+	$Result/Award.show()
+	$Result/Report.text = reason
 	if stars > int(progress.best_stars.get(progress.active, 0)):
 		progress.best_stars[progress.active] = stars
 		progress.changed()
