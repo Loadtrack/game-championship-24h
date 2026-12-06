@@ -1,0 +1,4 @@
+Pack /usr/share/ru.prirechny.avtovokzal/resources.pck d5ebd4ab0f4c4913c779f625541b1d0644497449fad105e970e4f7982fa4fd34  /usr/share/ru.prirechny.avtovokzal/resources.pck
+installed-0.22.0 1 min 27 median 33.5 max 38 below30 1 wall 29.96 [27, 32, 33, 31, 30, 34, 33, 38, 33, 33, 33, 31, 35, 35, 34, 34, 34, 34, 34, 34, 36, 31, 32, 32, 32, 33, 34, 37, 37, 38]
+installed-0.22.0 2 min 29 median 34.0 max 40 below30 2 wall 29.97 [34, 34, 30, 33, 32, 34, 37, 37, 35, 33, 34, 34, 35, 29, 36, 37, 35, 34, 34, 35, 34, 36, 33, 38, 29, 36, 36, 34, 34, 40]
+installed-0.22.0 3 min 27 median 34.0 max 42 below30 3 wall 30.0 [32, 36, 36, 29, 27, 31, 27, 31, 31, 34, 34, 35, 35, 37, 30, 32, 30, 33, 34, 31, 36, 35, 36, 37, 30, 41, 39, 33, 40, 42]

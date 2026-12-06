@@ -1,0 +1,2 @@
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  campaign-0.json
+aa5617088cda6e33fe23cc64efe0658f0fb8b88dc27216a48ba44b16784d374e  campaign-1.json

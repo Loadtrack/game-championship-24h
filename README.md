@@ -22,6 +22,10 @@
 
 После победы на последнем авторском рейсе войдите кнопкой «Бесконечные рейсы» или через строку в расписании. Если доступ уже заработан в прошлой версии, он сохраняется. После победы нажмите «Следующий рейс»; после поражения можно повторить ту же парковку или отменить ход. Начатая парковка и выезды сохраняются отдельно от кампании. [Приёмка и замеры](docs/endless/README.md).
 
+## Редактор рейсов
+
+Кнопка «Редактор» открывает два экрана: «Парковка» и «Билеты». После проверки решаемый черновик можно сыграть по обычным правилам, не меняя звёзды кампании и текущий бесконечный рейс. «Сохранить» записывает один локальный черновик, даже незаконченный. [Инструкция, демонстрация и приёмка](docs/level-editor/README.md).
+
 ## Запуск и сборка
 
 В редакторе `4.4.1-auroraos-4` откройте `game/project.godot` и нажмите F5. Из корня репозитория команды ниже импортируют графику, запускают игру, проверяют кампанию и экспортируют PCK. Переменная `GODOT` указывает на исполняемый файл [конкурсного редактора](https://github.com/savegame/godot/releases/tag/4.4.1-auroraos-4).
@@ -42,7 +46,7 @@ GODOT=/path/to/Godot.linuxbsd.editor.x86_64
 "$GODOT" --headless --path game --export-pack Linux "$PWD/builds/mobile/Prirechny.pck"
 ```
 
-**Windows x64.** Скачайте автономный `Avtovokzal.exe` из [релиза 0.21.0 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/download/avtovokzal-v0.21.0/Avtovokzal.exe). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
+**Windows x64.** Скачайте автономный `Avtovokzal.exe` из [релиза 0.22.0 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/download/avtovokzal-v0.22.0/Avtovokzal.exe). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
 
 **Аврора 0.21.0.** [Подписанные RPM и видео](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.21.0) · [CI](https://github.com/Loadtrack/game-championship-24h/actions/runs/47620353549) · [Рейсы №29–30, финал и приёмка](docs/north-finale/README.md).
 
@@ -93,7 +97,7 @@ docker run --rm -v "$PWD/builds/mobile/aurora-project:/project" -w /project hub.
 
 Решатель перебирает свободные выезды в глубину. Каждый пробный выезд воспроизводит посадку и отправление на копии текущей позиции. Для повторяющихся положений сравниваются оставшиеся автобусы, порядок стоянки у перрона, занятые кресла и длина очереди. Найдя путь до победы, игра показывает его первый ход. Поиск выполняется небольшими порциями между кадрами и сбрасывается при ходе, отмене или перезапуске рейса. [Скриншот подсказки](docs/screenshots/prirechny-hint.png)
 
-[Иллюстрация заводской проходной](assets/concept/zavodskoy-gate.svg) — оригинальный SVG; для второго города изменены палитра и ориентир, а цвета и формы маршрутных знаков сохранены. Иллюстрация вокзала создана для проекта с помощью OpenAI ImageGen. Поле, пассажиры и автобусы перенесены в игру из [векторного эскиза команды](assets/concept/first-dispatch.svg). Иконка нарисована для проекта. [Исходный SVG четырёх знаков маршрута](assets/concept/route-signs.svg) Сигнал отправления синтезирован для этой игры. OpenAI Codex использован для кода, подготовки SVG, синтеза сигнала, упаковки и автоматических проверок. [Исходник звука](assets/audio/departure.py) Используются встроенные шрифты Godot и [два символа из DejaVu Sans](assets/licenses/DejaVuStars-LICENSE.txt) для отображения звёзд. Уведомления движка и его зависимостей лежат в [assets/licenses](assets/licenses). RPM дополнительно включает уведомления FreeType, libxkbcommon и конкурсного шаблона.
+[Иллюстрация заводской проходной](assets/concept/zavodskoy-gate.svg) — оригинальный SVG; для второго города изменены палитра и ориентир, а цвета и формы маршрутных знаков сохранены. Иллюстрация вокзала создана для проекта с помощью OpenAI ImageGen. Поле, пассажиры и автобусы перенесены в игру из [векторного эскиза команды](assets/concept/first-dispatch.svg). Иконка нарисована для проекта. [Исходный SVG четырёх знаков маршрута](assets/concept/route-signs.svg) Сигнал отправления синтезирован для этой игры. OpenAI Codex использован для кода, подготовки SVG, синтеза сигнала, упаковки и автоматических проверок. [Исходник звука](assets/audio/departure.py) Используются встроенные шрифты Godot и [два символа из DejaVu Sans](assets/licenses/DejaVuStars-LICENSE.txt) для отображения звёзд; стрелки и четыре фигуры редактора собраны из того же DejaVu Sans (`EditorSymbols.ttf`). Уведомления движка и его зависимостей лежат в [assets/licenses](assets/licenses). RPM дополнительно включает уведомления FreeType, libxkbcommon и конкурсного шаблона.
 
 **Генератор для разработчика.** [Команда, примеры JSON и протокол 36 seed](docs/generator/README.md). Предпросмотр запускает обычную сцену в отдельной временной копии; кампания и её сохранения не меняются.
 
