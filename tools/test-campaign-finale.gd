@@ -84,7 +84,7 @@ func _complete(with_hint: bool) -> void:
 func _final_screen(stars: int, record: int) -> void:
 	_check(screen.route.complete() and screen.get_node("Result").visible and screen.get_node("Result/Title").text == "Кампания пройдена" and screen.get_node("Result/Cities").visible, "Победа в двух городах не зависит от звёзд")
 	_check(screen.get_node("Result/Award").text.ends_with("%d из 3" % stars) and screen.progress.best_stars.get(FINAL) == record, "Текущая оценка и рекорд не подменяют друг друга")
-	_check(screen.get_node("Result/Action").text == "Бесконечные рейсы" and screen.progress.runs.size() == 20, "Нет рейса №21: одна кнопка к 20 доступным рейсам")
+	_check(screen.get_node("Result/Action").text == "Бесконечные рейсы" and screen.progress.runs.size() == 20, "20 авторских рейсов и отдельная кнопка режима")
 
 
 func _run() -> void:

@@ -18,6 +18,10 @@
 
 Полный автобус подаёт двухнотный сигнал перед отправлением. Нажмите «Со звуком» в верхней строке, чтобы включить тихий режим. Игра запомнит выбор. При перекрытом выезде автобус отскакивает, а на границе с препятствием остаётся стоп-линия. [Перекрытый выезд в тихом режиме](docs/screenshots/prirechny-stop-line.png)
 
+## Бесконечные рейсы
+
+После победы на последнем авторском рейсе войдите кнопкой «Бесконечные рейсы» или через строку в расписании. Старый рекорд за финал уже даёт доступ. После победы нажмите «Следующий рейс»; после поражения можно повторить ту же парковку или отменить ход. Начатая парковка и выезды сохраняются отдельно от кампании. [Приёмка и замеры](docs/endless/README.md).
+
 ## Запуск и сборка
 
 В редакторе `4.4.1-auroraos-4` откройте `game/project.godot` и нажмите F5. Из корня репозитория команды ниже импортируют графику, запускают игру, проверяют кампанию и экспортируют PCK. Переменная `GODOT` указывает на исполняемый файл [конкурсного редактора](https://github.com/savegame/godot/releases/tag/4.4.1-auroraos-4).
@@ -38,7 +42,9 @@ GODOT=/path/to/Godot.linuxbsd.editor.x86_64
 "$GODOT" --headless --path game --export-pack Linux "$PWD/builds/mobile/Prirechny.pck"
 ```
 
-**Windows x64.** Скачайте автономный `Avtovokzal.exe` из [релиза 0.15.0 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/download/avtovokzal-v0.15.0/Avtovokzal.exe). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
+**Windows x64.** Скачайте автономный `Avtovokzal.exe` из [релиза 0.16.0 на GitHub](https://github.com/Loadtrack/game-championship-24h/releases/download/avtovokzal-v0.16.0/Avtovokzal.exe). Для пересборки укажите в пресете «Windows Desktop» путь к `windows_release_x86_64.exe` из шаблонов Godot 4.4.1 stable или установите его в каталог шаблонов конкурсного редактора. Выполните `"$GODOT" --headless --path game --export-release "Windows Desktop" "$PWD/builds/desktop/Avtovokzal.exe"`. Пресет встраивает игровые ресурсы в EXE. Для переносимого архива добавьте папку `assets/licenses/`.
+
+**Аврора 0.16.0.** [Подписанные RPM и видео](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.16.0) · [GitHub Actions](https://github.com/Loadtrack/game-championship-24h/actions/runs/47614317293) · [Приёмка бесконечного режима](docs/endless/README.md).
 
 **Аврора 0.15.0.** [Подписанные RPM](https://github.com/Loadtrack/game-championship-24h/releases/tag/avtovokzal-v0.15.0) · [GitHub Actions](https://github.com/Loadtrack/game-championship-24h/actions/runs/47612851492) · [Пояснения к подсказкам и кадры №14](docs/QA-HINT-EXPLANATION.md).
 

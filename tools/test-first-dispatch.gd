@@ -96,11 +96,11 @@ func _run() -> void:
 			quit(1)
 			return
 	_check(screen.get_node("Result/Title").text == "Кампания пройдена", "Итог последнего рейса")
-	_check(screen.get_node("Result/Action").text == "К расписанию", "После финала возвращаемся через расписание")
+	_check(screen.get_node("Result/Action").text == "Бесконечные рейсы", "После финала доступен бесконечный режим")
 	var menu: PopupMenu = screen.get_node("Routes").get_popup()
 	var first_id: String = DispatchLevel.CAMPAIGN[0].get_file()
 	var first_before: Array = screen.progress.runs[first_id].duplicate()
-	_click_button("Result/Action")
+	_click_button("Routes")
 	await process_frame
 	_check(menu.visible and screen.progress.runs[first_id] == first_before, "Расписание не сбрасывает первый рейс")
 	menu.hide()
