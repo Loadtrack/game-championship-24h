@@ -469,7 +469,9 @@ func _draw() -> void:
 	var w := size.x
 	var industrial := DispatchLevel.city_index(level) == 1
 	var accent := Color("#e9a164") if industrial else GOLD
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#362f37") if industrial else ASPHALT)
+	# The header, banner, queue and bays already paint opaque bands. The
+	# viewport clear supplies the outer margin; only the parking area needs this fill.
+	draw_rect(Rect2(0, 567, w, size.y - 567), Color("#362f37") if industrial else ASPHALT)
 	draw_rect(Rect2(0, 0, w, 100), Color("#3d2932") if industrial else INK)
 	var banner := Rect2(0, 100, w, 127)
 	if industrial:
