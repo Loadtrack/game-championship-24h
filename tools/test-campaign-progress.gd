@@ -44,10 +44,13 @@ func _run() -> void:
 	var menu: PopupMenu = screen.get_node("Routes").get_popup()
 	_check(menu.item_count == 10 and menu.is_item_disabled(1), "В начале открыт только первый рейс")
 	await _send(0)
-	_check(screen.progress.revision == 0, "Перекрытый выезд не меняет сохранение")
+	_check(screen.progress.attempts[screen.progress.active].bounces == 1 and screen.route.moves == 0, "Отскок учитывается отдельно от выездов")
 	await _send(1)
 	var legacy_path := "%s-%d.json" % [prefix, screen.progress.revision % 2]
 	var legacy: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(legacy_path))
+	legacy.version = 1
+	legacy.erase("attempts")
+	legacy.erase("best_stars")
 	legacy.erase("sound_enabled")
 	var file := FileAccess.open(legacy_path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(legacy))
@@ -80,6 +83,7 @@ func _run() -> void:
 		DirAccess.remove_absolute("%s-%d.json" % [previous, slot])
 	_check(screen.route.complete() and screen.route.moves == 2 and screen.get_node("Result").visible, "Победа после прерванной посадки")
 	menu = screen.get_node("Routes").get_popup()
+	_check(screen.progress.best_stars.get(screen.progress.active) == 1 and screen.get_node("Result/Report").text.contains("старого сохранения"), "Оценка завершения старой партии")
 	_check(not menu.is_item_disabled(1) and menu.is_item_disabled(2), "После восстановления победы должен открыться второй рейс")
 	screen.get_node("Undo").pressed.emit()
 	await _reopen()

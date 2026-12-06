@@ -87,6 +87,7 @@ func _run() -> void:
 		await process_frame
 		_check(screen.level == level and screen.route.moves == 0, "Переход к рейсу %d" % (level + 1))
 		await _play_by_hints()
+		_check(screen.progress.best_stars.get(screen.progress.active) == 2, "Оценка за точные выезды с подсказками")
 		if failures:
 			quit(1)
 			return
@@ -192,6 +193,16 @@ func _check_rush_hour() -> void:
 		_tap(cell)
 		await _settle()
 	_check(state.complete() and state.moves == 4 and screen.get_node("Result").visible, "Исправленный второй рейс должен завершиться победой")
+
+	_check(screen.progress.best_stars[screen.progress.active] == 1, "Отмена и подсказка оставляют звезду за победу")
+	_click_button("Result/Replay")
+	for cell in [Vector2i(3, 2), Vector2i(0, 2), Vector2i(1, 0), Vector2i(4, 3)]:
+		_tap(cell)
+		await _settle()
+	_check(screen.progress.best_stars[screen.progress.active] == 3 and screen.get_node("Result/Report").text.contains("3 из 3"), "Чистая победа в час пик")
+	_click_button("Result/Replay")
+	await _play_by_hints()
+	_check(screen.get_node("Result/Report").text.contains("2 из 3") and screen.progress.best_stars[screen.progress.active] == 3, "Худший повтор сохранил лучшую оценку")
 
 func _dispatch_under_taps() -> void:
 	# The plum bus can exit. Tapping it during the red bus's turn must

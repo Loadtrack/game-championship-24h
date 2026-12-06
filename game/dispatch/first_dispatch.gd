@@ -65,7 +65,9 @@ func _ready() -> void:
 	menu.add_theme_constant_override("v_separation", 64)
 	for path: String in DispatchLevel.CAMPAIGN:
 		var definition := DispatchLevel.read_file(path)
-		menu.add_radio_check_item("%02d   %s" % [menu.item_count + 1, definition.title])
+		var title := "%02d   %s" % [menu.item_count + 1, definition.title]
+		menu.add_radio_check_item(title)
+		menu.set_item_metadata(menu.item_count - 1, title)
 	progress.load_saved()
 	$Sound.set_pressed_no_signal(progress.sound_enabled)
 	_update_sound_button()
@@ -117,7 +119,7 @@ func _layout() -> void:
 	var grid := Vector2(route.layout.grid) if route else Vector2.ONE
 	parking.size = grid * (side / maxf(grid.x, grid.y))
 	parking.position = board_center - parking.size * 0.5
-	result.size = Vector2(minf(size.x - 120, 570), 349)
+	result.size = Vector2(minf(size.x - 100, 610), 443)
 	result.position = board_center - result.size * 0.5
 	queue_redraw()
 
@@ -165,12 +167,16 @@ func _update_menu() -> void:
 	$Routes.text = "ПРИРЕЧНЫЙ   /   %02d ИЗ %02d" % [level + 1, DispatchLevel.CAMPAIGN.size()]
 	var menu: PopupMenu = $Routes.get_popup()
 	for i in range(menu.item_count):
+		var id: String = DispatchLevel.CAMPAIGN[i].get_file()
+		var best := int(progress.best_stars.get(id, 0))
+		var title: String = menu.get_item_metadata(i)
+		menu.set_item_text(i, title + ("   " + "★".repeat(best) if best else ""))
 		menu.set_item_checked(i, i == level)
 		menu.set_item_disabled(i, not progress.runs.has(DispatchLevel.CAMPAIGN[i].get_file()))
 
 
 func _restart() -> void:
-	progress.runs[progress.active] = []
+	progress.reset_run(progress.active)
 	progress.changed()
 	_open_level()
 
@@ -217,7 +223,7 @@ func _undo() -> void:
 	$Hint.disabled = false
 	route.undo()
 	progress.runs[progress.active].pop_back()
-	progress.changed()
+	progress.count_event("undos")
 	result.hide()
 	parking.locked = false
 	parking.cancel_press()
@@ -254,6 +260,7 @@ func _process(_delta: float) -> void:
 		search.step()
 	if not search.finished:
 		return
+	progress.count_event("hints")
 	if search.solution.is_empty():
 		status = "Пути нет · отмените ход" if not route.history.is_empty() else "Нет пути к победе"
 	else:
@@ -275,7 +282,7 @@ func _result_action() -> void:
 		var next := (level + 1) % DispatchLevel.CAMPAIGN.size()
 		if next == 0:
 			# Completing the city starts a new first run, retaining all unlocks.
-			progress.runs[DispatchLevel.CAMPAIGN[0].get_file()] = []
+			progress.reset_run(DispatchLevel.CAMPAIGN[0].get_file())
 		_select_level(next)
 
 
@@ -292,6 +299,8 @@ func _dispatch(bus: int) -> void:
 		# Commit at acceptance, before yielding to the exit or boarding animation.
 		progress.runs[progress.active].append(bus)
 		progress.changed()
+	else:
+		progress.count_event("bounces")
 	status = "Выезд перекрыт" if gap != Route.EMPTY else "Автобус выезжает"
 	queue_redraw()
 	await parking.slide(bus, gap)
@@ -335,7 +344,7 @@ func _show_settled() -> void:
 					_update_menu()
 			status = "Парковка свободна"
 			$Result/Title.text = "Приречный пройден" if level == DispatchLevel.CAMPAIGN.size() - 1 else "Рейс завершён"
-			$Result/Report.text = "Пассажиров: %d · Ходов: %d" % [route.layout.tickets.size(), route.moves]
+			_show_award()
 			$Result/Action.text = "Следующий рейс" if level + 1 < DispatchLevel.CAMPAIGN.size() else "К первому рейсу"
 		else:
 			status = "Перрон заполнен"
@@ -350,6 +359,28 @@ func _show_settled() -> void:
 		status = "Пассажиры ждут"
 		parking.locked = false
 	queue_redraw()
+
+
+func _show_award() -> void:
+	var counters: Dictionary = progress.attempts.get(progress.active, {})
+	var undos := int(counters.get("undos", 0))
+	var hints := int(counters.get("hints", 0))
+	var bounces := int(counters.get("bounces", 0))
+	var departures := route.moves + undos
+	var perfect := departures == route.layout.colors.size() and bounces == 0
+	var stars := 1
+	var reason: String
+	if counters.get("legacy", false):
+		reason = "Победа в рейсе из старого сохранения.\nПовторите рейс для полной оценки."
+	else:
+		stars += int(hints == 0) + int(perfect)
+		reason = ("★ Без подсказок" if hints == 0 else "☆ Использовано подсказок: %d" % hints)
+		reason += "\n★ Все выезды с первой попытки" if perfect else "\n☆ Выезды %d/%d · отмены %d · отскоки %d" % [departures, route.layout.colors.size(), undos, bounces]
+	$Result/Report.text = "%s%s   %d из 3 за рейс\n%s" % ["★".repeat(stars), "☆".repeat(3 - stars), stars, reason]
+	if stars > int(progress.best_stars.get(progress.active, 0)):
+		progress.best_stars[progress.active] = stars
+		progress.changed()
+		_update_menu()
 
 
 func _animate(action: Motion, bus: int, seconds: float) -> void:
