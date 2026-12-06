@@ -101,6 +101,15 @@ func _case(level: int, moves: Array, mistake: int, abandoned := -1) -> void:
 	_check(analyze.visible and page.get_node("Result/Action").text == "Отменить ход", "Доступны обе операции")
 	analyze.pressed.emit()
 	_check(await _report_ready(), "Поиск завершился за отведённое число кадров")
+	var fits := false
+	for frame in range(12):
+		await process_frame # minimum size and container sorting are deferred
+		var panel: Rect2 = page.get_node("Result").get_global_rect()
+		var button: Rect2 = page.get_node("Result/Review/Back").get_global_rect()
+		if panel.grow(-8.0).encloses(button):
+			fits = true
+			break
+	_check(fits, "Нижняя кнопка помещается в панели с полями")
 	var headline: String = page.get_node("Result/Review/Title").text
 	var identity: String = page.get_node("Result/Review/Bus").text
 	var bus: int = moves[mistake - 1]

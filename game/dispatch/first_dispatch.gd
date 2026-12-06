@@ -55,6 +55,7 @@ func _ready() -> void:
 	$Result/Analyze.pressed.connect(_start_review)
 	$Result/Review/Back.pressed.connect(_close_review)
 	$Result/Review/Return.pressed.connect(_restore_review)
+	$Result/Review.minimum_size_changed.connect(_fit_review)
 	$Routes.get_popup().id_pressed.connect(_select_level)
 	$Routes.add_theme_font_override("font", bold)
 	$Routes.add_theme_color_override("font_color", CREAM)
@@ -143,9 +144,18 @@ func _layout() -> void:
 	var grid := Vector2(route.layout.grid) if route else Vector2.ONE
 	parking.size = grid * (side / maxf(grid.x, grid.y))
 	parking.position = board_center - parking.size * 0.5
-	result.size = Vector2(minf(size.x - 100, 610), 510 if $Result/Review.visible else 443)
+	var reviewing: bool = $Result/Review.visible
+	var height := maxf(566, $Result/Review.get_combined_minimum_size().y + 48) if reviewing else 443.0
+	result.size = Vector2(minf(size.x - 100, 610), height)
 	result.position = board_center - result.size * 0.5
+	if reviewing:
+		result.position.y = maxf(24, minf(result.position.y, size.y - height - 24))
 	queue_redraw()
+
+
+func _fit_review() -> void:
+	if $Result/Review.visible:
+		_layout()
 
 
 func _style_result() -> void:
