@@ -1,0 +1,13 @@
+{
+  "title": "Ряд за рядом",
+  "grid": [6, 5],
+  "bays": 4,
+  "buses": [
+    {"color": "red", "rear": [0, 0], "direction": "right", "capacity": 3},
+    {"color": "plum", "rear": [3, 1], "direction": "down", "capacity": 1},
+    {"color": "plum", "rear": [4, 3], "direction": "down", "capacity": 1},
+    {"color": "green", "rear": [0, 1], "direction": "right", "capacity": 1},
+    {"color": "blue", "rear": [0, 3], "direction": "right", "capacity": 2}
+  ],
+  "queue": ["red", "red", "green", "red", "blue", "plum", "blue", "plum"]
+}

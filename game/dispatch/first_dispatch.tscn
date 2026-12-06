@@ -82,6 +82,17 @@ theme_override_font_sizes/font_size = 43
 text = "Рейс завершён"
 horizontal_alignment = 1
 
+[node name="Cities" type="Label" parent="Dispatch/Result"]
+visible = false
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 69.0
+offset_right = -24.0
+offset_bottom = 106.0
+theme_override_font_sizes/font_size = 28
+text = "Приречный и Заводской пройдены"
+horizontal_alignment = 1
+
 [node name="Award" type="Label" parent="Dispatch/Result"]
 visible = false
 anchor_right = 1.0

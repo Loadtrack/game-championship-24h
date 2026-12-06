@@ -1,0 +1,17 @@
+{
+  "title": "Последняя смена",
+  "grid": [8, 7],
+  "bays": 3,
+  "buses": [
+    {"color": "blue", "rear": [7, 2], "direction": "up", "capacity": 1},
+    {"color": "blue", "rear": [6, 6], "direction": "up", "capacity": 3},
+    {"color": "green", "rear": [3, 2], "direction": "up", "capacity": 2},
+    {"color": "plum", "rear": [5, 2], "direction": "down", "capacity": 2},
+    {"color": "red", "rear": [0, 2], "direction": "right", "capacity": 3},
+    {"color": "red", "rear": [0, 4], "direction": "right", "capacity": 2},
+    {"color": "plum", "rear": [7, 4], "direction": "down", "capacity": 2},
+    {"color": "green", "rear": [1, 6], "direction": "right", "capacity": 2},
+    {"color": "plum", "rear": [0, 0], "direction": "right", "capacity": 2}
+  ],
+  "queue": ["blue", "red", "red", "green", "plum", "green", "plum", "red", "blue", "blue", "blue", "green", "green", "plum", "red", "red", "plum", "plum", "plum"]
+}

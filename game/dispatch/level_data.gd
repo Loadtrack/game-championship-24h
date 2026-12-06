@@ -20,6 +20,8 @@ const CAMPAIGN := [
 	"res://levels/16-two-exits.json",
 	"res://levels/17-boarding-chain.json",
 	"res://levels/18-reserve-exit.json",
+	"res://levels/19-row-by-row.json",
+	"res://levels/20-last-shift.json",
 ]
 const CITIES := [
 	{"title": "Приречный", "first": 0},

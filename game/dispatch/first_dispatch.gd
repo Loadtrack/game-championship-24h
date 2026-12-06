@@ -148,7 +148,7 @@ func _style_result() -> void:
 	panel.border_width_top = 6
 	panel.border_color = GOLD
 	result.add_theme_stylebox_override("panel", panel)
-	for label: Label in [$Result/Title, $Result/Award, $Result/Report]:
+	for label: Label in [$Result/Title, $Result/Cities, $Result/Award, $Result/Report]:
 		label.add_theme_color_override("font_color", INK)
 	$Result/Title.add_theme_font_override("font", bold)
 	$Result/Award.add_theme_font_override("font", bold)
@@ -220,6 +220,7 @@ func _open_level() -> void:
 	motion = Motion.IDLE
 	animated_bus = Route.EMPTY
 	$Undo.hide()
+	_layout_result_summary(false)
 	$Result/Action.visible = route != null or level != 0
 	if not route:
 		push_error(definition.error)
@@ -349,7 +350,17 @@ func _dispatch(bus: int) -> void:
 	_show_settled()
 
 
+func _layout_result_summary(finale: bool) -> void:
+	$Result/Cities.visible = finale
+	$Result/Title.offset_top = 13 if finale else 22
+	$Result/Title.offset_bottom = 68 if finale else 81
+	$Result/Award.offset_top = 110 if finale else 80
+	$Result/Award.offset_bottom = 164 if finale else 140
+	$Result/Report.offset_top = 168 if finale else 147
+
+
 func _show_settled() -> void:
+	_layout_result_summary(route.complete() and level + 1 == DispatchLevel.CAMPAIGN.size())
 	$Routes.disabled = false
 	$Undo.visible = not route.history.is_empty()
 	$Undo.disabled = false
@@ -368,7 +379,7 @@ func _show_settled() -> void:
 			$Result/Title.text = "Рейс завершён"
 			$Result/Action.text = "Следующий рейс · %02d" % (level + 2)
 			if level + 1 == DispatchLevel.CAMPAIGN.size():
-				$Result/Title.text = "Этап Заводского пройден"
+				$Result/Title.text = "Кампания пройдена"
 				$Result/Action.text = "К расписанию"
 			elif DispatchLevel.city_index(level) != DispatchLevel.city_index(level + 1):
 				$Result/Title.text = "Заводской открыт"
@@ -405,7 +416,8 @@ func _show_award() -> void:
 		stars += int(hints == 0) + int(perfect)
 		reason = "Без подсказок" if hints == 0 else "Подсказки: %d" % hints
 		reason += "\nВыезды: %d из %d · отмены: %d · отскоки: %d" % [departures, route.layout.colors.size(), undos, bounces]
-	$Result/Award.text = "%s%s   %d из 3" % ["★".repeat(stars), "☆".repeat(3 - stars), stars]
+	var award_prefix := "Рейс 20 · " if $Result/Cities.visible else ""
+	$Result/Award.text = award_prefix + "%s%s   %d из 3" % ["★".repeat(stars), "☆".repeat(3 - stars), stars]
 	$Result/Award.show()
 	$Result/Report.text = reason
 	if stars > int(progress.best_stars.get(progress.active, 0)):
