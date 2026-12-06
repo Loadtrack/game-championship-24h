@@ -88,10 +88,6 @@ func _final_screen(stars: int, record: int) -> void:
 
 
 func _run() -> void:
-	if DispatchLevel.CAMPAIGN.size() != 24:
-		_check(false, "В кампании должно быть 24 рейса")
-		quit(1)
-		return
 	_layouts()
 	var fixture := CampaignProgress.new(prefix)
 	for path in DispatchLevel.CAMPAIGN.slice(0, 20):

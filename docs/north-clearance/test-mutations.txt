@@ -1,0 +1,10 @@
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+
+25: equivalent twins have free exits, blue arrow points into the central twin's rear cell
+25: only the central twin opens the blue exit
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+
+26: feeder fills both waiting buses and frees all three bays
+26: restart point: one occupied bay, remaining blocker free, large red still blocked
+26: both blockers waiting, one bay left for newly freed two-seat red
+26: removing the nearer blocker alone reveals the second, not an exit; blocked rays before either order

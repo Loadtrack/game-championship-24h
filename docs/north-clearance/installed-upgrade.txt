@@ -1,0 +1,38 @@
+/opt/app/ru.prirechny.avtovokzal/0.18.0-1/bin/ru.prirechny.avtovokzal
+Update 0.18.0 → 0.19.0 with scenario unfinished
+5b7daaecb174aa2ef4352bc9a3b916d13995e9f03fd37e92541eb2c0f1f20f57  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+ef711a05a158974d6b0ed7b454c6f50a519d6ae3438714e512d8dea296e64b04  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.19.0-1/bin/ru.prirechny.avtovokzal
+5b7daaecb174aa2ef4352bc9a3b916d13995e9f03fd37e92541eb2c0f1f20f57  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+ef711a05a158974d6b0ed7b454c6f50a519d6ae3438714e512d8dea296e64b04  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+Identical position after icon restart, zero-based: {"arrows": [4], "bays": [3, -1, -1], "parking": [4, 5], "queue": [5, 6, 7, 8], "seats": [2, 2, 1, 0, 0, 0]}
+Started #24 restored after two accepted moves; #24->#25->#26, 3/3 each, final/endless on #26
+Reinstall signed 0.18.0 for scenario won
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.18.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.18.0 → 0.19.0 with scenario won
+903e8aeaa3d36319dfe42d6f69e9d5b8fcb4ea0a45a17fa7cfa5ffe4abc72538  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+9a9da50a132ac9e163ed4f53c01ef572933dc529c73714e7aec2a8d62b9fb0d5  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.19.0-1/bin/ru.prirechny.avtovokzal
+903e8aeaa3d36319dfe42d6f69e9d5b8fcb4ea0a45a17fa7cfa5ffe4abc72538  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+9a9da50a132ac9e163ed4f53c01ef572933dc529c73714e7aec2a8d62b9fb0d5  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+timetable: item 24, 30 rows, touch at 695 (panel end 754)
+Won #24: same active #14 and records, #25 selectable, #26 locked, endless available
+Reinstall signed 0.18.0 for scenario legacy
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.18.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.18.0 → 0.19.0 with scenario legacy
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+01f9954fea02be251a661eb2a3e779abfdc93c2d0e3616b783bdd7cc869c7bca  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.19.0-1/bin/ru.prirechny.avtovokzal
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+01f9954fea02be251a661eb2a3e779abfdc93c2d0e3616b783bdd7cc869c7bca  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+timetable: item 10000, 30 rows, touch at 742 (panel end 754)
+Tapped actual last menu row, continued pre-Severny endless #32 without ever winning #24; same departures

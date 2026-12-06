@@ -1,0 +1,12 @@
+ru.prirechny.avtovokzal 0.19.0-1 aarch64
+Signatures successfully verified for "/clearance-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.19.0-1.aarch64.rpm"
+2e727cb435985a13036debdcd8f972f360c0963dbdd3ef1f50e9b18560bfaade  /clearance-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.19.0-1.aarch64.rpm
+c65db2e9ca950f947aa6a3528e444d3c6540cfa27310f1633dd7a25dcb159f11  resources.pck aarch64
+ru.prirechny.avtovokzal 0.19.0-1 armv7hl
+Signatures successfully verified for "/clearance-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.19.0-1.armv7hl.rpm"
+8242195a10695ec7b88fbef3a4cd0e4db6e5945bcf0a15bc21bdf72e09686ef2  /clearance-rpms/aurora-rpm/ru.prirechny.avtovokzal-0.19.0-1.armv7hl.rpm
+c65db2e9ca950f947aa6a3528e444d3c6540cfa27310f1633dd7a25dcb159f11  resources.pck armv7hl
+ru.prirechny.avtovokzal 0.19.0-1 x86_64
+Signatures successfully verified for "/clearance-rpms/aurora-emulator/ru.prirechny.avtovokzal-0.19.0-1.x86_64.rpm"
+d4500eef93152a65cfe6b02675f54f7dbcfeea4fbefac6254528541dccc04c88  /clearance-rpms/aurora-emulator/ru.prirechny.avtovokzal-0.19.0-1.x86_64.rpm
+c65db2e9ca950f947aa6a3528e444d3c6540cfa27310f1633dd7a25dcb159f11  resources.pck x86_64

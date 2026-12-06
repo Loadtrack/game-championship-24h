@@ -8,7 +8,7 @@ var screen: Control
 var scene: Control
 var prefix := "user://test-endless-%d" % OS.get_process_id()
 var last: String = DispatchLevel.CAMPAIGN.back().get_file()
-var plan := [0, 1, 2, 3, 4]
+var plan := [0, 1, 2, 3, 4, 5]
 
 
 func _initialize() -> void:

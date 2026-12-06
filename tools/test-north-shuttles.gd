@@ -71,7 +71,7 @@ func check_24(route: DispatchRoute) -> void:
 
 
 func _run() -> void:
-	check(DispatchLevel.CAMPAIGN.size() == 24 and DispatchLevel.CAMPAIGN.back().ends_with(R24), "Expected 24 authored routes ending at 24")
+	check(DispatchLevel.CAMPAIGN.size() >= 24 and DispatchLevel.CAMPAIGN[23].ends_with(R24), "Expected shuttles at slot 24")
 	for path in [R23, R24]:
 		var data := DispatchLevel.read_file("res://levels/" + path)
 		check(data.error.is_empty(), data.error)

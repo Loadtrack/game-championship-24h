@@ -1,0 +1,6 @@
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+
+25-two-red-tracks.json · Два красных следа · автобусов 5, пассажиров 8
+Решение: №1 green → №2 red → №3 red → №4 blue → №5 plum
+26-space-to-clear.json · Место для расчистки · автобусов 6, пассажиров 9
+Решение: №1 green → №2 blue → №3 red → №4 plum → №5 green → №6 red
