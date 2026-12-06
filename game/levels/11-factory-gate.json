@@ -1,0 +1,12 @@
+{
+  "title": "Проходная",
+  "grid": [6, 5],
+  "bays": 3,
+  "buses": [
+    {"color": "blue", "rear": [0, 2], "direction": "right", "capacity": 2},
+    {"color": "green", "rear": [3, 2], "direction": "up", "capacity": 2},
+    {"color": "red", "rear": [1, 4], "direction": "left", "capacity": 2},
+    {"color": "plum", "rear": [5, 1], "direction": "down", "capacity": 2}
+  ],
+  "queue": ["blue", "blue", "green", "red", "red", "green", "plum", "plum"]
+}

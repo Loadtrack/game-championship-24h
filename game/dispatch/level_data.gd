@@ -12,6 +12,12 @@ const CAMPAIGN := [
 	"res://levels/08-siding.json",
 	"res://levels/09-junction.json",
 	"res://levels/10-sunset.json",
+	"res://levels/11-factory-gate.json",
+	"res://levels/12-shift-change.json",
+]
+const CITIES := [
+	{"title": "Приречный", "first": 0},
+	{"title": "Заводской", "first": 10},
 ]
 const COLORS := ["red", "blue", "green", "plum"]
 const DIRECTIONS := {
@@ -27,6 +33,13 @@ var capacities: Array[int] = []
 var colors: Array[int] = []
 var tickets: Array[int] = []
 var error: String
+
+
+static func city_index(route_index: int) -> int:
+	for index in range(CITIES.size() - 1, -1, -1):
+		if route_index >= CITIES[index].first:
+			return index
+	return 0
 
 
 static func read_file(path: String) -> DispatchLevel:

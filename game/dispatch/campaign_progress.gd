@@ -47,6 +47,23 @@ func load_saved() -> void:
 		var setting: Variant = latest.get("sound_enabled", true)
 		sound_enabled = setting if setting is bool else true
 
+		_restore_city_unlock()
+
+
+func _restore_city_unlock() -> void:
+	# 0.8.0 ended at Sunset. Presence in runs means unlocked, not won.
+	# The record survives replay/undo; a completed log covers a close during boarding.
+	var gate: int = DispatchLevel.CITIES[1].first
+	var sunset_path: String = DispatchLevel.CAMPAIGN[gate - 1]
+	var sunset := sunset_path.get_file()
+	var factory: String = DispatchLevel.CAMPAIGN[gate].get_file()
+	if not runs.has(sunset) or runs.has(factory):
+		return
+	var route := DispatchRoute.new(DispatchLevel.read_file(sunset_path))
+	if best_stars.has(sunset) or (route.replay(runs[sunset]) and route.complete()):
+		runs[factory] = []
+		changed()
+
 
 func _valid(value: Variant) -> bool:
 	if not value is Dictionary:

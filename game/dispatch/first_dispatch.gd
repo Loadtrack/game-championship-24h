@@ -6,6 +6,7 @@ const EXIT_NAMES := {Vector2i.LEFT: "влево", Vector2i.RIGHT: "вправо"
 const COLOR_NAMES := ["красный", "синий", "зелёный", "сиреневый"]
 const Route := preload("res://dispatch/first_route.gd")
 const Parking := preload("res://dispatch/parking.gd")
+const FACTORY := preload("res://art/zavodskoy-gate.svg")
 const TERMINAL := preload("res://art/terminal.webp")
 const PASSENGERS := [
 	preload("res://art/passenger_1.svg"), preload("res://art/passenger_2.svg"),
@@ -62,11 +63,15 @@ func _ready() -> void:
 	menu.add_theme_color_override("font_color", CREAM)
 	menu.add_theme_color_override("font_disabled_color", Color("#a5b4af"))
 	menu.add_theme_font_size_override("font_size", 25)
-	menu.add_theme_constant_override("v_separation", 64)
-	for path: String in DispatchLevel.CAMPAIGN:
-		var definition := DispatchLevel.read_file(path)
-		var title := "%02d   %s" % [menu.item_count + 1, definition.title]
-		menu.add_radio_check_item(title)
+	menu.add_theme_constant_override("v_separation", 52)
+	for index in range(DispatchLevel.CAMPAIGN.size()):
+		var city: int = DispatchLevel.city_index(index)
+		var group: Dictionary = DispatchLevel.CITIES[city]
+		if index == group.first:
+			menu.add_separator(group.title, DispatchLevel.CAMPAIGN.size() + city)
+		var definition := DispatchLevel.read_file(DispatchLevel.CAMPAIGN[index])
+		var title := "%02d   %s" % [index + 1, definition.title]
+		menu.add_radio_check_item(title, index)
 		menu.set_item_metadata(menu.item_count - 1, title)
 	progress.load_saved()
 	$Sound.set_pressed_no_signal(progress.sound_enabled)
@@ -166,15 +171,17 @@ func _select_level(index: int) -> void:
 
 
 func _update_menu() -> void:
-	$Routes.text = "ПРИРЕЧНЫЙ   /   %02d ИЗ %02d" % [level + 1, DispatchLevel.CAMPAIGN.size()]
+	var city: String = DispatchLevel.CITIES[DispatchLevel.city_index(level)].title
+	$Routes.text = "%s / %02d ИЗ %02d" % [city.to_upper(), level + 1, DispatchLevel.CAMPAIGN.size()]
 	var menu: PopupMenu = $Routes.get_popup()
-	for i in range(menu.item_count):
-		var id: String = DispatchLevel.CAMPAIGN[i].get_file()
+	for index in range(DispatchLevel.CAMPAIGN.size()):
+		var item := menu.get_item_index(index)
+		var id: String = DispatchLevel.CAMPAIGN[index].get_file()
 		var best := int(progress.best_stars.get(id, 0))
-		var title: String = menu.get_item_metadata(i)
-		menu.set_item_text(i, title + ("   " + "★".repeat(best) if best else ""))
-		menu.set_item_checked(i, i == level)
-		menu.set_item_disabled(i, not progress.runs.has(DispatchLevel.CAMPAIGN[i].get_file()))
+		var title: String = menu.get_item_metadata(item)
+		menu.set_item_text(item, title + ("   " + "★".repeat(best) if best else ""))
+		menu.set_item_checked(item, index == level)
+		menu.set_item_disabled(item, not progress.runs.has(id))
 
 
 func _restart() -> void:
@@ -194,6 +201,7 @@ func _open_level() -> void:
 		definition.error = "Не удалось восстановить рейс."
 	_update_menu()
 	$Routes.disabled = false
+	parking.industrial = DispatchLevel.city_index(level) == 1
 	parking.route = route
 	parking.locked = route == null
 	parking.cancel_press()
@@ -282,11 +290,10 @@ func _result_action() -> void:
 	elif route.stranded():
 		_undo()
 	else:
-		var next := (level + 1) % DispatchLevel.CAMPAIGN.size()
-		if next == 0:
-			# Completing the city starts a new first run, retaining all unlocks.
-			progress.reset_run(DispatchLevel.CAMPAIGN[0].get_file())
-		_select_level(next)
+		if level + 1 < DispatchLevel.CAMPAIGN.size():
+			_select_level(level + 1)
+		else:
+			$Routes.show_popup()
 
 
 func _dispatch(bus: int) -> void:
@@ -346,9 +353,15 @@ func _show_settled() -> void:
 					progress.changed()
 					_update_menu()
 			status = "Парковка свободна"
-			$Result/Title.text = "Приречный пройден" if level == DispatchLevel.CAMPAIGN.size() - 1 else "Рейс завершён"
+			$Result/Title.text = "Рейс завершён"
+			$Result/Action.text = "Следующий рейс · %02d" % (level + 2)
+			if level + 1 == DispatchLevel.CAMPAIGN.size():
+				$Result/Title.text = "Этап Заводского пройден"
+				$Result/Action.text = "К расписанию"
+			elif DispatchLevel.city_index(level) != DispatchLevel.city_index(level + 1):
+				$Result/Title.text = "Заводской открыт"
+				$Result/Action.text = "В Заводской · рейс 11"
 			_show_award()
-			$Result/Action.text = "Следующий рейс" if level + 1 < DispatchLevel.CAMPAIGN.size() else "К первому рейсу"
 		else:
 			status = "Перрон заполнен"
 			$Result/Award.hide()
@@ -424,30 +437,35 @@ func _draw() -> void:
 	if not is_node_ready() or not route:
 		return
 	var w := size.x
-	draw_rect(Rect2(Vector2.ZERO, size), ASPHALT)
-	draw_rect(Rect2(0, 0, w, 100), INK)
+	var industrial := DispatchLevel.city_index(level) == 1
+	var accent := Color("#e9a164") if industrial else GOLD
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#362f37") if industrial else ASPHALT)
+	draw_rect(Rect2(0, 0, w, 100), Color("#3d2932") if industrial else INK)
 	var banner := Rect2(0, 100, w, 127)
-	var crop_height := TERMINAL.get_width() * banner.size.y / w
-	draw_texture_rect_region(TERMINAL, banner, Rect2(0, (TERMINAL.get_height() - crop_height) * 0.39, TERMINAL.get_width(), crop_height))
+	if industrial:
+		draw_texture_rect(FACTORY, banner, false)
+	else:
+		var crop_height := TERMINAL.get_width() * banner.size.y / w
+		draw_texture_rect_region(TERMINAL, banner, Rect2(0, (TERMINAL.get_height() - crop_height) * 0.39, TERMINAL.get_width(), crop_height))
 	var title_width := w - 280
 	var title_size := clampi(floori(63 * title_width / maxf(1, bold.get_string_size(route.layout.title, HORIZONTAL_ALIGNMENT_LEFT, -1, 63).x)), 32, 63)
 	_text(Vector2(28, banner.get_center().y + (bold.get_ascent(title_size) - bold.get_descent(title_size)) * 0.5), route.layout.title, title_size, INK, true, title_width)
-	draw_rect(Rect2(0, 227, w, 5), GOLD)
-	draw_rect(Rect2(0, 232, w, 191), PAPER)
+	draw_rect(Rect2(0, 227, w, 5), accent)
+	draw_rect(Rect2(0, 232, w, 191), Color("#f5e8d8") if industrial else PAPER)
 	_text(Vector2(34, 274), "Очередь", 34, INK, true)
 	var n := route.queue.size()
 	var total := "Пусто" if n == 0 else "%d %s" % [n, _count_form(n, "пассажир", "пассажира", "пассажиров")]
 	_text(Vector2(w - 265, 272), total, 24, FOREST, false, 230, HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_line(Vector2(35, 285), Vector2(w - 35, 285), Color("#c9c7b5"), 2)
 	_draw_queue()
-	draw_rect(Rect2(0, 423, w, 141), SAGE)
+	draw_rect(Rect2(0, 423, w, 141), Color("#e1ccc0") if industrial else SAGE)
 	_text(Vector2(34, 465), "Перрон", 34, INK, true)
 	_text(Vector2(w - 335, 462), "Стоянок свободно %d/%d" % [route.bays.count(Route.EMPTY), route.bays.size()], 23, FOREST, false, 300, HORIZONTAL_ALIGNMENT_RIGHT)
 	for i in range(route.bays.size()):
 		_draw_bay(i)
-	draw_rect(Rect2(0, 562, w, 5), GOLD.darkened(0.15))
+	draw_rect(Rect2(0, 562, w, 5), accent.darkened(0.15))
 	_text(Vector2(34, 608), "Парковка", 34, CREAM, true)
-	_text(Vector2(218, 605), "Сбой записи" if progress.dirty else "Ходы %02d" % route.moves, 23, GOLD, true)
+	_text(Vector2(218, 605), "Сбой записи" if progress.dirty else "Ходы %02d" % route.moves, 23, accent, true)
 	_text(Vector2(w - 338, 606), status, 24, GOLD if status == "Выезд перекрыт" else SAGE, false, 303, HORIZONTAL_ALIGNMENT_RIGHT)
 	if motion == Motion.BOARD:
 		var target := _bay_rect(route.bays.find(animated_bus)).get_center()
@@ -503,8 +521,9 @@ func _bay_rect(index: int) -> Rect2:
 
 func _draw_bay(index: int) -> void:
 	var slot := _bay_rect(index)
-	draw_rect(slot, Color("#d1dbcc"))
-	draw_rect(slot.grow(-2), Color("#849987"), false, 2)
+	var industrial := DispatchLevel.city_index(level) == 1
+	draw_rect(slot, Color("#ead7c6") if industrial else Color("#d1dbcc"))
+	draw_rect(slot.grow(-2), Color("#947d78") if industrial else Color("#849987"), false, 2)
 	var bus := route.bays[index]
 	var number := "%02d" % (index + 1)
 	if bus == Route.EMPTY:

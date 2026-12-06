@@ -42,7 +42,7 @@ func _go(index: int) -> void:
 func _run() -> void:
 	await _reopen()
 	var menu: PopupMenu = screen.get_node("Routes").get_popup()
-	_check(menu.item_count == 10 and menu.is_item_disabled(1), "В начале открыт только первый рейс")
+	_check(menu.item_count == 14 and menu.is_item_separator(0) and menu.is_item_separator(menu.get_item_index(10) - 1) and menu.is_item_disabled(menu.get_item_index(1)), "В начале открыт только первый рейс")
 	await _send(0)
 	_check(screen.progress.attempts[screen.progress.active].bounces == 1 and screen.route.moves == 0, "Отскок учитывается отдельно от выездов")
 	await _send(1)
@@ -84,7 +84,7 @@ func _run() -> void:
 	_check(screen.route.complete() and screen.route.moves == 2 and screen.get_node("Result").visible, "Победа после прерванной посадки")
 	menu = screen.get_node("Routes").get_popup()
 	_check(screen.progress.best_stars.get(screen.progress.active) == 1 and screen.get_node("Result/Report").text.contains("старого сохранения"), "Оценка завершения старой партии")
-	_check(not menu.is_item_disabled(1) and menu.is_item_disabled(2), "После восстановления победы должен открыться второй рейс")
+	_check(not menu.is_item_disabled(menu.get_item_index(1)) and menu.is_item_disabled(menu.get_item_index(2)), "После восстановления победы должен открыться второй рейс")
 	screen.get_node("Undo").pressed.emit()
 	await _reopen()
 	_check(screen.route.history.size() == 1 and screen.route.bays == [1, -1, -1] and screen.route.seats == [0, 0], "Отмена победы должна сохраниться")
@@ -143,7 +143,7 @@ func _run() -> void:
 	await _reopen()
 	_check(screen.get_node("Result/Report").text.contains("отскоки: 1") and screen.get_node("Result/Award").text.contains("2 из 3"), "Отскок должен снизить оценку после перезапуска")
 	menu = screen.get_node("Routes").get_popup()
-	_check(screen.progress.best_stars.get(screen.progress.active) == 3 and menu.get_item_text(1).ends_with("★★★"), "Худшая партия не должна изменить сохранённый рекорд")
+	_check(screen.progress.best_stars.get(screen.progress.active) == 3 and menu.get_item_text(menu.get_item_index(1)).ends_with("★★★"), "Худшая партия не должна изменить сохранённый рекорд")
 
 	station.free()
 	for slot in range(2):

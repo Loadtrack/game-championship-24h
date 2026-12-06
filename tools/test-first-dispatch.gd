@@ -88,11 +88,24 @@ func _run() -> void:
 		_check(screen.level == level and screen.route.moves == 0, "Переход к рейсу %d" % (level + 1))
 		await _play_by_hints()
 		_check(screen.progress.best_stars.get(screen.progress.active) == 2, "Оценка за точные выезды с подсказками")
+		if level == 9:
+			_check(screen.get_node("Result/Action").text == "В Заводской · рейс 11" and screen.get_node("Result/Title").text == "Заводской открыт", "Победа на Закате открывает Заводской")
+		if level == 10:
+			_check(screen.get_node("Routes").text == "ЗАВОДСКОЙ / 11 ИЗ 12" and screen.get_node("Result/Action").text == "Следующий рейс · 12", "Смена города и переход к рейсу 12")
 		if failures:
 			quit(1)
 			return
-	_check(screen.get_node("Result/Title").text == "Приречный пройден", "Итог десятого рейса")
+	_check(screen.get_node("Result/Title").text == "Этап Заводского пройден", "Итог двенадцатого рейса")
+	_check(screen.get_node("Result/Action").text == "К расписанию", "После №12 возвращаемся через расписание")
+	var menu: PopupMenu = screen.get_node("Routes").get_popup()
+	var first_id: String = DispatchLevel.CAMPAIGN[0].get_file()
+	var first_before: Array = screen.progress.runs[first_id].duplicate()
 	_click_button("Result/Action")
+	await process_frame
+	_check(menu.visible and screen.progress.runs[first_id] == first_before, "Расписание не сбрасывает первый рейс")
+	menu.hide()
+	menu.id_pressed.emit(0)
+	_click_button("Result/Replay")
 	await process_frame
 	_tap(Vector2i(3, 2))
 	await _settle()

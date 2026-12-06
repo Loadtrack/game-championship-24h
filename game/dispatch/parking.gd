@@ -4,6 +4,8 @@ signal bus_tapped(bus: int)
 
 const Route := preload("res://dispatch/first_route.gd")
 const Sign := preload("res://dispatch/route_sign.gd")
+var industrial := false
+
 const GRID := preload("res://art/parking.svg")
 const VEHICLES := [preload("res://art/bus_red.svg"), preload("res://art/bus_blue.svg"),
 	preload("res://art/bus_green.svg"), preload("res://art/bus_plum.svg")]
@@ -23,7 +25,7 @@ func _draw() -> void:
 		return
 	# The texture spans five cells on each axis.
 	var source_size := GRID.get_size() * Vector2(route.layout.grid) / 5.0
-	draw_texture_rect_region(GRID, Rect2(Vector2.ZERO, size), Rect2(Vector2.ZERO, source_size), Color.WHITE, false, false)
+	draw_texture_rect_region(GRID, Rect2(Vector2.ZERO, size), Rect2(Vector2.ZERO, source_size), Color("#dfc0ba") if industrial else Color.WHITE, false, false)
 	var cell := size.x / route.layout.grid.x
 	var show_capacity := route.layout.capacities.count(2) != route.layout.capacities.size()
 	for bus in route.parking:
