@@ -63,6 +63,13 @@ func _ready() -> void:
 	menu.add_theme_color_override("font_color", CREAM)
 	menu.add_theme_color_override("font_disabled_color", Color("#a5b4af"))
 	menu.add_theme_font_size_override("font_size", 25)
+	menu.add_theme_font_override("font_separator", bold)
+	menu.add_theme_font_size_override("font_separator_size", 25)
+	menu.add_theme_color_override("font_separator_color", GOLD)
+	var menu_hover := StyleBoxFlat.new()
+	menu_hover.bg_color = Color("#345153")
+	menu_hover.set_corner_radius_all(5)
+	menu.add_theme_stylebox_override("hover", menu_hover)
 	menu.add_theme_constant_override("v_separation", 52)
 	for index in range(DispatchLevel.CAMPAIGN.size()):
 		var city: int = DispatchLevel.city_index(index)
