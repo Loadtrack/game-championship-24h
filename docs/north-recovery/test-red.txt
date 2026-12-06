@@ -1,0 +1,6 @@
+Godot Engine v4.4.1.rc.custom_build.69ed05014 (2025-07-28 17:42:01 UTC) - https://godotengine.org
+
+Expected 28 authored routes ending at #28
+ERROR: Parse JSON failed. Error at line 0: Unknown error getting token
+   at: parse_string (core/io/json.cpp:582)
+27 and 28 must pass the loader

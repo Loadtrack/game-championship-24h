@@ -1,0 +1,46 @@
+/opt/app/ru.prirechny.avtovokzal/0.19.0-1/bin/ru.prirechny.avtovokzal
+Update 0.19.0 → 0.20.0 with scenario unfinished
+ab97273f49d66dffe66248ca9b974daeb70c34c9abb49108c59bde0d71f6ce17  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+ece96891daef725c898cdc03cc4ca8f0ab25bb49d4b81a35d8e449ce2147f6f3  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.20.0-1/bin/ru.prirechny.avtovokzal
+ab97273f49d66dffe66248ca9b974daeb70c34c9abb49108c59bde0d71f6ce17  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+ece96891daef725c898cdc03cc4ca8f0ab25bb49d4b81a35d8e449ce2147f6f3  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+Saved profile fork revision 470
+Identical rescue position after icon restart, zero-based: {"arrows": [2, 3, 4], "bays": [0, 1, -1], "parking": [2, 3, 4, 5], "queue": [2, 3, 4, 5, 6, 7, 8], "seats": [1, 1, 0, 0, 0, 0]}
+timetable: item 0, 32 rows, touch at 83 (panel end 753)
+timetable: item 27, 32 rows, touch at 720 (panel end 753)
+Started #26 restored after two accepted moves; #26->#27->#28, both 3/3, #28 rescue won after relaunch without undo, final/endless on #28, author row tap passed
+Same fork copied: large green on move 3 accepted without loss overlay; short blue on move 4 triggers loss overlay
+Reinstall signed 0.19.0 for scenario won
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.19.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.19.0 → 0.20.0 with scenario won
+554769bb1ed97686d241cd236fbed970600b69a6aa0c943e0a2d7159f7000ef4  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+6ad8431459f0b092deb20bf37f25596455933538360b38062532073e5926e2ba  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.20.0-1/bin/ru.prirechny.avtovokzal
+554769bb1ed97686d241cd236fbed970600b69a6aa0c943e0a2d7159f7000ef4  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+6ad8431459f0b092deb20bf37f25596455933538360b38062532073e5926e2ba  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+timetable: item 26, 32 rows, touch at 698 (panel end 753)
+Won #26: same active #14 and records, #27 selectable, #28 locked, earned endless retained
+Reinstall signed 0.19.0 for scenario legacy
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.19.0-1/bin/ru.prirechny.avtovokzal
+Accepted system permission dialog after RPM deployment
+Update 0.19.0 → 0.20.0 with scenario legacy
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+01f9954fea02be251a661eb2a3e779abfdc93c2d0e3616b783bdd7cc869c7bca  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Deploy completed successfully
+/opt/app/ru.prirechny.avtovokzal/0.20.0-1/bin/ru.prirechny.avtovokzal
+fda8179d5465abc49d6f6fbc6d78dd6bbc750fce3eb2eb585788adbc9df41b13  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-0.json
+01f9954fea02be251a661eb2a3e779abfdc93c2d0e3616b783bdd7cc869c7bca  /home/defaultuser/.local/share/ru.prirechny/avtovokzal/campaign-1.json
+Accepted system permission dialog after RPM deployment
+timetable: item 10000, 32 rows, touch at 742 (panel end 753)
+Actual last menu row tapped; continued earned endless #32 without winning #26, same departures
+f05d0b3a25ac988e10bc26b16a4bbc63eeb9d798f28870d560736d0d27738c92  aurora0200-28-choice.png
+f05d0b3a25ac988e10bc26b16a4bbc63eeb9d798f28870d560736d0d27738c92  aurora0200-28-restored.png
+f05d0b3a25ac988e10bc26b16a4bbc63eeb9d798f28870d560736d0d27738c92  aurora0200-28-fork-copy.png

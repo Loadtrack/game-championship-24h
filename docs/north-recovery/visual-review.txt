@@ -1,0 +1,1 @@
+Inspected real unannotated Aurora 360x800 and Wine 320x640 screenshots: choices readable without JSON. #27 first two diamonds and third circle, both red roofs show arrows and capacity. #28 triangle, diamond, square; red bay clearly labels «Ещё 1» and «1/2 занято».

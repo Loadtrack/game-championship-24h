@@ -74,7 +74,7 @@ func check_clearance(r: DispatchRoute) -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.is_empty():
-		check(DispatchLevel.CAMPAIGN.size() == 26 and DispatchLevel.CAMPAIGN.back().ends_with(R26), "Expected 26 authored routes ending at #26")
+		check(DispatchLevel.CAMPAIGN.size() >= 26 and DispatchLevel.CAMPAIGN[25].ends_with(R26), "Expected clearance at slot 26")
 		args = PackedStringArray(["res://levels/" + R25, "res://levels/" + R26])
 	for i in range(args.size()):
 		var data := DispatchLevel.read_file(args[i])

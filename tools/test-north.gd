@@ -10,7 +10,9 @@ const OLD_NORTH := "22-deceptive-circle.json"
 const R23 := "23-crossing-tracks.json"
 const R24 := "24-one-bay-two-shuttles.json"
 const R25 := "25-two-red-tracks.json"
-const FINAL := "26-space-to-clear.json"
+const R26 := "26-space-to-clear.json"
+const R27 := "27-second-ticket.json"
+const FINAL := "28-one-seat-to-spare.json"
 var prefix := "user://north-v3-%d" % OS.get_process_id()
 var failures := 0
 var scene: Control
@@ -152,6 +154,9 @@ func _run() -> void:
 	await check_previous_boundary(24, [0, 1, 2, 3, 4], true)
 	await check_previous_boundary(24, [0, 1, 2, 3, 4], true, false)
 	await check_previous_boundary(24, [0, 1, 2, 3, 4], false)
+	await check_previous_boundary(26, [0, 1, 2, 3, 4, 5], true)
+	await check_previous_boundary(26, [0, 1, 2, 3, 4, 5], true, false)
+	await check_previous_boundary(26, [0, 1, 2, 3, 4, 5], false)
 	var early := "14-paired-tickets.json"
 	v3(early, [], {OLD: 2, early: 3})
 	await open()
@@ -238,12 +243,30 @@ func _run() -> void:
 	var clearing := state(page.route)
 	await close()
 	await open()
-	check(page.progress.active == FINAL and state(page.route) == clearing and page.route.bays == [3, -1, -1] and page.route.clearance(4) == -1 and page.route.clearance(5) == 0,
+	check(page.progress.active == R26 and state(page.route) == clearing and page.route.bays == [3, -1, -1] and page.route.clearance(4) == -1 and page.route.clearance(5) == 0,
 		"26 restored during clearing: same bays and same available arrow")
 	for bus in [4, 5]:
-		await drive(bus, bus == 5)
+		await drive(bus)
+	check(page.progress.best_stars[R26] == 3 and not page.progress.endless_unlocked() and page.get_node("Result/Action").text == "Следующий рейс · 27", "26 clean win opens 27, not endless")
+	button("Result/Action")
+	for bus in [0, 1, 3, 4, 2]:
+		await drive(bus)
+	check(page.progress.best_stars[R27] == 3 and not page.progress.endless_unlocked() and page.get_node("Result/Action").text == "Следующий рейс · 28", "27 clean win opens 28, not endless")
+	button("Result/Action")
+	for bus in [0, 1]:
+		await drive(bus)
+	var rescue := state(page.route)
+	await close()
+	await open()
+	check(page.progress.active == FINAL and state(page.route) == rescue and page.route.seats == [1, 1, 0, 0, 0, 0], "28 restored at rescue fork; both buses still half-full")
+	for bus in [2, 4, 5, 3]:
+		await drive(bus, bus == 3)
+	var counters: Dictionary = page.progress.attempts.get(FINAL, {})
+	var log: Array = page.progress.runs.get(FINAL, [])
+	check(log.map(func(bus): return int(bus)) == [0, 1, 2, 4, 5, 3] and int(counters.get("hints", 0)) == 0
+		and int(counters.get("undos", 0)) == 0, "Risky then rescue path won without undo or hints: %s %s" % [log, counters])
 	check(page.progress.best_stars[FINAL] == 3 and page.progress.endless_unlocked() and page.get_node("Result/Title").text == "Кампания пройдена", "New finale grants persistent access")
-	check(page.get_node("Result/Cities").text == "Авторские рейсы: 26 из 26", "Finale shows the current campaign total")
+	check(page.get_node("Result/Cities").text == "Авторские рейсы: 28 из 28", "Finale shows the current campaign total")
 	page.progress.reset_run(FINAL)
 	page.progress.best_stars.erase(FINAL) # The achievement does not depend on recalculating the current boundary.
 	page.progress.changed()
@@ -253,5 +276,5 @@ func _run() -> void:
 	await close()
 	erase()
 	if failures == 0:
-		print("Northern routes: v3/v4 upgrades, clean wins #21–26, replay during shuttling and clearing and atomic permanent entitlement passed")
+		print("Northern routes: v3/v4 upgrades, clean wins #21–28, replay during shuttling, clearing and rescue and atomic permanent entitlement passed")
 	quit(1 if failures else 0)
